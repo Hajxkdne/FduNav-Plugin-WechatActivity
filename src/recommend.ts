@@ -33,6 +33,8 @@ export const RECOMMENDATION_SCORES = {
     majorToken: 34,
     departmentFull: 34,
     departmentToken: 30,
+    /** 活动的 AI 院系标签直接包含档案院系：比标题/摘要里的文本命中更强。 */
+    eventDepartment: 40,
     campus: 30,
     educationLevel: 30,
     grade: 30,
@@ -122,6 +124,7 @@ function eventHaystack(event: ActivityEvent): string {
         ...event.tags.kinds,
         ...event.tags.categories,
         ...event.tags.disciplines,
+        ...event.departments,
     ].join(' '))
 }
 
@@ -236,14 +239,22 @@ function recommendWithIndex(
             add(RECOMMENDATION_SCORES.discipline, `学科方向匹配：${discipline}`)
         }
 
-        const departmentNeedle = compact(profile.department)
-        if (haystack.includes(departmentNeedle)) {
-            add(RECOMMENDATION_SCORES.departmentFull, `院系相关：${profile.department}`)
+        const department = profile.department.trim()
+        const tagged = event.departments.some(value => value.trim() === department)
+        if (tagged) {
+            // 活动的院系标签直接命中档案院系，作为强正向信号；不匹配也不产生冲突。
+            add(RECOMMENDATION_SCORES.eventDepartment, `活动院系匹配：${profile.department}`)
         } else {
-            const alias = departmentAliases(profile.department)
-                .slice(1)
-                .find(value => haystack.includes(compact(value)))
-            if (alias) add(RECOMMENDATION_SCORES.departmentToken, `院系相关：${profile.department}`)
+            // 没有精确标签时退回标题/摘要等文本命中，避免与上面的标签信号重复计分。
+            const departmentNeedle = compact(profile.department)
+            if (haystack.includes(departmentNeedle)) {
+                add(RECOMMENDATION_SCORES.departmentFull, `院系相关：${profile.department}`)
+            } else {
+                const alias = departmentAliases(profile.department)
+                    .slice(1)
+                    .find(value => haystack.includes(compact(value)))
+                if (alias) add(RECOMMENDATION_SCORES.departmentToken, `院系相关：${profile.department}`)
+            }
         }
     }
 

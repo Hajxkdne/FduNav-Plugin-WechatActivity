@@ -5,20 +5,24 @@ FduNav Desktop、FduNav Mobile，以及作为整窗主题/页面容器的 FduNav
 
 - 插件 ID：`org.fdunav.wechat-activity`
 - 仓库：<https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity>
-- 版本：`1.2.0`
+- 版本：`1.3.0`
 - 页面：`pages/activities`（在宿主中显示为「复旦活动」）
 - 数据源：GitHub Pages 上的公开静态 `activities.json`（由采集/处理项目 `wechat_activity_collector` 的 GitHub Actions 更新）
 - 许可证：AGPL-3.0-only
-- 兼容：`schema_version: 2` 的 `accounts[].audience`、AI 审核 `review_status`/`review_reason` 与旧版无这些字段的数据
+- 兼容：`schema_version: 2` 的 `accounts[].audience`、活动院系标签 `departments`、全部文章索引 `articles`、AI 审核 `review_status`/`review_reason` 与旧版无这些字段的数据
 
 ## 功能
 
-- 展示当前可报名活动：按截止/开始时间分组，显示类型、学科、公众号类型、时间、地点、费用、报名方式、摘要与来源。
+- 展示当前可报名活动：按截止/开始时间分组，显示类型、学科、公众号类型、院系标签、时间、地点、费用、报名方式、摘要与来源。
+- 院系标签：活动卡展示采集端 AI 抽取/审核并由管理员修正的 FduNav 官方院系；推荐时精确命中用户院系的
+  活动会获得额外加权。
+- 所有公众号文章：页面右上角“所有公众号文章”按钮打开文章索引，可按标题、公众号、发布时间窗口和
+  “只看已识别活动”筛选，点击标题打开原文。
 - AI 审核标记：采集端审核为 `needs_review` 的活动在卡片上显示“待审核”（悬停可看审核原因）；`approved` 不显示质量标记；拒绝项由采集端排除。旧数据没有审核字段时继续按置信度显示“待核对”。
 - 与采集项目一致的过期判定：有报名截止时间时以截止为准（已开始但仍在报名的活动不隐藏）；已截止/已结束的活动即使存在于旧静态数据中也不显示。
 - 搜索标题、地点、摘要、来源、报名方式；按公众号、活动类型、学科做“不限 → 只看 → 屏蔽”三态筛选。
 - 按公众号来源筛选、只看今日新增、只看收藏；按推荐优先/最近截止/最近开始/标题排序。
-- 可选读取 FduNav 的 `messagePreferences`：在本地按院系（映射到学科）、学历阶段、专业、年级、校区与公众号受众标签推荐活动。
+- 可选读取 FduNav 的 `messagePreferences`：在本地按院系（映射到学科及活动院系标签）、学历阶段、专业、年级、校区与公众号受众标签推荐活动。
 - 首次使用且档案可用时默认“推荐优先”；已有保存偏好或用户手动改过排序时不覆盖。另有“只看推荐”开关，默认不启用、默认展示全部活动。
 - 页面内显示紧凑的档案摘要与隐私提示，不显示性别；档案读取失败或为空时给出重试并回退普通浏览。
 - 本地收藏、已读标记（保存在插件 storage，不跨设备同步）。
@@ -72,8 +76,8 @@ https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity/releases/latest/downloa
 ### 4. 通过市场分发
 
 1. 本仓库：<https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity>（插件代码为 AGPL-3.0-ready）。
-2. 推送 `v1.2.0` tag 后，[release workflow](.github/workflows/release.yml) 会自动创建 GitHub Release 并上传
-   资产名 **`package.zip`**；也可以手动创建 Release，tag 使用 `v1.2.0`，确认最新 Release 的资产名为
+2. 推送 `v1.3.0` tag 后，[release workflow](.github/workflows/release.yml) 会自动创建 GitHub Release 并上传
+   资产名 **`package.zip`**；也可以手动创建 Release，tag 使用 `v1.3.0`，确认最新 Release 的资产名为
    **`package.zip`**。
 3. 向 `CPJiNan/FduNav-Desktop` 仓库根 `plugins.json` 的 `plugins` 数组提 PR：
 
@@ -126,6 +130,10 @@ FduNav 消息偏好（client.call('messagePreferences.get')，可选 onChanged �
   所有维度按空数组（不限）处理，仍可用事件学科与文本做推荐。`schema_version` 变化不影响读取。
 - **审核字段**：`events[].review_status`/`review_reason` 由采集端 AI 审核写入；缺失时按旧数据兼容处理，
   不影响筛选、排序或推荐。
+- **活动院系标签**：`events[].departments` 是采集端根据原文抽取、AI 审核并由管理员修正的 FduNav 官方院系。
+  精确命中用户档案院系时增加推荐分并显示院系徽标；未命中不视为冲突，活动仍可在普通浏览中看到。
+- **所有文章索引**：顶层 `articles` 是采集端启用的公众号全部文章（标题、账号、发布时间、原文链接和
+  “是否已识别为活动”）。旧数据缺少该字段时按钮显示空说明，不影响活动浏览。
 - **受众匹配**：空数组表示“不限”；多个维度之间是 AND，同一维度内是 OR。账号的某个受限维度与档案明确
   不符时，该活动不会被标为推荐（但仍在普通排序中显示）。档案缺少该维度字段时只算“部分匹配”，不会
   被当作明确冲突。
@@ -216,7 +224,9 @@ npm run check       # 以上全部
 
 ## 版本记录
 
-- **1.2.0（当前）**：读取并展示采集端 AI 审核的 `review_status`/`review_reason`，为 `needs_review` 活动增加
+- **1.3.0（当前）**：活动卡展示院系标签并用于本地推荐加权；新增“所有公众号文章”索引浏览（标题/公众号/
+  发布时间/只看活动筛选）；兼容缺少 `departments`、`articles` 的旧数据。
+- **1.2.0**：读取并展示采集端 AI 审核的 `review_status`/`review_reason`，为 `needs_review` 活动增加
   “待审核”徽标与审核原因提示；旧数据仍按抽取置信度回退显示“待核对”；兼容 `schema_version: 2`；
   manifest/package 版本同步与离线测试。
 - **1.1.0**：新增 `messagePreferences` 权限与本地推荐（推荐优先排序、“只看推荐”、档案摘要与隐私
@@ -226,8 +236,8 @@ npm run check       # 以上全部
 
 ## 验证
 
-- `npm run check`：TypeScript 类型检查、**17** 个纯函数测试、构建、打包、清单/CSP/zip 校验；
-  `plugin.json` 与 `package.json` 均为 `1.2.0`。
+- `npm run check`：TypeScript 类型检查、**21** 个纯函数测试、构建、打包、清单/CSP/zip 校验；
+  `plugin.json` 与 `package.json` 均为 `1.3.0`。
 - 已在 FduNav Desktop v1.0.0（仓库源码构建）中用真实 `plugins:install-archive` / `plugins:set-enabled`
   安装启用，并在真实 Electron 窗口中加载 `fdunav-plugin://org.fdunav.wechat-activity/index.html`；
   真实宿主的 `messagePreferences` 读取、推荐排序与“只看推荐”已验证（该次数据来自内置 v2 快照）。

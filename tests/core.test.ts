@@ -3,21 +3,28 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {
+    ARTICLE_TIME_WINDOW_LABELS,
     SORT_LABELS,
     activeFilterCount,
     activeTotals,
+    emptyArticleFilter,
     emptyBrowse,
     filterActivities,
+    filterArticles,
     firstUseSort,
     isActivityExpired,
     isStale,
+    listArticleAccounts,
     listSources,
+    normalizeArticle,
+    normalizeArticles,
     normalizeBrowse,
     normalizePayload,
     normalizeTriState,
     reviewBadgeText,
     safeHttpUrl,
     sortEvents,
+    type ActivityArticle,
     type ActivityPayload,
     type BrowseState,
 } from '../src/core'
@@ -34,6 +41,7 @@ import {
     profileSummary,
 } from '../src/profile'
 import {
+    RECOMMENDATION_THRESHOLD,
     buildRecommendationMap,
     recommendEvent,
 } from '../src/recommend'
@@ -115,6 +123,35 @@ function runFilter(data: ActivityPayload, state: BrowseState, favorites: Readonl
 
 function keys(result: {groups: {events: {article_key: string}[]}[]}): string[] {
     return result.groups.flatMap(group => group.events.map(event => event.article_key))
+}
+
+function articleFixture(): ActivityArticle[] {
+    return normalizeArticles([
+        {
+            article_key: 'math', title: '数学前沿讲座', url: 'https://mp.weixin.qq.com/s/math',
+            account: '数学学院号', published_at: '2026-12-17T09:00:00+08:00', is_activity: true,
+        },
+        {
+            article_key: 'photo', title: '校园摄影比赛', url: 'https://mp.weixin.qq.com/s/photo',
+            account: '综合通知号', published_at: '2026-12-11T09:00:00+08:00', is_activity: false,
+        },
+        {
+            article_key: 'festival', title: '数学文化节', url: '',
+            account: '综合通知号', published_at: '2026-11-20T09:00:00+08:00', is_activity: true,
+        },
+        {
+            article_key: 'summer', title: '暑期夏令营回顾', url: 'https://mp.weixin.qq.com/s/summer',
+            account: '哲学学院号', published_at: '2026-09-01T09:00:00+08:00', is_activity: false,
+        },
+        {
+            article_key: 'undated', title: '日期未知的文章', url: '',
+            account: '数学学院号', published_at: '', is_activity: true,
+        },
+    ])
+}
+
+function articleKeys(articles: readonly ActivityArticle[]): string[] {
+    return articles.map(article => article.article_key)
 }
 
 function recommendationProfile() {
@@ -228,6 +265,10 @@ test('normalizePayload 规范化字段、统计与标签', () => {
     assert.equal(b.review_reason, '地点待人工确认')
     assert.equal(reviewBadgeText(data.groups[0].events[0]), '')
     assert.equal(reviewBadgeText(b), '待审核')
+    // 旧版 payload 没有 departments / articles 字段时安全回退为空。
+    assert.deepEqual(data.groups[0].events[0].departments, [])
+    assert.deepEqual(b.departments, [])
+    assert.deepEqual(data.articles, [])
 })
 
 test('reviewBadgeText 兼容未审核旧数据并使用置信度回退', () => {
@@ -266,6 +307,123 @@ test('normalizePayload 丢弃坏条目并清理危险 URL', () => {
     assert.equal(safeHttpUrl('https://example.com/path'), 'https://example.com/path')
     assert.equal(safeHttpUrl('http://user:pass@example.com'), null)
     assert.equal(safeHttpUrl('javascript:alert(1)'), null)
+})
+
+test('活动院系标签：规范化去重、异常条目丢弃，旧数据为空数组', () => {
+    const data = normalizePayload({
+        groups: [{
+            title: '院系测试',
+            events: [
+                {
+                    article_key: 'dept', title: '带院系标签',
+                    departments: [
+                        '数学科学学院', '数学科学学院', ' 计算与智能创新学院 ',
+                        '', 42, null, true, {name: 'x'}, 'x'.repeat(250),
+                    ],
+                },
+                {article_key: 'old', title: '旧活动'},
+                {article_key: 'bad', title: '坏标签', departments: '数学科学学院'},
+            ],
+        }],
+    });
+    const [tagged, legacy, bad] = data.groups[0].events;
+    assert.deepEqual(tagged.departments, ['数学科学学院', '计算与智能创新学院', 'x'.repeat(200)]);
+    assert.deepEqual(legacy.departments, []);
+    assert.deepEqual(bad.departments, []);
+    // 搜索可命中院系标签；旧数据形状不受影响。
+    assert.deepEqual(keys(filterActivities(data, browse({q: '计算与智能'}), new Set(), NOW)), ['dept']);
+    assert.equal(legacy.title, '旧活动');
+})
+
+test('文章索引规范化：旧数据缺省为空，坏条目丢弃，字段与 URL 安全处理', () => {
+    const old = normalizePayload({groups: [{title: '旧', events: [{title: '旧活动'}]}]});
+    assert.deepEqual(old.articles, []);
+    assert.deepEqual(normalizeArticles('bad'), []);
+    assert.equal(normalizeArticle(null), null);
+    assert.equal(normalizeArticle({title: '   '}), null);
+
+    const data = normalizePayload({
+        generated_at: '2026-12-17T09:00:00+08:00',
+        groups: [{title: '活动', events: [{title: '新活动', is_new: true}]}],
+        articles: [
+            {
+                article_key: 'k1', title: ' 数学讲座 ', url: 'https://mp.weixin.qq.com/s/a',
+                account: '数学学院号', published_at: '2026-12-15T10:00:00+08:00',
+                is_activity: true, ignored: 'x',
+            },
+            {
+                article_key: 'k2', title: '危险链接', url: 'javascript:alert(1)',
+                account: '综合通知号', published_at: '2026-12-10', is_activity: 'yes',
+            },
+            {article_key: 'k3', title: '', account: 'x'},
+            {article_key: 'k4', title: 123},
+            null,
+            undefined,
+            {
+                article_key: 7, title: '非字符串字段', url: 42, account: false,
+                published_at: null, is_activity: 1,
+            },
+        ],
+    });
+    assert.equal(data.articles.length, 3);
+    assert.deepEqual(data.articles[0], {
+        article_key: 'k1', title: '数学讲座', url: 'https://mp.weixin.qq.com/s/a',
+        account: '数学学院号', published_at: '2026-12-15T10:00:00+08:00', is_activity: true,
+    });
+    assert.equal(data.articles[1].url, '');
+    assert.equal(data.articles[1].is_activity, false);
+    assert.deepEqual(data.articles[2], {
+        article_key: '', title: '非字符串字段', url: '', account: '',
+        published_at: '', is_activity: false,
+    });
+    // 顶层统计仍只描述活动，不受文章索引影响。
+    assert.equal(data.total, 1);
+    assert.equal(data.new_count, 1);
+})
+
+test('文章筛选：标题搜索、账号、时间窗口、只看活动与可见计数', () => {
+    const articles = articleFixture();
+    assert.equal(articles.length, 5);
+    assert.equal(filterArticles(articles, emptyArticleFilter(), NOW).length, 5);
+    assert.deepEqual(
+        articleKeys(filterArticles(articles, {...emptyArticleFilter(), q: '数学'}, NOW)),
+        ['math', 'festival'],
+    );
+    assert.deepEqual(
+        articleKeys(filterArticles(articles, {...emptyArticleFilter(), q: '数学 文化'}, NOW)),
+        ['festival'],
+    );
+    assert.deepEqual(
+        articleKeys(filterArticles(articles, {...emptyArticleFilter(), account: '数学学院号'}, NOW)),
+        ['math', 'undated'],
+    );
+    assert.deepEqual(
+        articleKeys(filterArticles(articles, {...emptyArticleFilter(), timeWindow: '7d'}, NOW)),
+        ['math', 'photo'],
+    );
+    assert.deepEqual(
+        articleKeys(filterArticles(articles, {...emptyArticleFilter(), timeWindow: '30d'}, NOW)),
+        ['math', 'photo', 'festival'],
+    );
+    assert.deepEqual(
+        articleKeys(filterArticles(articles, {...emptyArticleFilter(), timeWindow: '90d'}, NOW)),
+        ['math', 'photo', 'festival'],
+    );
+    assert.deepEqual(
+        articleKeys(filterArticles(articles, {...emptyArticleFilter(), onlyActivity: true}, NOW)),
+        ['math', 'festival', 'undated'],
+    );
+    assert.deepEqual(
+        articleKeys(filterArticles(articles, {
+            ...emptyArticleFilter(), q: '数学', timeWindow: '30d', onlyActivity: true,
+        }, NOW)),
+        ['math', 'festival'],
+    );
+    assert.equal(ARTICLE_TIME_WINDOW_LABELS.all, '全部时间');
+    assert.deepEqual(
+        listArticleAccounts(articles).slice().sort(),
+        ['数学学院号', '哲学学院号', '综合通知号'].sort(),
+    );
 })
 
 test('三态筛选：同维 OR、维间 AND、屏蔽优先', () => {
@@ -513,6 +671,55 @@ test('推荐评分：受众、学科与文本信号；受众冲突不进入“�
     assert.equal(recommendEvent(events.get('math')!, emptyProfile(), data.accounts).recommended, false)
 })
 
+test('推荐评分：活动院系标签精确匹配加分；未匹配不产生冲突', () => {
+    const data = normalizePayload({
+        generated_at: '2026-12-17T09:00:00+08:00',
+        accounts: [{name: '综合通知号', kind: '官方'}],
+        taxonomy: {kinds: ['官方'], categories: ['其他'], disciplines: ['其他']},
+        groups: [{
+            title: '活动院系',
+            events: [
+                {
+                    article_key: 'dept-match', title: '校园开放日', discipline: '其他',
+                    category: '其他', sources: ['综合通知号'], departments: ['数学科学学院'],
+                    deadline: '2026-12-30',
+                },
+                {
+                    article_key: 'dept-other', title: '校园开放日', discipline: '其他',
+                    category: '其他', sources: ['综合通知号'], departments: ['哲学学院'],
+                    deadline: '2026-12-30',
+                },
+                {
+                    article_key: 'no-dept', title: '校园开放日', discipline: '其他',
+                    category: '其他', sources: ['综合通知号'], deadline: '2026-12-30',
+                },
+            ],
+        }],
+    });
+    const profile = recommendationProfile();
+    const map = buildRecommendationMap(data, profile);
+    const events = new Map(data.groups[0].events.map(event => [event.article_key, event]));
+
+    const matched = map.get(events.get('dept-match')!);
+    assert.equal(matched?.audience, 'general');
+    assert.equal(matched?.recommended, true);
+    assert.ok((matched?.score ?? 0) >= RECOMMENDATION_THRESHOLD);
+    assert.ok(matched?.reasons.includes('活动院系匹配：数学科学学院'));
+
+    // 未包含档案院系：不制造受众冲突、不推荐，但普通浏览和旧逻辑保持可见。
+    const other = map.get(events.get('dept-other')!);
+    assert.equal(other?.audience, 'general');
+    assert.equal(other?.recommended, false);
+    assert.equal(other?.score, 0);
+    assert.equal(other?.reasons.some(reason => reason.startsWith('活动院系匹配')), false);
+    assert.equal(map.get(events.get('no-dept')!)?.score, 0);
+
+    const all = filterActivities(data, browse(), new Set(), NOW, map);
+    assert.deepEqual(keys(all).sort(), ['dept-match', 'dept-other', 'no-dept']);
+    const only = filterActivities(data, browse({recommendedOnly: true}), new Set(), NOW, map);
+    assert.deepEqual(keys(only), ['dept-match']);
+})
+
 test('推荐排序与“只看推荐”：保留普通活动，无档案时回退普通浏览', () => {
     const data = recommendationPayload()
     const profile = recommendationProfile()
@@ -635,6 +842,13 @@ test('插件清单、数据源与内置快照一致', () => {
     const snapshot = normalizePayload(JSON.parse(readFileSync(resolve(root, 'src/snapshot.json'), 'utf8')))
     assert.ok(snapshot.total > 0, '内置快照至少应有一条活动，便于离线首屏')
     assert.ok(snapshot.generated_at)
+    // 旧版内置快照即使没有新字段，也应按空数组兼容。
+    assert.ok(Array.isArray(snapshot.articles))
+    for (const group of snapshot.groups) {
+        for (const event of group.events) {
+            assert.ok(Array.isArray(event.departments), `快照活动 ${event.article_key} 的 departments 应为数组`)
+        }
+    }
     for (const account of snapshot.accounts) {
         for (const key of ['departments', 'educationLevels', 'campuses', 'majors', 'grades'] as const) {
             assert.ok(Array.isArray(account.audience[key]), `快照账号 ${account.name} 的 audience.${key} 应为数组`)

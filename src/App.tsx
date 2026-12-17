@@ -2,22 +2,29 @@ import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import type {PluginClient} from '@host/plugin-sdk'
 import {copyText, loadActivities, type LoadOutcome} from './api'
 import {
+    ARTICLE_TIME_WINDOW_LABELS,
+    ARTICLE_TIME_WINDOWS,
     DIMENSIONS,
     DIMENSION_LABELS,
     SORT_LABELS,
     activeFilterCount,
     activeTotals,
+    emptyArticleFilter,
     emptyBrowse,
     filterActivities,
+    filterArticles,
     firstUseSort,
     formatDateTime,
     isStale,
+    listArticleAccounts,
     listSources,
     normalizeBrowse,
     normalizeTriState,
     reviewBadgeText,
     safeHttpUrl,
+    type ActivityArticle,
     type ActivityEvent,
+    type ArticleFilterState,
     type BrowseState,
     type Dimension,
     type SortMode,
@@ -67,14 +74,150 @@ function toggleValue(setter: Setter<Set<string>>, key: string) {
 
 function badgesFor(event: ActivityEvent): string[] {
     const badges: string[] = []
-    if (event.category) badges.push(event.category)
-    if (event.discipline) badges.push(event.discipline)
-    for (const kind of event.tags.kinds) badges.push(kind)
-    if (event.is_new) badges.push('新')
+    const seen = new Set<string>()
+    const push = (value: string) => {
+        if (!value || seen.has(value)) return
+        seen.add(value)
+        badges.push(value)
+    }
+    if (event.category) push(event.category)
+    if (event.discipline) push(event.discipline)
+    for (const kind of event.tags.kinds) push(kind)
+    for (const department of event.departments) push(department)
+    if (event.is_new) push('新')
     const review = reviewBadgeText(event)
-    if (review) badges.push(review)
-    if (event.manual_edited) badges.push('已校正')
+    if (review) push(review)
+    if (event.manual_edited) push('已校正')
     return badges
+}
+
+function ArticleBrowser(props: {
+    articles: ActivityArticle[]
+    filter: ArticleFilterState
+    onFilterChange: (filter: ArticleFilterState) => void
+    onOpen: (url: string) => void
+    onClose: () => void
+}) {
+    const {articles, filter} = props
+    const accounts = useMemo(() => listArticleAccounts(articles), [articles])
+    const filtered = useMemo(() => filterArticles(articles, filter), [articles, filter])
+    const hasFilters = Boolean(filter.q.trim() || filter.account
+        || filter.timeWindow !== 'all' || filter.onlyActivity)
+    const clearFilters = () => props.onFilterChange(emptyArticleFilter())
+
+    return <div
+        className="modal-backdrop"
+        role="presentation"
+        onMouseDown={event => {
+            if (event.target === event.currentTarget) props.onClose()
+        }}
+    >
+        <div
+            className="modal article-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="article-browser-title"
+        >
+            <div className="modal-head">
+                <h2 id="article-browser-title">所有公众号文章</h2>
+                <button type="button" className="button" onClick={props.onClose}>关闭</button>
+            </div>
+            {articles.length === 0
+                ? <div className="state article-empty">
+                    <p>当前数据没有包含公众号文章索引。</p>
+                    <p className="article-empty-hint">旧版数据源可能尚未提供该字段；活动列表不受影响。</p>
+                </div>
+                : <>
+                    <div className="article-filters">
+                        <input
+                            type="search"
+                            className="search-input"
+                            value={filter.q}
+                            autoFocus
+                            onChange={event => {
+                                const q = event.target.value
+                                props.onFilterChange({...filter, q})
+                            }}
+                            placeholder="搜索文章标题…"
+                            aria-label="搜索文章标题"
+                        />
+                        <label className="select-label">
+                            <span>公众号</span>
+                            <select
+                                value={filter.account}
+                                onChange={event => {
+                                    const account = event.target.value
+                                    props.onFilterChange({...filter, account})
+                                }}
+                                aria-label="按公众号筛选"
+                            >
+                                <option value="">全部公众号</option>
+                                {accounts.map(account =>
+                                    <option key={account} value={account}>{account}</option>)}
+                            </select>
+                        </label>
+                        <label className="select-label">
+                            <span>发布时间</span>
+                            <select
+                                value={filter.timeWindow}
+                                onChange={event => {
+                                    const timeWindow = event.target.value as ArticleFilterState['timeWindow']
+                                    props.onFilterChange({...filter, timeWindow})
+                                }}
+                                aria-label="按发布时间筛选"
+                            >
+                                {ARTICLE_TIME_WINDOWS.map(window =>
+                                    <option key={window} value={window}>
+                                        {ARTICLE_TIME_WINDOW_LABELS[window]}
+                                    </option>)}
+                            </select>
+                        </label>
+                        <label className="checkbox-label">
+                            <input
+                                type="checkbox"
+                                checked={filter.onlyActivity}
+                                onChange={event => {
+                                    const onlyActivity = event.target.checked
+                                    props.onFilterChange({...filter, onlyActivity})
+                                }}
+                            /> 只看已识别活动
+                        </label>
+                        {hasFilters &&
+                            <button type="button" className="text-button" onClick={clearFilters}>清空筛选</button>}
+                    </div>
+                    <div className="article-count" role="status">
+                        显示 {filtered.length} / 共 {articles.length} 篇文章
+                    </div>
+                    {filtered.length === 0
+                        ? <div className="state">
+                            <p>没有符合条件的文章，试试放宽筛选条件。</p>
+                            {hasFilters &&
+                                <button type="button" className="button" onClick={clearFilters}>清空筛选</button>}
+                        </div>
+                        : <ul className="article-list">
+                            {filtered.map((article, index) => {
+                                const published = formatDateTime(article.published_at)
+                                return <li className="article-row" key={`${article.article_key}:${index}`}>
+                                    {article.url
+                                        ? <button
+                                            type="button"
+                                            className="article-title"
+                                            title="打开原文"
+                                            onClick={() => props.onOpen(article.url)}
+                                        >{article.title}</button>
+                                        : <span className="article-title">{article.title}</span>}
+                                    <div className="article-meta">
+                                        {article.account && <span>{article.account}</span>}
+                                        {published && <span>{published}</span>}
+                                        {!article.account && !published && <span>账号与发布时间未知</span>}
+                                        {article.is_activity && <span className="badge badge-new">活动</span>}
+                                    </div>
+                                </li>
+                            })}
+                        </ul>}
+                </>}
+        </div>
+    </div>
 }
 
 function ChipGroup(props: {
@@ -189,6 +332,8 @@ export function App({client}: {client: PluginClient}) {
     const [refreshing, setRefreshing] = useState(false)
     const [filtersOpen, setFiltersOpen] = useState(() => window.innerWidth >= 900)
     const [toast, setToast] = useState('')
+    const [articlesOpen, setArticlesOpen] = useState(false)
+    const [articleFilter, setArticleFilter] = useState<ArticleFilterState>(emptyArticleFilter)
     const [host, setHost] = useState<HostKind>('desktop')
     // 消息偏好只保存在 React 内存中；绝不写入 storage，也不随网络请求发出。
     const [profile, setProfile] = useState<UserProfile>(emptyProfile)
@@ -207,6 +352,21 @@ export function App({client}: {client: PluginClient}) {
     }, [])
 
     useEffect(() => () => window.clearTimeout(toastTimer.current), [])
+
+    // 文章浏览弹层打开时：Esc 关闭并锁住背景滚动。
+    useEffect(() => {
+        if (!articlesOpen) return
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setArticlesOpen(false)
+        }
+        const previousOverflow = document.body.style.overflow
+        document.body.style.overflow = 'hidden'
+        document.addEventListener('keydown', onKeyDown)
+        return () => {
+            document.removeEventListener('keydown', onKeyDown)
+            document.body.style.overflow = previousOverflow
+        }
+    }, [articlesOpen])
 
     // 宿主有 8 秒启动超时：先把连接标记为就绪，再慢慢拉取/渲染数据。
     useEffect(() => {
@@ -449,6 +609,13 @@ export function App({client}: {client: PluginClient}) {
                 <p className="subtitle">复旦大学相关微信公众号 · 当前可报名活动</p>
             </div>
             <div className="top-actions">
+                <button
+                    type="button"
+                    className="button"
+                    onClick={() => setArticlesOpen(true)}
+                    disabled={!payload}
+                    title="浏览已抓取的全部公众号文章"
+                >所有公众号文章</button>
                 <label className="select-label">
                     <span>主题</span>
                     <select value={theme} onChange={event => setTheme(normalizeTheme(event.target.value))}>
@@ -680,6 +847,14 @@ export function App({client}: {client: PluginClient}) {
             <p>收藏和已读只保存在当前设备，不会同步到其他终端。</p>
             {outcome?.source === 'snapshot' && <p>当前显示插件内置快照，可能不是最新数据。</p>}
         </footer>}
+
+        {articlesOpen && payload && <ArticleBrowser
+            articles={payload.articles}
+            filter={articleFilter}
+            onFilterChange={setArticleFilter}
+            onOpen={url => void openExternal(url)}
+            onClose={() => setArticlesOpen(false)}
+        />}
 
         {toast && <div className="toast" role="status">{toast}</div>}
     </div>

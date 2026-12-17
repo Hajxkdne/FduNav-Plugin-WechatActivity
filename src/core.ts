@@ -37,6 +37,18 @@ export interface ActivityEvent {
     review_status: string;
     review_reason: string;
     tags: ActivityTags;
+    /** 活动面向的 FduNav 官方院系全称；旧数据缺失时为空数组。 */
+    departments: string[];
+}
+
+/** 公众号文章索引条目；与活动抽取无关，用于“所有公众号文章”浏览。 */
+export interface ActivityArticle {
+    article_key: string;
+    title: string;
+    url: string;
+    account: string;
+    published_at: string;
+    is_activity: boolean;
 }
 
 export interface ActivityGroup {
@@ -63,6 +75,8 @@ export interface ActivityPayload {
     taxonomy: Taxonomy;
     groups: ActivityGroup[];
     accounts: ActivityAccount[];
+    /** 全部已抓取公众号文章索引；旧版数据缺失时为空数组。 */
+    articles: ActivityArticle[];
 }
 
 export interface BrowseState {
@@ -90,6 +104,15 @@ export interface FilterResult {
     recommended: number;
 }
 
+export type ArticleTimeWindow = 'all' | '7d' | '30d' | '90d';
+
+export interface ArticleFilterState {
+    q: string;
+    account: string;
+    timeWindow: ArticleTimeWindow;
+    onlyActivity: boolean;
+}
+
 export const DIMENSIONS: readonly Dimension[] = ['kinds', 'categories', 'disciplines'];
 export const DIMENSION_LABELS: Record<Dimension, string> = {
     kinds: '公众号类型',
@@ -102,6 +125,13 @@ export const SORT_LABELS: Record<SortMode, string> = {
     start: '最近开始',
     title: '按标题',
 };
+export const ARTICLE_TIME_WINDOWS: readonly ArticleTimeWindow[] = ['all', '7d', '30d', '90d'];
+export const ARTICLE_TIME_WINDOW_LABELS: Record<ArticleTimeWindow, string> = {
+    all: '全部时间',
+    '7d': '最近7天',
+    '30d': '最近30天',
+    '90d': '最近90天',
+};
 
 function record(value: unknown): Record<string, unknown> | null {
     return value && typeof value === 'object' && !Array.isArray(value)
@@ -113,11 +143,27 @@ function text(value: unknown, limit = 4000): string {
     return String(value).slice(0, limit).trim();
 }
 
+/** 只接受字符串（不接受数字/布尔），用于文章索引这类外来数据。 */
+function strictText(value: unknown, limit = 4000): string {
+    return typeof value === 'string' ? value.slice(0, limit).trim() : '';
+}
+
 function stringList(value: unknown, limit = 64): string[] {
     if (!Array.isArray(value)) return [];
     const out: string[] = [];
     for (const item of value.slice(0, limit)) {
         const value = text(item, 200);
+        if (value && !out.includes(value)) out.push(value);
+    }
+    return out;
+}
+
+/** 与 stringList 相同，但只接受字符串条目，忽略数字/布尔/对象。 */
+function strictStringList(value: unknown, limit = 64): string[] {
+    if (!Array.isArray(value)) return [];
+    const out: string[] = [];
+    for (const item of value.slice(0, limit)) {
+        const value = strictText(item, 200);
         if (value && !out.includes(value)) out.push(value);
     }
     return out;
@@ -194,7 +240,75 @@ export function normalizeEvent(raw: unknown): ActivityEvent | null {
             categories: stringList(rawTags.categories),
             disciplines: stringList(rawTags.disciplines),
         },
+        departments: strictStringList(item.departments),
     };
+}
+
+/** 规范化单篇文章；标题缺失/非字符串时丢弃，URL 仅保留安全 http(s) 地址。 */
+export function normalizeArticle(raw: unknown): ActivityArticle | null {
+    const item = record(raw);
+    if (!item) return null;
+    const title = strictText(item.title, 300);
+    if (!title) return null;
+    return {
+        article_key: strictText(item.article_key, 300),
+        title,
+        url: safeHttpUrl(item.url) ?? '',
+        account: strictText(item.account, 200),
+        published_at: strictText(item.published_at, 64),
+        is_activity: item.is_activity === true,
+    };
+}
+
+export function normalizeArticles(raw: unknown): ActivityArticle[] {
+    if (!Array.isArray(raw)) return [];
+    return raw.map(normalizeArticle).filter((item): item is ActivityArticle => item !== null);
+}
+
+export function emptyArticleFilter(): ArticleFilterState {
+    return {q: '', account: '', timeWindow: 'all', onlyActivity: false};
+}
+
+const ARTICLE_TIME_WINDOW_DAYS: Record<Exclude<ArticleTimeWindow, 'all'>, number> = {
+    '7d': 7,
+    '30d': 30,
+    '90d': 90,
+};
+
+function articleWithinWindow(article: ActivityArticle, timeWindow: ArticleTimeWindow, now: Date): boolean {
+    if (timeWindow === 'all') return true;
+    if (!article.published_at) return false;
+    const published = new Date(article.published_at).getTime();
+    if (Number.isNaN(published)) return false;
+    return published >= now.getTime() - ARTICLE_TIME_WINDOW_DAYS[timeWindow] * 86_400_000;
+}
+
+/**
+ * “所有公众号文章”的纯筛选逻辑：标题搜索、账号、发布时间窗口与只看已识别活动。
+ * 保持原始顺序；无法解析发布时间的文章只在“全部时间”下显示。
+ */
+export function filterArticles(
+    articles: readonly ActivityArticle[],
+    filter: ArticleFilterState,
+    now: Date = new Date(),
+): ActivityArticle[] {
+    const terms = filter.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return articles.filter(article => {
+        if (filter.account && article.account !== filter.account) return false;
+        if (filter.onlyActivity && !article.is_activity) return false;
+        if (!articleWithinWindow(article, filter.timeWindow, now)) return false;
+        if (terms.length) {
+            const title = article.title.toLowerCase();
+            if (!terms.every(term => title.includes(term))) return false;
+        }
+        return true;
+    });
+}
+
+/** 文章索引中出现过的公众号，供账号下拉框使用。 */
+export function listArticleAccounts(articles: readonly ActivityArticle[]): string[] {
+    return unique(articles.map(article => article.account))
+        .sort((a, b) => a.localeCompare(b, 'zh-Hans-CN'));
 }
 
 /**
@@ -254,6 +368,7 @@ export function normalizePayload(raw: unknown): ActivityPayload {
         taxonomy,
         groups,
         accounts,
+        articles: normalizeArticles(root.articles),
     };
 }
 
@@ -319,6 +434,7 @@ function eventHaystack(event: ActivityEvent): string {
     return [
         event.title, event.summary, event.location, event.category, event.discipline,
         event.registration_method, event.fee, ...event.sources, ...event.tags.kinds,
+        ...event.departments,
     ].join(' ').toLowerCase();
 }
 
