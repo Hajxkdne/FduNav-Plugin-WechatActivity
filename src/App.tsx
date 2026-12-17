@@ -597,7 +597,7 @@ export function App({client}: {client: PluginClient}) {
         : profileStatus === 'error'
             ? `读取失败：${profileError || '宿主未返回消息偏好'}；可重试，或继续普通浏览。`
             : usableProfile
-                ? '推荐只在本机计算；档案不上传、不写入插件存储，也不使用性别信息。'
+                ? ''
                 : '档案信息不足，暂不启用推荐；全部活动仍可浏览。'
     const profileActionLabel = profileStatus === 'loading' ? '读取中…' : profileStatus === 'error' ? '重试' : '刷新档案'
     const recommendedOnlyActive = usableProfile && browse.recommendedOnly
@@ -649,7 +649,7 @@ export function App({client}: {client: PluginClient}) {
                             <div className="profile-main">
                                 <span className="profile-title">推荐档案</span>
                                 <span className="profile-value">{profileText}</span>
-                                <span className="profile-hint">{profileHint}</span>
+                                {profileHint && <span className="profile-hint">{profileHint}</span>}
                             </div>
                             <button
                                 type="button"
