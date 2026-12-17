@@ -1,6 +1,9 @@
 {
-  "dataUrl": "https://hajxkdne.github.io/fudan-vx-activity-collection/activities.json",
-  "dataOrigin": "https://hajxkdne.github.io",
+  "dataUrl": "https://cdn.jsdelivr.net/gh/Hajxkdne/fudan-vx-activity-collection@main/activities.json",
+  "dataOrigin": "https://cdn.jsdelivr.net",
+  "dataFallbackUrls": [
+    "https://hajxkdne.github.io/fudan-vx-activity-collection/activities.json"
+  ],
   "cacheKey": "cache:activities:v1",
   "prefsKey": "prefs:v1"
 }

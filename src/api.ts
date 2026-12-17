@@ -37,8 +37,10 @@ function errorText(error: unknown): string {
 }
 
 /**
- * 加载顺序：GitHub Pages 实时 JSON → 上次成功缓存 → 内置快照。
- * 这样三端在离线/网络受限时仍能看到最近一次已知活动，并明确标出来源。
+ * 加载顺序：jsDelivr（GitHub 仓库数据的 CDN）→ GitHub Pages 兜底 → 上次缓存 → 内置快照。
+ * FduNav 的网络服务会拒绝解析到回环/私有地址的目标；当本机 GitHub 域名被 hosts/代理
+ * 指向 127.0.0.1 时，jsDelivr 仍可从公网读取同一份 GitHub 数据。每个来源都受
+ * plugin.json 的 hostPermissions 约束。
  */
 export async function loadActivities(client: DataClient): Promise<LoadOutcome> {
     let cached: CachedPayload | null = null;
@@ -49,44 +51,50 @@ export async function loadActivities(client: DataClient): Promise<LoadOutcome> {
         // 存储不可用不阻塞实时数据
     }
 
-    try {
-        const response = await client.net.fetch({
-            url: `${config.dataUrl}?t=${Date.now()}`,
-            method: 'GET',
-            responseType: 'json',
-            timeoutMs: 20_000,
-        });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const payload = normalizePayload(response.body);
-        if (!payload.groups.length && payload.total === 0) {
-            // 合法的空结果也接受，但保留 generated_at；避免把错误对象当空数据。
-            const generated = payload.generated_at;
-            if (!generated) throw new Error('返回内容不是有效的 activities.json');
-        }
-        const savedAt = new Date().toISOString();
+    const liveUrls = [config.dataUrl, ...(config.dataFallbackUrls ?? [])];
+    const failures: string[] = [];
+    for (const liveUrl of liveUrls) {
         try {
-            await client.storage.set(config.cacheKey, {saved_at: savedAt, payload});
-        } catch {
-            // 缓存失败不影响本次展示
+            const response = await client.net.fetch({
+                url: `${liveUrl}?t=${Date.now()}`,
+                method: 'GET',
+                responseType: 'json',
+                timeoutMs: 20_000,
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const payload = normalizePayload(response.body);
+            if (!payload.groups.length && payload.total === 0) {
+                // 合法的空结果也接受，但保留 generated_at；避免把错误对象当空数据。
+                const generated = payload.generated_at;
+                if (!generated) throw new Error('返回内容不是有效的 activities.json');
+            }
+            const savedAt = new Date().toISOString();
+            try {
+                await client.storage.set(config.cacheKey, {saved_at: savedAt, payload});
+            } catch {
+                // 缓存失败不影响本次展示
+            }
+            return {payload, source: 'network', savedAt, message: ''};
+        } catch (error) {
+            failures.push(`${new URL(liveUrl).host}: ${errorText(error)}`);
         }
-        return {payload, source: 'network', savedAt, message: ''};
-    } catch (error) {
-        const message = errorText(error);
-        if (cached) {
-            return {
-                payload: normalizePayload(cached.payload),
-                source: 'cache',
-                savedAt: cached.saved_at,
-                message: `实时更新失败，正在显示上次缓存：${message}`,
-            };
-        }
+    }
+
+    const message = failures.join('；') || '实时数据获取失败';
+    if (cached) {
         return {
-            payload: normalizePayload(snapshot),
-            source: 'snapshot',
-            savedAt: normalizePayload(snapshot).generated_at,
-            message: `实时更新失败，正在显示内置快照：${message}`,
+            payload: normalizePayload(cached.payload),
+            source: 'cache',
+            savedAt: cached.saved_at,
+            message: `实时更新失败，正在显示上次缓存：${message}`,
         };
     }
+    return {
+        payload: normalizePayload(snapshot),
+        source: 'snapshot',
+        savedAt: normalizePayload(snapshot).generated_at,
+        message: `实时更新失败，正在显示内置快照：${message}`,
+    };
 }
 
 export async function copyText(text: string): Promise<boolean> {

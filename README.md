@@ -5,7 +5,7 @@ FduNav Desktop、FduNav Mobile，以及作为整窗主题/页面容器的 FduNav
 
 - 插件 ID：`org.fdunav.wechat-activity`
 - 仓库：<https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity>
-- 版本：`1.3.1`
+- 版本：`1.3.2`
 - 页面：`pages/activities`（在宿主中显示为「复旦活动」）
 - 数据源：GitHub Pages 上的公开静态 `activities.json`（由采集/处理项目 `wechat_activity_collector` 的 GitHub Actions 更新）
 - 许可证：AGPL-3.0-only
@@ -76,8 +76,8 @@ https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity/releases/latest/downloa
 ### 4. 通过市场分发
 
 1. 本仓库：<https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity>（插件代码为 AGPL-3.0-ready）。
-2. 推送 `v1.3.1` tag 后，[release workflow](.github/workflows/release.yml) 会自动创建 GitHub Release 并上传
-   资产名 **`package.zip`**；也可以手动创建 Release，tag 使用 `v1.3.1`，确认最新 Release 的资产名为
+2. 推送 `v1.3.2` tag 后，[release workflow](.github/workflows/release.yml) 会自动创建 GitHub Release 并上传
+   资产名 **`package.zip`**；也可以手动创建 Release，tag 使用 `v1.3.2`，确认最新 Release 的资产名为
    **`package.zip`**。
 3. 向 `CPJiNan/FduNav-Desktop` 仓库根 `plugins.json` 的 `plugins` 数组提 PR：
 
@@ -98,9 +98,11 @@ https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity/releases/latest/downloa
 ```text
 wechat_activity_collector (GitHub Actions)
   └─ scripts/export_public.py → activities.json（schema_version: 2 + accounts[].audience + 可选 review_status/review_reason）
-       └─ fudan_activity_site (GitHub Pages) → https://hajxkdne.github.io/fudan-vx-activity-collection/activities.json
-            └─ 本插件 net.fetch（需 hostPermissions + accessPermissions:["net"]）
-                 └─ 规范化/缓存/筛选/排序 → 三端同一页面
+       └─ fudan_activity_site (GitHub)
+            ├─ jsDelivr CDN（首选）→ https://cdn.jsdelivr.net/gh/Hajxkdne/fudan-vx-activity-collection@main/activities.json
+            └─ GitHub Pages（兜底）→ https://hajxkdne.github.io/fudan-vx-activity-collection/activities.json
+                 └─ 本插件 net.fetch（需 hostPermissions + accessPermissions:["net"]）
+                      └─ 规范化/缓存/筛选/排序 → 三端同一页面
 
 FduNav 消息偏好（client.call('messagePreferences.get')，可选 onChanged 订阅）
   └─ 只保留在插件页面内存中
@@ -114,7 +116,7 @@ FduNav 消息偏好（client.call('messagePreferences.get')，可选 onChanged �
 |---|---|
 | `permissions: ["plugins"]` | 调用 `plugins.openLink` 打开原文/报名链接（该权限同时也暴露插件管理服务，属于宿主现有粗粒度权限） |
 | `permissions: ["messagePreferences"]` | 调用 `messagePreferences.get`（以及可选的 `messagePreferences.onChanged`）读取用户填写的消息偏好用于本地推荐；宿主按服务粒度授权，未授予时插件仍可正常浏览 |
-| `accessPermissions: ["net"]` + `hostPermissions: ["https://hajxkdne.github.io"]` | 用宿主网络网关读取公开 JSON |
+| `accessPermissions: ["net"]` + `hostPermissions: ["https://cdn.jsdelivr.net", "https://hajxkdne.github.io"]` | 用宿主网络网关读取公开 JSON（jsDelivr 首选、GitHub Pages 兜底） |
 
 - **只消费公开静态 JSON**：采集后台只在本机/私有仓库运行，旧的邮件门户与安卓端已经归档。
   FduNav 插件网关只接受 HTTPS + 精确域名，且没有 Cookie 登录能力，因此本插件不连接任何登录接口。
@@ -191,11 +193,20 @@ npm run check       # 以上全部
 当前数据源固定为：
 
 ```json
-"dataUrl": "https://hajxkdne.github.io/fudan-vx-activity-collection/activities.json"
+{
+  "dataUrl": "https://cdn.jsdelivr.net/gh/Hajxkdne/fudan-vx-activity-collection@main/activities.json",
+  "dataOrigin": "https://cdn.jsdelivr.net",
+  "dataFallbackUrls": [
+    "https://hajxkdne.github.io/fudan-vx-activity-collection/activities.json"
+  ]
+}
 ```
 
-若迁移域名，需要同时改 `src/config.json` 的 `dataUrl` / `dataOrigin`、`plugin.json` 的
-`hostPermissions`，然后重新构建、打包；`npm run validate` 会检查三者一致。
+优先走 jsDelivr（它从同一个公开 GitHub 仓库读取 `activities.json`），失败再尝试 GitHub Pages。
+这样即使本机把 GitHub Pages/GitHub 域名映射到 `127.0.0.1`、触发 FduNav 的“目标网络未获准”，
+jsDelivr 仍能作为公网来源工作。若迁移域名，需要同时改 `src/config.json` 的
+`dataUrl` / `dataOrigin` / `dataFallbackUrls`、`plugin.json` 的 `hostPermissions`，然后重新构建、打包；
+`npm run validate` 会检查这些 origin 都已在清单中。
 
 ### 与 RhineLabUI 的适配
 
@@ -210,7 +221,8 @@ npm run check       # 以上全部
 - 仅做只读浏览；不能在插件内管理公众号、修改来源账号或编辑活动。插件侧按 Asia/Shanghai 的截止/结束时间隐藏过期活动；活动是否“进行中”没有独立分组。运营者在独立的采集项目 `webui`（8000，仅本机）审核编辑。
 - 静态 `activities.json` 由采集项目的 GitHub Actions 更新；若 Actions 失败或静态站未更新，插件会显示旧数据/快照并给出“超过 48 小时未更新”提示。
 - FduNav 的网络服务会拒绝解析到回环/私有地址的公网目标。若本机 hosts 或代理把 `github.io`/`github.com`
-  映射到 `127.0.0.1`，页面会显示“实时更新失败…目标网络未获准”并保留内置快照；请放行域名或换用可访问的网络。
+  映射到 `127.0.0.1`，GitHub Pages 直连会显示“目标网络未获准”；因此 1.3.2 起首选 jsDelivr 的同一份
+  GitHub 数据，GitHub Pages 仅作兜底。若 jsDelivr 也不可达，则回退缓存/内置快照。
 - 收藏/已读只存当前设备（FduNav 插件 storage），不同端之间不同步。
 - 推荐质量取决于档案完整度与采集端维护的 `accounts[].audience` 标签；旧 JSON 没有受众标签时只能依据学科
   与事件文本，推荐数量会更少（仍不会隐藏普通活动）。
@@ -224,7 +236,9 @@ npm run check       # 以上全部
 
 ## 版本记录
 
-- **1.3.1（当前）**：内置快照更新为 2026-12-17 19:15 的公开数据（8 个当前可报名活动、152 条全部公众号
+- **1.3.2（当前）**：实时数据优先从 jsDelivr 读取同一份 GitHub 公开仓库的 `activities.json`，
+  GitHub Pages 作为兜底；解决本机 GitHub 域名解析到 `127.0.0.1` 时 FduNav 网络拒绝实时读取的问题。
+- **1.3.1**：内置快照更新为 2026-12-17 19:15 的公开数据（8 个当前可报名活动、152 条全部公众号
   文章索引，含当前活动的院系标签）；其余代码与 1.3.0 相同。
 - **1.3.0**：活动卡展示院系标签并用于本地推荐加权；新增“所有公众号文章”索引浏览（标题/公众号/
   发布时间/只看活动筛选）；兼容缺少 `departments`、`articles` 的旧数据。
@@ -238,8 +252,8 @@ npm run check       # 以上全部
 
 ## 验证
 
-- `npm run check`：TypeScript 类型检查、**21** 个纯函数测试、构建、打包、清单/CSP/zip 校验；
-  `plugin.json` 与 `package.json` 均为 `1.3.1`。
+- `npm run check`：TypeScript 类型检查、**22** 个纯函数测试、构建、打包、清单/CSP/zip 校验；
+  `plugin.json` 与 `package.json` 均为 `1.3.2`。
 - 已在 FduNav Desktop v1.0.0（仓库源码构建）中用真实 `plugins:install-archive` / `plugins:set-enabled`
   安装启用，并在真实 Electron 窗口中加载 `fdunav-plugin://org.fdunav.wechat-activity/index.html`；
   真实宿主的 `messagePreferences` 读取、推荐排序与“只看推荐”已验证（该次数据来自内置 v2 快照）。

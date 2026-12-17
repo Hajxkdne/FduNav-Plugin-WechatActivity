@@ -30,6 +30,14 @@ check(dataUrl.protocol === 'https:', 'config.json: dataUrl 必须是 HTTPS')
 check(dataUrl.origin === config.dataOrigin, 'config.json: dataOrigin 与 dataUrl 不一致')
 check(!/^https?:\/\/(?:127\.0\.0\.1|localhost|\d+\.\d+\.\d+\.\d+)/i.test(config.dataUrl),
     'config.json: 不能使用本机/IP 数据源（FduNav 会拒绝）')
+const fallbackUrls = Array.isArray(config.dataFallbackUrls) ? config.dataFallbackUrls : []
+for (const raw of fallbackUrls) {
+    const fallback = new URL(raw)
+    check(fallback.protocol === 'https:', 'config.json: dataFallbackUrls 必须是 HTTPS')
+    check(manifest.hostPermissions?.includes(fallback.origin), 'plugin.json: hostPermissions 未包含回退数据源 origin')
+    check(!/^https?:\/\/(?:127\.0\.0\.1|localhost|\d+\.\d+\.\d+\.\d+)/i.test(raw),
+        'config.json: 回退数据源不能使用本机/IP 地址')
+}
 
 const dist = resolve(root, 'dist')
 const html = await readFile(resolve(dist, 'index.html'), 'utf8')

@@ -28,6 +28,7 @@ import {
     type ActivityPayload,
     type BrowseState,
 } from '../src/core'
+import {loadActivities, type DataClient} from '../src/api'
 import {
     KNOWN_CAMPUSES,
     KNOWN_DEPARTMENTS,
@@ -824,6 +825,30 @@ test('旧版无 audience 数据仍按学科/文本推荐；空档案完全回退
     assert.equal(filterActivities(data, browse({recommendedOnly: true}), new Set(), NOW).matched, data.total)
 })
 
+test('实时数据：jsDelivr 失败时回退 GitHub Pages', async () => {
+    const snapshotBody = JSON.parse(readFileSync(resolve(process.cwd(), 'src/snapshot.json'), 'utf8'))
+    const calls: string[] = []
+    const client: DataClient = {
+        storage: {
+            get: async () => null,
+            set: async () => undefined,
+        },
+        net: {
+            fetch: async (request: {url: string}) => {
+                calls.push(request.url)
+                if (calls.length === 1) throw new Error('目标网络未获准')
+                return {status: 200, ok: true, body: snapshotBody}
+            },
+        },
+    }
+    const outcome = await loadActivities(client)
+    assert.equal(outcome.source, 'network')
+    assert.equal(calls.length, 2)
+    assert.match(calls[0], /^https:\/\/cdn\.jsdelivr\.net\//)
+    assert.match(calls[1], /^https:\/\/hajxkdne\.github\.io\//)
+    assert.ok(outcome.payload.total > 0)
+})
+
 test('插件清单、数据源与内置快照一致', () => {
     const root = process.cwd()
     const manifest = JSON.parse(readFileSync(resolve(root, 'plugin.json'), 'utf8'))
@@ -832,7 +857,12 @@ test('插件清单、数据源与内置快照一致', () => {
     assert.equal(manifest.apiVersion, 1)
     assert.match(manifest.version, /^\d+\.\d+\.\d+$/)
     assert.equal(manifest.version, pkg.version)
+    assert.ok(config.dataUrl.startsWith('https://cdn.jsdelivr.net/'))
     assert.ok(manifest.hostPermissions.includes(new URL(config.dataUrl).origin))
+    assert.ok(Array.isArray(config.dataFallbackUrls) && config.dataFallbackUrls.length > 0)
+    for (const fallbackUrl of config.dataFallbackUrls) {
+        assert.ok(manifest.hostPermissions.includes(new URL(fallbackUrl).origin))
+    }
     assert.ok(manifest.accessPermissions.includes('net'))
     assert.ok(manifest.permissions.includes('plugins'))
     assert.ok(manifest.permissions.includes('messagePreferences'))
