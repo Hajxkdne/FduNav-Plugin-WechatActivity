@@ -5,7 +5,7 @@ FduNav Desktop、FduNav Mobile，以及作为整窗主题/页面容器的 FduNav
 
 - 插件 ID：`org.fdunav.wechat-activity`
 - 仓库：<https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity>
-- 版本：`1.3.3`
+- 版本：`1.3.4`
 - 页面：`pages/activities`（在宿主中显示为「复旦活动」）
 - 数据源：GitHub Pages 上的公开静态 `activities.json`（由采集/处理项目 `wechat_activity_collector` 的 GitHub Actions 更新）
 - 许可证：AGPL-3.0-only
@@ -18,7 +18,7 @@ FduNav Desktop、FduNav Mobile，以及作为整窗主题/页面容器的 FduNav
   活动会获得额外加权。
 - 所有公众号文章：页面右上角“所有公众号文章”按钮打开文章索引，可按标题、公众号、发布时间窗口和
   “只看已识别活动”筛选，点击标题打开原文。
-- AI 审核标记：采集端审核为 `needs_review` 的活动在卡片上显示“待审核”（悬停可看审核原因）；`approved` 不显示质量标记；拒绝项由采集端排除。旧数据没有审核字段时继续按置信度显示“待核对”。
+- 不再在活动卡片显示 AI 审核、低置信度或人工编辑状态徽标（不显示“待审核”“待核对”“已校正”）；`review_status`/`review_reason` 字段仍兼容读取，拒绝项由采集端排除，缺失这些字段不影响筛选、排序或推荐。
 - 与采集项目一致的过期判定：有报名截止时间时以截止为准（已开始但仍在报名的活动不隐藏）；已截止/已结束的活动即使存在于旧静态数据中也不显示。
 - 搜索标题、地点、摘要、来源、报名方式；按公众号、活动类型、学科做“不限 → 只看 → 屏蔽”三态筛选。
 - 按公众号来源筛选、只看今日新增、只看收藏；按推荐优先/最近截止/最近开始/标题排序。
@@ -76,8 +76,8 @@ https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity/releases/latest/downloa
 ### 4. 通过市场分发
 
 1. 本仓库：<https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity>（插件代码为 AGPL-3.0-ready）。
-2. 推送 `v1.3.3` tag 后，[release workflow](.github/workflows/release.yml) 会自动创建 GitHub Release 并上传
-   资产名 **`package.zip`**；也可以手动创建 Release，tag 使用 `v1.3.3`，确认最新 Release 的资产名为
+2. 推送 `v1.3.4` tag 后，[release workflow](.github/workflows/release.yml) 会自动创建 GitHub Release 并上传
+   资产名 **`package.zip`**；也可以手动创建 Release，tag 使用 `v1.3.4`，确认最新 Release 的资产名为
    **`package.zip`**。
 3. 向 `CPJiNan/FduNav-Desktop` 仓库根 `plugins.json` 的 `plugins` 数组提 PR：
 
@@ -236,7 +236,8 @@ jsDelivr 仍能作为公网来源工作。若迁移域名，需要同时改 `src
 
 ## 版本记录
 
-- **1.3.3（当前）**：移除推荐档案栏中的本机计算/不上传隐私提示行，其余功能不变。
+- **1.3.4（当前）**：移除活动卡片上的“待审核”“待核对”“已校正”徽标，不再用审核/低置信度/人工编辑状态标记活动。
+- **1.3.3**：移除推荐档案栏中的本机计算/不上传隐私提示行，其余功能不变。
 - **1.3.2**：实时数据优先从 jsDelivr 读取同一份 GitHub 公开仓库的 `activities.json`，
   GitHub Pages 作为兜底；解决本机 GitHub 域名解析到 `127.0.0.1` 时 FduNav 网络拒绝实时读取的问题。
 - **1.3.1**：内置快照更新为 2026-12-17 19:15 的公开数据（8 个当前可报名活动、152 条全部公众号
@@ -253,8 +254,8 @@ jsDelivr 仍能作为公网来源工作。若迁移域名，需要同时改 `src
 
 ## 验证
 
-- `npm run check`：TypeScript 类型检查、**22** 个纯函数测试、构建、打包、清单/CSP/zip 校验；
-  `plugin.json` 与 `package.json` 均为 `1.3.3`。
+- `npm run check`：TypeScript 类型检查、**21** 个纯函数测试、构建、打包、清单/CSP/zip 校验；
+  `plugin.json` 与 `package.json` 均为 `1.3.4`。
 - 已在 FduNav Desktop v1.0.0（仓库源码构建）中用真实 `plugins:install-archive` / `plugins:set-enabled`
   安装启用，并在真实 Electron 窗口中加载 `fdunav-plugin://org.fdunav.wechat-activity/index.html`；
   真实宿主的 `messagePreferences` 读取、推荐排序与“只看推荐”已验证（该次数据来自内置 v2 快照）。

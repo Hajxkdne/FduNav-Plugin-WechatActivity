@@ -21,7 +21,6 @@ import {
     normalizeBrowse,
     normalizePayload,
     normalizeTriState,
-    reviewBadgeText,
     safeHttpUrl,
     sortEvents,
     type ActivityArticle,
@@ -264,30 +263,10 @@ test('normalizePayload 规范化字段、统计与标签', () => {
     assert.equal(b.fee, '免费')
     assert.equal(b.review_status, 'needs_review')
     assert.equal(b.review_reason, '地点待人工确认')
-    assert.equal(reviewBadgeText(data.groups[0].events[0]), '')
-    assert.equal(reviewBadgeText(b), '待审核')
     // 旧版 payload 没有 departments / articles 字段时安全回退为空。
     assert.deepEqual(data.groups[0].events[0].departments, [])
     assert.deepEqual(b.departments, [])
     assert.deepEqual(data.articles, [])
-})
-
-test('reviewBadgeText 兼容未审核旧数据并使用置信度回退', () => {
-    const legacy = normalizePayload({
-        groups: [{title: '旧数据', events: [
-            {title: '低置信度', confidence: 0.5},
-            {title: '低置信度手工', confidence: 0.5, manual_edited: true},
-        ]}],
-    })
-    assert.equal(reviewBadgeText(legacy.groups[0].events[0]), '待核对')
-    assert.equal(reviewBadgeText(legacy.groups[0].events[1]), '')
-
-    const approved = normalizePayload({
-        groups: [{title: '已审核', events: [
-            {title: '低置信度但审核通过', confidence: 0.5, review_status: 'approved'},
-        ]}],
-    })
-    assert.equal(reviewBadgeText(approved.groups[0].events[0]), '')
 })
 
 test('normalizePayload 丢弃坏条目并清理危险 URL', () => {

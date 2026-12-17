@@ -513,16 +513,6 @@ span.event-title {
     color: var(--ok);
 }
 
-.badge-check {
-    background: color-mix(in srgb, var(--warn) 16%, var(--surface));
-    color: var(--warn);
-}
-
-.badge-edited {
-    background: color-mix(in srgb, var(--accent) 16%, var(--surface));
-    color: var(--accent);
-}
-
 .badge-recommend {
     background: color-mix(in srgb, var(--accent) 20%, var(--surface));
     color: var(--accent);

@@ -194,17 +194,6 @@ function dateOnly(value: unknown): string | null {
     return match ? match[0] : null;
 }
 
-/**
- * 数据质量徽标：AI 审核完成时以审核状态为准；未审核的旧数据退回抽取置信度。
- * `approved` 不显示标记；`needs_review` 必须显示“待审核”。
- */
-export function reviewBadgeText(event: ActivityEvent): string {
-    if (event.review_status === 'needs_review') return '待审核'
-    if (event.review_status === 'approved' || event.review_status === 'rejected') return ''
-    if (!event.manual_edited && event.confidence < 0.6) return '待核对'
-    return ''
-}
-
 export function normalizeEvent(raw: unknown): ActivityEvent | null {
     const item = record(raw);
     if (!item) return null;
