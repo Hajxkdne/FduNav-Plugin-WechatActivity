@@ -5,15 +5,16 @@ FduNav Desktop、FduNav Mobile，以及作为整窗主题/页面容器的 FduNav
 
 - 插件 ID：`org.fdunav.wechat-activity`
 - 仓库：<https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity>
-- 版本：`1.1.0`
+- 版本：`1.2.0`
 - 页面：`pages/activities`（在宿主中显示为「复旦活动」）
 - 数据源：GitHub Pages 上的公开静态 `activities.json`（由采集/处理项目 `wechat_activity_collector` 的 GitHub Actions 更新）
 - 许可证：AGPL-3.0-only
-- 兼容：`schema_version: 2` 的 `accounts[].audience` 与旧版无 `audience` 数据
+- 兼容：`schema_version: 2` 的 `accounts[].audience`、AI 审核 `review_status`/`review_reason` 与旧版无这些字段的数据
 
 ## 功能
 
 - 展示当前可报名活动：按截止/开始时间分组，显示类型、学科、公众号类型、时间、地点、费用、报名方式、摘要与来源。
+- AI 审核标记：采集端审核为 `needs_review` 的活动在卡片上显示“待审核”（悬停可看审核原因）；`approved` 不显示质量标记；拒绝项由采集端排除。旧数据没有审核字段时继续按置信度显示“待核对”。
 - 与采集项目一致的过期判定：有报名截止时间时以截止为准（已开始但仍在报名的活动不隐藏）；已截止/已结束的活动即使存在于旧静态数据中也不显示。
 - 搜索标题、地点、摘要、来源、报名方式；按公众号、活动类型、学科做“不限 → 只看 → 屏蔽”三态筛选。
 - 按公众号来源筛选、只看今日新增、只看收藏；按推荐优先/最近截止/最近开始/标题排序。
@@ -71,8 +72,8 @@ https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity/releases/latest/downloa
 ### 4. 通过市场分发
 
 1. 本仓库：<https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity>（插件代码为 AGPL-3.0-ready）。
-2. 推送 `v1.1.0` tag 后，[release workflow](.github/workflows/release.yml) 会自动创建 GitHub Release 并上传
-   资产名 **`package.zip`**；也可以手动创建 Release，tag 使用 `v1.1.0`，确认最新 Release 的资产名为
+2. 推送 `v1.2.0` tag 后，[release workflow](.github/workflows/release.yml) 会自动创建 GitHub Release 并上传
+   资产名 **`package.zip`**；也可以手动创建 Release，tag 使用 `v1.2.0`，确认最新 Release 的资产名为
    **`package.zip`**。
 3. 向 `CPJiNan/FduNav-Desktop` 仓库根 `plugins.json` 的 `plugins` 数组提 PR：
 
@@ -92,7 +93,7 @@ https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity/releases/latest/downloa
 
 ```text
 wechat_activity_collector (GitHub Actions)
-  └─ scripts/export_public.py → activities.json（可选 schema_version: 2 + accounts[].audience）
+  └─ scripts/export_public.py → activities.json（schema_version: 2 + accounts[].audience + 可选 review_status/review_reason）
        └─ fudan_activity_site (GitHub Pages) → https://hajxkdne.github.io/fudan-vx-activity-collection/activities.json
             └─ 本插件 net.fetch（需 hostPermissions + accessPermissions:["net"]）
                  └─ 规范化/缓存/筛选/排序 → 三端同一页面
@@ -123,6 +124,8 @@ FduNav 消息偏好（client.call('messagePreferences.get')，可选 onChanged �
 
 - **数据来源**：`activities.json` 的 `accounts[].audience` 是公开的公众号受众标签；旧 JSON 没有该字段时
   所有维度按空数组（不限）处理，仍可用事件学科与文本做推荐。`schema_version` 变化不影响读取。
+- **审核字段**：`events[].review_status`/`review_reason` 由采集端 AI 审核写入；缺失时按旧数据兼容处理，
+  不影响筛选、排序或推荐。
 - **受众匹配**：空数组表示“不限”；多个维度之间是 AND，同一维度内是 OR。账号的某个受限维度与档案明确
   不符时，该活动不会被标为推荐（但仍在普通排序中显示）。档案缺少该维度字段时只算“部分匹配”，不会
   被当作明确冲突。
@@ -207,20 +210,24 @@ npm run check       # 以上全部
   重新读取，并提供手动“刷新档案”。档案本身不会持久化到插件侧。
 - 教职工只按院系/校区推荐，学历/专业/年级等学生字段即使存在也不参与。
 - 原文链接可能随微信签名过期；报名前请以原文为准。
-- `plugins` 与 `messagePreferences` 权限均按服务粒度授权；升级到 1.1.0 后宿主可能要求重新启用插件。
+- `plugins` 与 `messagePreferences` 权限均按服务粒度授权；若从 1.0.0 升级到带推荐功能的版本，宿主可能要求重新启用插件。
   如果 `messagePreferences` 未授予或读取失败，插件仍可正常浏览。
 - 与 FduNav Desktop 的 `plugins.openLink` 交互在无网络/宿主拒绝时降级为复制链接。
 
 ## 版本记录
 
-- **1.1.0（当前）**：新增 `messagePreferences` 权限与本地推荐（推荐优先排序、“只看推荐”、档案摘要与隐私
+- **1.2.0（当前）**：读取并展示采集端 AI 审核的 `review_status`/`review_reason`，为 `needs_review` 活动增加
+  “待审核”徽标与审核原因提示；旧数据仍按抽取置信度回退显示“待核对”；兼容 `schema_version: 2`；
+  manifest/package 版本同步与离线测试。
+- **1.1.0**：新增 `messagePreferences` 权限与本地推荐（推荐优先排序、“只看推荐”、档案摘要与隐私
   提示、权限/错误回退）；兼容 `schema_version: 2` 的 `accounts[].audience` 与旧版无 `audience` 数据；
   manifest/package 版本同步；补充院系→学科映射与离线测试。
 - **1.0.0**：首个版本，只读浏览公开活动、三态筛选、搜索、收藏/已读与离线缓存。
 
 ## 验证
 
-- `npm run check`：TypeScript 类型检查、纯函数测试、构建、打包、清单/CSP/zip 校验。
+- `npm run check`：TypeScript 类型检查、**17** 个纯函数测试、构建、打包、清单/CSP/zip 校验；
+  `plugin.json` 与 `package.json` 均为 `1.2.0`。
 - 已在 FduNav Desktop v1.0.0（仓库源码构建）中用真实 `plugins:install-archive` / `plugins:set-enabled`
   安装启用，并在真实 Electron 窗口中加载 `fdunav-plugin://org.fdunav.wechat-activity/index.html`；
   真实宿主的 `messagePreferences` 读取、推荐排序与“只看推荐”已验证（该次数据来自内置 v2 快照）。

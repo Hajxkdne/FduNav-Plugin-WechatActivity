@@ -15,6 +15,7 @@ import {
     listSources,
     normalizeBrowse,
     normalizeTriState,
+    reviewBadgeText,
     safeHttpUrl,
     type ActivityEvent,
     type BrowseState,
@@ -70,8 +71,9 @@ function badgesFor(event: ActivityEvent): string[] {
     if (event.discipline) badges.push(event.discipline)
     for (const kind of event.tags.kinds) badges.push(kind)
     if (event.is_new) badges.push('新')
+    const review = reviewBadgeText(event)
+    if (review) badges.push(review)
     if (event.manual_edited) badges.push('已校正')
-    else if (event.confidence < 0.6) badges.push('待核对')
     return badges
 }
 
@@ -144,8 +146,11 @@ function EventCard(props: {
                             : '与本机消息偏好匹配'}
                     >推荐</span>}
                     {badges.map((badge, index) => <span
-                        className={`badge ${badge === '新' ? 'badge-new' : badge === '待核对' ? 'badge-check' : badge === '已校正' ? 'badge-edited' : ''}`}
+                        className={`badge ${badge === '新' ? 'badge-new' : (badge === '待核对' || badge === '待审核') ? 'badge-check' : badge === '已校正' ? 'badge-edited' : ''}`}
                         key={`${badge}-${index}`}
+                        title={badge === '待审核'
+                            ? (event.review_reason ? `AI审核：${event.review_reason}` : 'AI审核需要人工复核')
+                            : badge === '待核对' ? '采集置信度较低，建议对照原文核对' : undefined}
                     >{badge}</span>)}
                     {props.read && <span className="badge badge-read">已读</span>}
                 </div>

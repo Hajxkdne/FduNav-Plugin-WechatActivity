@@ -34,6 +34,8 @@ export interface ActivityEvent {
     confidence: number;
     is_new: boolean;
     manual_edited: boolean;
+    review_status: string;
+    review_reason: string;
     tags: ActivityTags;
 }
 
@@ -146,6 +148,17 @@ function dateOnly(value: unknown): string | null {
     return match ? match[0] : null;
 }
 
+/**
+ * 数据质量徽标：AI 审核完成时以审核状态为准；未审核的旧数据退回抽取置信度。
+ * `approved` 不显示标记；`needs_review` 必须显示“待审核”。
+ */
+export function reviewBadgeText(event: ActivityEvent): string {
+    if (event.review_status === 'needs_review') return '待审核'
+    if (event.review_status === 'approved' || event.review_status === 'rejected') return ''
+    if (!event.manual_edited && event.confidence < 0.6) return '待核对'
+    return ''
+}
+
 export function normalizeEvent(raw: unknown): ActivityEvent | null {
     const item = record(raw);
     if (!item) return null;
@@ -174,6 +187,8 @@ export function normalizeEvent(raw: unknown): ActivityEvent | null {
             ? item.confidence : 0,
         is_new: item.is_new === true,
         manual_edited: item.manual_edited === true,
+        review_status: text(item.review_status, 40),
+        review_reason: text(item.review_reason, 500),
         tags: {
             kinds: stringList(rawTags.kinds),
             categories: stringList(rawTags.categories),
