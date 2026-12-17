@@ -4,6 +4,7 @@
 FduNav Desktop、FduNav Mobile，以及作为整窗主题/页面容器的 FduNav Plugin RhineLabUI。
 
 - 插件 ID：`org.fdunav.wechat-activity`
+- 仓库：<https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity>
 - 版本：`1.1.0`
 - 页面：`pages/activities`（在宿主中显示为「复旦活动」）
 - 数据源：GitHub Pages 上的公开静态 `activities.json`（由采集/处理项目 `wechat_activity_collector` 的 GitHub Actions 更新）
@@ -56,10 +57,23 @@ CLI 的完整命令/参数见 FduNav Desktop 仓库 `docs/cli.md`。安装后插
 如果当前未登录 FduNav，插件页能否直接显示取决于宿主版本。`--json` 也支持，但 Windows 的 `.cmd`
 封装可能吞掉参数中的引号；在 PowerShell 下建议使用上面的 `--file` 写法。
 
-### 3. 通过市场分发
+### 3. 直接从 GitHub Release URL 安装（无需市场 PR）
 
-1. 把本目录推到公开仓库（插件代码为 AGPL-3.0-ready）。
-2. 创建 GitHub Release，tag 使用 `v1.1.0`，上传资产名 **`package.zip`**（`release/package.zip`），并发布为最新正式版。
+FduNav Desktop / Mobile 也支持从 URL 安装压缩包：
+
+```text
+https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity/releases/latest/download/package.zip
+```
+
+在插件管理器选择“从 URL 安装”并粘贴该地址即可。这个路径不会进入 FduNav 市场的“检查更新”链条，
+新版本需要手动重新安装；需要市场更新检查时请使用下一节。
+
+### 4. 通过市场分发
+
+1. 本仓库：<https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity>（插件代码为 AGPL-3.0-ready）。
+2. 推送 `v1.1.0` tag 后，[release workflow](.github/workflows/release.yml) 会自动创建 GitHub Release 并上传
+   资产名 **`package.zip`**；也可以手动创建 Release，tag 使用 `v1.1.0`，确认最新 Release 的资产名为
+   **`package.zip`**。
 3. 向 `CPJiNan/FduNav-Desktop` 仓库根 `plugins.json` 的 `plugins` 数组提 PR：
 
 ```json
@@ -67,7 +81,7 @@ CLI 的完整命令/参数见 FduNav Desktop 仓库 `docs/cli.md`。安装后插
   "id": "org.fdunav.wechat-activity",
   "name": "复旦活动 · 微信整合",
   "description": "浏览复旦大学相关微信公众号的当前可报名活动。",
-  "repo": "https://github.com/<owner>/<repo>"
+  "repo": "https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity"
 }
 ```
 
