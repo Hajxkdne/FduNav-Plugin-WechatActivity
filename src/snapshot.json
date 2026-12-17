@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-17T13:43:34+08:00",
+  "generated_at": "2026-12-17T19:15:30+08:00",
   "accounts": [
     {
       "name": "计苑菁英",
@@ -903,8 +903,1226 @@
       }
     }
   ],
-  "new_count": 0,
-  "total": 4,
+  "new_count": 4,
+  "total": 8,
+  "articles": [
+    {
+      "article_key": "id:MzA4NjY4NTQxNg==-2651597848-2",
+      "title": "讲座预告|Dina Emundts:康德“力学的崇高”理论中的道德自我意识",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NjY4NTQxNg==&mid=2651597848&idx=2&sn=fb547fbceb928eb87dfd1a2d65c9deb8&chksm=85c1b5aef4c34f279b515338385753181e9c0a61c4936b775627484671d994198b2dd1b12663",
+      "account": "复旦大学哲学学院",
+      "published_at": "2026-12-17T19:02:18+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MzA5MjQ4NTYzOQ==-2649657644-1",
+      "title": "问道苍穹丨水星与金星——极境双星的双重奏",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA5MjQ4NTYzOQ==&mid=2649657644&idx=1&sn=6c1fccfb63f8564abac88338f7b3e1a5&chksm=891763abe89c20d5270f5561f05dee4610c804d7f82fca676f768883b24f49202dd5c395ff9d",
+      "account": "复旦天协",
+      "published_at": "2026-12-17T18:00:40+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NzM4MDIyNA==-2655457273-1",
+      "title": "关于开展2027年“逐梦强国建设,勇当青春先锋”寒假社会实践活动的通知",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NzM4MDIyNA==&mid=2655457273&idx=1&sn=98e8cab653de2e58f2a2b58684b8dbd4&chksm=8aa8d9f6c4528f1e4f62954636de5f0c8c3ee0f9ecee7964d8d5960c106839b643d8f6541573",
+      "account": "复旦团委实践部",
+      "published_at": "2026-12-17T17:03:39+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MjM5MDMzNDQzMg==-2654566994-2",
+      "title": "直播预告 | 问道问心:从庄子智慧到心脉安康",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5MDMzNDQzMg==&mid=2654566994&idx=2&sn=785505bfce97db4676d4f7174e1810ea&chksm=bc39e005290fce1dfb323eda363d70450a1fa333df5e03ec9bd9feb8bb4c1f1d703890e3689e",
+      "account": "复旦大学校友总会",
+      "published_at": "2026-12-17T16:22:32+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MjM5MDMzNDQzMg==-2654566994-1",
+      "title": "校友总会获奖三项!复旦大学2026年度望道新传媒奖揭晓",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5MDMzNDQzMg==&mid=2654566994&idx=1&sn=dd3ad874fd991a701d5b203f010ac3ab&chksm=bc84c22f639745526e094e0b6a1082b70a572f2fd847a3924a5aa2a6eb469e7b03f75ab72343",
+      "account": "复旦大学校友总会",
+      "published_at": "2026-12-17T16:22:32+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "url:da39a3ee5e6b4b0d3255bfef95601890afd80709",
+      "title": "未命名文章",
+      "url": "",
+      "account": "FDUCSLG",
+      "published_at": null,
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzU3MzEwNTkxOQ==-2247498342-1",
+      "title": "【“弘学撷影”系列报道之六】永胜县党建引领促人才振兴项目——党政领导干部能力提升暨农文旅体融合发展培训班在我校成功举办",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzU3MzEwNTkxOQ==&mid=2247498342&idx=1&sn=745fa8e2eb9229ee8098ad858375d0fb&chksm=fd94ce9d9edbf292cc79e3e82e9c559dbe47f2e4f0e9072662aa876263c81b5a23abbb954a2a",
+      "account": "复旦大学终身教育学院",
+      "published_at": "2026-12-17T15:22:00+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzkyODE2ODYzNg==-2247487070-1",
+      "title": "2026年全国成人高校招生考试复旦大学录取结果查询及录取通知书发放通知",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkyODE2ODYzNg==&mid=2247487070&idx=1&sn=14a46b26e128f0b26bc7004c0980516c&chksm=c38d8b0d42971b7a77b6e1451751bf460c83b9ae284445ecd8a1e6ab1dc44136d592a4b5e6e2",
+      "account": "复旦大学护理学院",
+      "published_at": "2026-12-17T12:45:52+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NjY4NTQxNg==-2651597825-3",
+      "title": "活动回顾|笔下生息:水墨书法疗愈工作坊",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NjY4NTQxNg==&mid=2651597825&idx=3&sn=7361e3938b46508cdae6c51d690ebed6&chksm=85bf5979fe9c7f6153a4f278e08094812befe8669841fdb6aca6a475b44b03cdd77b51972aa1",
+      "account": "复旦大学哲学学院",
+      "published_at": "2026-12-16T21:41:36+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzU3MzEwNTkxOQ==-2247498318-1",
+      "title": "习近平总书记对高校思想政治工作作出重要指示|复旦十年 望道而行!",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzU3MzEwNTkxOQ==&mid=2247498318&idx=1&sn=095633f75ce3f13b5db2f2f433fcaa20&chksm=fd0de587451b48de30db4313132813538b04223b8eea99a8f47c0d2b5409615387f0299f948a",
+      "account": "复旦大学终身教育学院",
+      "published_at": "2026-12-16T20:39:00+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649666738-3",
+      "title": "冬日守护不缺席|“显然易证熊” 安全提醒请查收",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649666738&idx=3&sn=247d5bb6396cd54aa405885ab4e25c5e&chksm=bf350d00816abd8d4c432e88a0c4d25d6178be83feb210de07eb1d1bef26fa2eca10a4dd85ef",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-12-16T19:25:49+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649666738-2",
+      "title": "【Tea with professor】师生午茶会丨第四十九期回顾",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649666738&idx=2&sn=add45b20165cca6f6596ee205c9a1d08&chksm=bfc56d06ce46cd5d9efc553da5c600160d645b2b13e2c3558a9aa90b15e26c7176d7ef4ba4ec",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-12-16T19:25:49+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649666738-1",
+      "title": "喜报丨数学科学学院标兵+5",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649666738&idx=1&sn=b32156ab4039e5ff90fc339fe39d8bd1&chksm=bf23fc06fc4505d3e0dc6f2480087e376ad643452b1f261c653a1af9ef3fabdcfe2bb7fb703c",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-12-16T19:25:49+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA5MjQ4NTYzOQ==-2649657643-1",
+      "title": "问道苍穹丨九天揽月,万里问天——中国深空探测的漫漫征途",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA5MjQ4NTYzOQ==&mid=2649657643&idx=1&sn=826b845ddfb590139e8e0c2f475d2dfd&chksm=89ec1ce4a27b87a28d01288b8d7c3e5bead516ec38b8787088ded730bb9b85e6df195237c4e7",
+      "account": "复旦天协",
+      "published_at": "2026-12-16T18:01:02+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA3OTI1MTEwMA==-2650804658-2",
+      "title": "暖冬小憩回顾丨忙里偷闲中的温暖与快乐",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTI1MTEwMA==&mid=2650804658&idx=2&sn=8aee6c6f096a0afe975bf84b4778fc8b&chksm=858c0f73278fd577d6eb52d5f6832cfb6b90f763b4d093c218de4d2a0ad12834d4fbb979a366",
+      "account": "计苑菁英",
+      "published_at": "2026-12-16T17:55:57+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5MDMzNDQzMg==-2654566885-2",
+      "title": "校友启思录 | 宣利江:丹心炼药济苍生,守正创新启新程",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5MDMzNDQzMg==&mid=2654566885&idx=2&sn=0db95011328e7ed4822a47c4b6828121&chksm=bcc61379944601e38c548a136aa96e9ddbfa361fd477bc4a0e34d357ccfd2d38ef1e36f21b87",
+      "account": "复旦大学校友总会",
+      "published_at": "2026-12-16T16:44:33+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5NzAzODg3MA==-2651376487-2",
+      "title": "腾飞书院 | 十一、十二月活动总结",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5NzAzODg3MA==&mid=2651376487&idx=2&sn=404f2c61a64dce53ea85fb922ac7dd6c&chksm=bc0c4926226d1b9a6c6dbd5d3eec544e04bdb8ef23766a7957956cee6357d9dcd73d00e98d47",
+      "account": "复旦大学腾飞书院",
+      "published_at": "2026-12-16T16:21:30+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA3OTUyOTMyNA==-2650274980-1",
+      "title": "复旦大学外国语言文学学院翻译专业博士(DTI)研究生2027年招生宣讲",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTUyOTMyNA==&mid=2650274980&idx=1&sn=4857d45f46d984358fb6f78d47e69290&chksm=864ce64a48cafff58154db8c2fda60ea7e1ecd9c50bc8a0c50dc697675c6eaf821da662afa7d",
+      "account": "复旦外文",
+      "published_at": "2026-12-16T16:18:43+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA5MTM5NjYzMA==-2650745703-1",
+      "title": "深化区校协同,共谋发展新篇!复旦上医赴徐汇区走访调研",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA5MTM5NjYzMA==&mid=2650745703&idx=1&sn=a83fbe3d8e3895ebff93fb5341989204&chksm=891e9baa3b1b6eeab9d6b0235c5be8c3b704b602c9399852fa91968977e8f6085e738378586d",
+      "account": "复旦上医",
+      "published_at": "2026-12-16T14:07:15+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzUxODA3Mzk1Mg==-2247510672-2",
+      "title": "环境前沿讲堂|全球气候变化背景下森林碳氮循环的转变",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzUxODA3Mzk1Mg==&mid=2247510672&idx=2&sn=b01e50618740cd9876a7d08a855b4a0d&chksm=f83c8ed23c87ee1dce0486f5921d2cacf99d84886b3e1c939ba40e3d5bf91dabf60b793a946a",
+      "account": "复旦环境人",
+      "published_at": "2026-12-16T09:00:28+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:Mzg3Njk3MjExNA==-2247493345-1",
+      "title": "讲座预告|聚焦植物表观遗传,Claudia Köhler、Frédéric Berger 教授作生命科学前沿学术报告",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzg3Njk3MjExNA==&mid=2247493345&idx=1&sn=0d9dafba36c2f91810ea74540485c954&chksm=ce9e116181de60d90971522195e777bafccddda50e748a611a6d5a192a2bdc1e3b2ebccded63",
+      "account": "复旦大学生命科学学院",
+      "published_at": "2026-12-12T20:12:51+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MzUxODc1ODU5Ng==-2247534735-1",
+      "title": "未来信息创新学院开展 2026 年教职工秋季团建活动",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzUxODc1ODU5Ng==&mid=2247534735&idx=1&sn=07ad0b861e4c11989886ba73c1c1866c&chksm=f80bc9e42c72f7c458a7ecb5c77389eea7ffd7ae12da208f207b17acc0b0008409a4c9d42bd5",
+      "account": "复旦大学未来信息创新学院",
+      "published_at": "2026-12-12T17:36:35+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:Mzg5MzAxOTQzNQ==-2247488126-1",
+      "title": "翰墨叙旧谊 联袂写新章 | 二零二六复旦交大春联笔会回顾",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzg5MzAxOTQzNQ==&mid=2247488126&idx=1&sn=dfdbd924db3d7a778356daf367a11679&chksm=c13c62e562f46643703c8814bf8ea5fd47d340c865caf268eccb4cc1ab9da72e73ef8738f4c0",
+      "account": "FDU书协",
+      "published_at": "2026-12-12T15:05:48+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5OTAzNzg0MA==-2650642548-1",
+      "title": "“不想选容易的路”,30岁她在复旦管院重新出发 | Hey!新生",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5OTAzNzg0MA==&mid=2650642548&idx=1&sn=3701b586b78fb309a6d6753085c61570&chksm=bfc5a6f6ec18d4fd53aa076d97648574f961e39b27df5aecb1e79f65a542eff591a56230ca32",
+      "account": "复旦管院",
+      "published_at": "2026-12-12T10:31:36+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzU3MzEwNTkxOQ==-2247498037-1",
+      "title": "【“弘学撷影”系列报道之三】聚学府智识 育产业英才 | 伊的家精准营养护肤高技能人才高级研修班在我校顺利举办",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzU3MzEwNTkxOQ==&mid=2247498037&idx=1&sn=d344b452671cf7d37afa0c9b2d05a4df&chksm=fd96c950ecf1564e657effb3de7023d1f8b409602cb71ca3cc49dea2a66417e50f513297e8ff",
+      "account": "复旦大学终身教育学院",
+      "published_at": "2026-12-12T09:51:45+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzUxODA3Mzk1Mg==-2247510628-1",
+      "title": "课程预告|复旦环境前沿讲堂:彭林教授、谢宏彬教授 (12月15日 江湾校区环境楼1021)",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzUxODA3Mzk1Mg==&mid=2247510628&idx=1&sn=86897cb155a17ad6e6df877cedeaa8b8&chksm=f88c675e0427da799d1ab85b6056966e1fc8ab0709be04b14c1f8fbe3c430d664ca0f00dd77e",
+      "account": "复旦环境人",
+      "published_at": "2026-12-12T09:00:23+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649666516-5",
+      "title": "数学科学学院一周体育活动预览(2026.12.12-2026.12.18)",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649666516&idx=5&sn=f267183c85265491a4a3855111a7ef56&chksm=bf5a9f8dec74ced7344c1d6350eab8f5eaa3251a1da017c44951f1d5a6e99b8a4bd8cde8b3d9",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-12-11T22:03:52+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649666516-4",
+      "title": "数学科学学院一周学术活动预览(2026.12.14-2026.12.20)",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649666516&idx=4&sn=483174531273a22f5e68c07424bc1719&chksm=bf382726f5d737e63a5938db8565d970d7205b75750a2203161b68304f775c78f9bd4e366b7d",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-12-11T22:03:52+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649666516-3",
+      "title": "繁星坐标系丨与引路人同行:真诚相处,自有所得",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649666516&idx=3&sn=630c09f0ac1525ac45d22e760ea12ed6&chksm=bfbaad249eedd689d9063410f34a28b66acfc6ac39b9db2ec3b58cc361321a112620b68426e5",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-12-11T22:03:52+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649666516-1",
+      "title": "学有所获,行有所能丨“未来π计划”技能培训营回顾",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649666516&idx=1&sn=d36266a3da5e7e9057d6ab7460331f34&chksm=bfa1be601d5f0b4e28d4f8d09fa7b82fdbed7645180e643488f17d4c44ac00e572d0a5e066a8",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-12-11T22:03:52+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NjY4NTQxNg==-2651597757-3",
+      "title": "一周就业指北 | 哲院就业信息分享第201期",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NjY4NTQxNg==&mid=2651597757&idx=3&sn=8a432b06e5fc584a36b1639ea65c8fc1&chksm=85c93d7b7180954ce6863f29cf0bee78ca8d9029c1359ccbef160aa6786f974c3c427992a6a7",
+      "account": "复旦大学哲学学院",
+      "published_at": "2026-12-11T20:31:29+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NjY4NTQxNg==-2651597757-1",
+      "title": "讲座预告|Eric L. Hutton:On Error and Knowledge in the Xunzi",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NjY4NTQxNg==&mid=2651597757&idx=1&sn=f225c58d7957ce4cba8d747ea4edac6b&chksm=85836472c5ac0355c253d3b30d316ed49b9eb7c8343cff236a918166255083d247da50cde556",
+      "account": "复旦大学哲学学院",
+      "published_at": "2026-12-11T20:31:29+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:Mzg5MjQyNjU5NQ==-2247510536-2",
+      "title": "讲座回顾 | 张乃根国际法杰出教授讲座(2026年)第三期:中国涉外法学自主知识体系论纲",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzg5MjQyNjU5NQ==&mid=2247510536&idx=2&sn=da8223454bc553948ebc787114c3a484&chksm=c1d5930692bf9db31ed9115b09275c0c9cf2e8e0398a0fadebce63d069ce9c3e8314e60f9cfc",
+      "account": "复旦大学法学院",
+      "published_at": "2026-12-11T18:50:44+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:Mzg5MjQyNjU5NQ==-2247510536-1",
+      "title": "关注创新科技 深化产教融合|复旦大学法学院赴字节跳动开展参访交流",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzg5MjQyNjU5NQ==&mid=2247510536&idx=1&sn=6cd068c48c9c8e08d412ec4b9d6768ae&chksm=c189885b4f5ef13e4263a6b05b9ebfa75774d2d82774c553e1716823939300131166cf5d7a1f",
+      "account": "复旦大学法学院",
+      "published_at": "2026-12-11T18:50:44+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5MDMzNDQzMg==-2654566851-2",
+      "title": "收官倒计时|121,携手复未来,邀你复约!",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5MDMzNDQzMg==&mid=2654566851&idx=2&sn=04fb4935f81002929c89925f3fb872ad&chksm=bcc6012459283b25f66e098f1252400552c9195d576a830b7da299872c896e7dfd3c17a9dbc0",
+      "account": "复旦大学校友总会",
+      "published_at": "2026-12-11T17:21:50+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MzAwNjA1ODE4Mw==-2651925839-2",
+      "title": "九秩凯歌传薪火,师生一德赴新程|纪念“一二·九”运动主题歌会纪念册内容放送!",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzAwNjA1ODE4Mw==&mid=2651925839&idx=2&sn=6765d0954dd8e1406b57029a8c4c74ce&chksm=81805d240f91b681783767be2cbb11fe2c891ec75ff433edae8a2fb12a6cea48afd17ded874e",
+      "account": "团团在复旦",
+      "published_at": "2026-12-11T16:08:36+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzI3NzcxMTcyNA==-2247502415-1",
+      "title": "走访调研听诉求 凝心聚力促发展——张江校区管委会到我院调研",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3NzcxMTcyNA==&mid=2247502415&idx=1&sn=33cef46219075ef818cda788babfbec2&chksm=ea0c76874b67aba00f0991820c87e835a83c8bad317d30accab2ffe0fd089141ada32f921e0a",
+      "account": "复旦大学药学院",
+      "published_at": "2026-12-11T16:07:20+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA5MTM5NjYzMA==-2650745609-1",
+      "title": "叕登Science!复旦上医团队发现肿瘤突变竟能“遥控”大脑和骨髓",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA5MTM5NjYzMA==&mid=2650745609&idx=1&sn=1bec7335399079490709edb919823581&chksm=89290a61360b3c0df685799eb2752a056ced57d6ac09fd84c8f354e9b38c8e8f891f7c554e7d",
+      "account": "复旦上医",
+      "published_at": "2026-12-11T16:05:12+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5MTg1MjgyOA==-2451850424-2",
+      "title": "听心声,焕新味!食堂满意度调研进行中,你的美食心愿写了吗?",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5MTg1MjgyOA==&mid=2451850424&idx=2&sn=4260f869a8477005ad853972a54acf4d&chksm=b0dace445f650f1e06271a42505559a3ff22ef61da5fc7c07d20f3825e061b9874b233c94521",
+      "account": "复旦总务",
+      "published_at": "2026-12-11T14:34:26+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MzA4NjM5Mjk3OA==-2651501591-1",
+      "title": "北方社周报 | 怎么这栏目还活着呐",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NjM5Mjk3OA==&mid=2651501591&idx=1&sn=346dd21c5efc44dc7fc4a6defde219bc&chksm=856a1a0fbfef7f72a33645cbfa0b50a24bd9df9db92c48fd3d0012658c9dee31ffdcd61b771f",
+      "account": "复旦北方社笑友会",
+      "published_at": "2026-12-11T12:39:33+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzcwNjE3NTI4NQ==-2247485021-1",
+      "title": "骨干竞聘|擎旗科创潮头,共赴新程之约",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzcwNjE3NTI4NQ==&mid=2247485021&idx=1&sn=6b4706ad993ac9adf9abfa689415098d&chksm=f5ad68fd4933471a36e18bdf1f949b77a4aa054b7e823e17d8a2eeaf3c05782629383159262f",
+      "account": "复旦大学学生科协",
+      "published_at": "2026-12-11T10:01:45+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MzA4NDA0MjY2Mw==-2650775469-2",
+      "title": "计算与智能创新学院11月月度学生活动一览",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NDA0MjY2Mw==&mid=2650775469&idx=2&sn=c2cca7c6f10299f4ab484d213f1f34d2&chksm=864f2b07236060c1096b49917439fab176e35aa0c3eff5e60eff9b94f8cb159a04efbe86af10",
+      "account": "复旦大学计算与智能创新学院",
+      "published_at": "2026-12-11T09:36:07+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NDA0MjY2Mw==-2650775469-1",
+      "title": "复旦大学计算与智能创新学院2027年博士研究生招生“申请-考核”制选拔办法",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NDA0MjY2Mw==&mid=2650775469&idx=1&sn=7d92ee7ebdcd1ab0ce93533d26f673e9&chksm=86fb938c9d70d29e129d2dd5be77ebd5cfdae2681a5398f6b5f62a639da1d086a9d8f1c11ba3",
+      "account": "复旦大学计算与智能创新学院",
+      "published_at": "2026-12-11T09:36:07+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA5MTM5NjYzMA==-2650745597-1",
+      "title": "问需问计促发展,复旦上医赴上海(南翔)精准医学产业园走访调研",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA5MTM5NjYzMA==&mid=2650745597&idx=1&sn=2c95ebec67a2d2c006642b1f63a1a4af&chksm=89ce314ed88324f8cf4bde76385bb7519233a827a13b4901e0365840600b696ce299c499bea6",
+      "account": "复旦上医",
+      "published_at": "2026-12-11T08:12:50+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NjY4NTQxNg==-2651597742-3",
+      "title": "讲座回顾|中村拓也:Spiritual Individuality in Early Edith Stein",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NjY4NTQxNg==&mid=2651597742&idx=3&sn=8225d0a53401d63fea31b976d469ef93&chksm=8572e12c29b089941915b3e5c4143922ae73ef0a301107c3fbcf1fcf3d5869c77fd3e02f938f",
+      "account": "复旦大学哲学学院",
+      "published_at": "2026-12-10T20:50:53+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NjY4NTQxNg==-2651597742-1",
+      "title": "讲座预告|王歌:出生作为开端——母性伦理的哲学奠基",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NjY4NTQxNg==&mid=2651597742&idx=1&sn=4e5c2cf4582c21ba665aee4894614f93&chksm=85ab75ef655a09ae7bd3673e2abc5ccf39bacec4ff224a85fdbd3c1025cf5d3170410478468e",
+      "account": "复旦大学哲学学院",
+      "published_at": "2026-12-10T20:50:53+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649666412-2",
+      "title": "从“会聊”到“会做”|AI4Math Workshop 第一期回顾",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649666412&idx=2&sn=4d9015d9983d97c4603dd0e63719e733&chksm=bf024ed33e1eec71aeb9a4a802b9597a9bccd65a1b4455075396b1c44a044ffdd033940670be",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-12-10T20:46:30+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649666412-3",
+      "title": "数理求真,知行致远|复旦大学数学科学学院师生赴上海交通大学开展参访交流",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649666412&idx=3&sn=76921bc7c895c6d15fc0d38778eb09fa&chksm=bfd94a71de97dea39a9de621d711c29bc794cbd4f18a70f6a4bb7a3efc738450e7bf8f128aa3",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-12-10T20:46:30+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649666412-1",
+      "title": "公式之外,遇见另一种自己丨 数学科学学院学生会素人改造回顾",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649666412&idx=1&sn=87a7de4740d8164fe21cc9ede6fd66eb&chksm=bf2dfe191ddfa5c2ce2969de08286e92aa108d29d60d1d2eda36c7b55f580ef84bd7ad8fa95a",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-12-10T20:46:30+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA5MjQ4NTYzOQ==-2649657370-1",
+      "title": "问道苍穹丨人类为什么要奔向月球?",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA5MjQ4NTYzOQ==&mid=2649657370&idx=1&sn=483ce84a4c5e93c9bc336d49b8e4383b&chksm=896e5f97169154f857ccb188595b4a3e0933c03fe48573498f0eadd92f7a49a91a7c03a5d799",
+      "account": "复旦天协",
+      "published_at": "2026-12-10T18:01:23+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzI2NTQ5Mjc4Ng==-2247502602-1",
+      "title": "第四十四次日落丨桃子味的墙(下)",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI2NTQ5Mjc4Ng==&mid=2247502602&idx=1&sn=fc3425385c51f97950bc1b2b72021647&chksm=eb849b3b53958e9eb9ca489b4775e269182d4269bd10b50b8217a7c9c48a1da3e278f9cfcbd7",
+      "account": "复旦大学广播台",
+      "published_at": "2026-12-10T18:00:43+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzkyODI3MzU3OQ==-2247552604-1",
+      "title": "中国共产党复旦大学高分子科学系学生党员大会暨学生总支部委员会换届选举大会顺利举行",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkyODI3MzU3OQ==&mid=2247552604&idx=1&sn=566efcade5b7098f7826c1305978d6e7&chksm=c31bb27fbb81500b24a0c5fba12a737abd22b7a70ece5eba06b7a8101dc121ea5d505efaf33b",
+      "account": "复旦高材生",
+      "published_at": "2026-12-10T14:58:05+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzUxODc1ODU5Ng==-2247534688-1",
+      "title": "关注!未来信息创新学院2027年博士研究生招生“申请-考核”制选拔办法",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzUxODc1ODU5Ng==&mid=2247534688&idx=1&sn=e1204bf453da355418ff554b6f124e6c&chksm=f8fe9ea546213d74a5e37f9e9d1904f913fa08bd727a5cf3b540f27b9ba6e773b5ec65565dfd",
+      "account": "复旦大学未来信息创新学院",
+      "published_at": "2026-12-10T14:45:39+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA3OTUyOTMyNA==-2650274861-2",
+      "title": "复旦大学外国语言文学学院2027年翻译专业博士(DTI)研究生招生“申请-考核”制选拔办法",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTUyOTMyNA==&mid=2650274861&idx=2&sn=ffda2f778dafeb627dbaff57476dc906&chksm=862b0274399a14a6cae497fa66ff6b7a537c59f9bf989eb34564f263f5bfcc6334b0358d6dde",
+      "account": "复旦外文",
+      "published_at": "2026-12-10T14:19:28+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA3OTUyOTMyNA==-2650274861-1",
+      "title": "复旦大学外国语言文学学院2027年博士研究生招生“申请-考核”制选拔办法",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTUyOTMyNA==&mid=2650274861&idx=1&sn=cc676ebd0e1ed8146bff80fe83547585&chksm=8689061e5cba537a5a2f0f3ef24e8d64c4ff38b110e43fb6d239c2ea62f676929f28ba356828",
+      "account": "复旦外文",
+      "published_at": "2026-12-10T14:19:28+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA5MTM5NjYzMA==-2650745571-1",
+      "title": "最“毒”乳腺癌研究又有新进展,复旦上医团队发文揭示",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA5MTM5NjYzMA==&mid=2650745571&idx=1&sn=b1ef973c6040a8b262c046db8d028c41&chksm=89b6ddd0a734261176af80d171882cb254c21f1f9a54ed72b460623fbac3f8f3b90cc29c6811",
+      "account": "复旦上医",
+      "published_at": "2026-12-10T13:57:06+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzAwNjA1ODE4Mw==-2651925830-1",
+      "title": "声动山河!“一二·九”主题教育系列活动圆满落幕",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzAwNjA1ODE4Mw==&mid=2651925830&idx=1&sn=f7ec179e801ec90c07f3a2c728479895&chksm=8158c32a1b12537d54414b6dcdc6bcc39da1aa5be6ba6f9df31e1c3e5bb867c14578eb490090",
+      "account": "团团在复旦",
+      "published_at": "2026-12-10T11:44:22+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5OTAzNzg0MA==-2650642320-2",
+      "title": "复旦管院2027年学术学位普通招考博士研究生招生“申请-考核”制选拔办法",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5OTAzNzg0MA==&mid=2650642320&idx=2&sn=fb84f8ecf96fe6924e0a2524f6712806&chksm=bf61e2f08bbc29ea9217a8fbf03e5f1f5450dd50774677e5c9a481983ab1e97ffd1e16d5a37a",
+      "account": "复旦管院",
+      "published_at": "2026-12-10T11:28:54+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:Mzg3Njk3MjExNA==-2247493285-1",
+      "title": "党建引领守初心 科教融汇担使命|复旦生科院与华师大生科院联合主题党日顺利开展",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzg3Njk3MjExNA==&mid=2247493285&idx=1&sn=4c012c5d7e53d569b909541f79867c79&chksm=cea0e336bad2b8cbb94e182bd13a5ded8873c8569d333368048bcd75fd73ceafb62b83be8950",
+      "account": "复旦大学生命科学学院",
+      "published_at": "2026-12-10T11:00:00+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NDA0MjY2Mw==-2650775393-2",
+      "title": "喜报|计算与智能创新学院博士研究生奚志恒获得百度奖学金、蚂蚁奖学金",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NDA0MjY2Mw==&mid=2650775393&idx=2&sn=16fa28a61b432be3192a27d432c99b4a&chksm=867a1f80b6c81ef58e3b6355646d48f286f62ffb0ea4f1884213e627306c25b21f4453684081",
+      "account": "复旦大学计算与智能创新学院",
+      "published_at": "2026-12-10T10:00:00+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649666346-5",
+      "title": "双选会 | 2027年复旦大学「卓越杯」创新创业大赛项目双选会等你来!",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649666346&idx=5&sn=f31ba45d6bc6ea3a955fbca5b6e82b8c&chksm=bf3bd3dfb98dcaf920ca241d66b017da9e237078afd829eb0d85ac7e7a1537998c74afb9b01c",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-12-09T23:06:35+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649666346-2",
+      "title": "繁星坐标系丨从想法到行动:敢想敢试,自有回响",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649666346&idx=2&sn=5aeb2c3dc72b5c10f23d914a2db12192&chksm=bf25fa9798ae93d1ae106e117ecdcef2fe8ecc03ed7ce966651805ca109a589cc725cdab59b0",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-12-09T23:06:35+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649666346-1",
+      "title": "相辉高端学术讲坛|考切尔·比尔卡尔《Mathematics in the age of AI》",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649666346&idx=1&sn=43c42f55b1ed3eb1f8e3e6b58a65434a&chksm=bf34e90b7ebadd582ed0182630e0ada7b6efb9dbe41a24f20fdd6ec433ddfccd5510ece973af",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-12-09T23:06:35+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzU3MzEwNTkxOQ==-2247497707-1",
+      "title": "【“弘学撷影”系列报道之二】申万宏源2026年度“远航计划·挂职人员培训”在复旦大学圆满举办",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzU3MzEwNTkxOQ==&mid=2247497707&idx=1&sn=f993e9039683a618a394c698c1563412&chksm=fd521056fdf9870228f330e76f74fc0aade882c79799ff32a62ac32b1948a2c2e2a31a1c3b93",
+      "account": "复旦大学终身教育学院",
+      "published_at": "2026-12-09T22:21:43+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA5MTM5NjYzMA==-2650745561-1",
+      "title": "复旦上医党委中心组举行深入学习贯彻党的二十届五中全会精神专题研讨",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA5MTM5NjYzMA==&mid=2650745561&idx=1&sn=38e921f23c333b557c736d93c8747f98&chksm=89123d6f61debd35494befb3c834ab460e51c8898c5074f630baac7511044c23c36beea97440",
+      "account": "复旦上医",
+      "published_at": "2026-12-09T20:52:12+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NjY4NTQxNg==-2651597730-1",
+      "title": "复旦大学哲学学院2027年博士研究生招生 “申请-考核”制选拔办法",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NjY4NTQxNg==&mid=2651597730&idx=1&sn=7bb6e405fd28274d9a592653e2faaeb5&chksm=85b28f611c96d24c4675057583edc2c8962188bb3a59262323089ea6d3388c54619f501fa7d3",
+      "account": "复旦大学哲学学院",
+      "published_at": "2026-12-09T20:31:26+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzI2NTQ5Mjc4Ng==-2247502591-1",
+      "title": "圆桌派丨散场之后,戏还在继续",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI2NTQ5Mjc4Ng==&mid=2247502591&idx=1&sn=5025478290442c5344b5434c6c926611&chksm=ebbcfafb1afec8acb2c4ad8a7c1b1e30e5b708652e58eeb5ea501a11b3cc2970a84d2b637da4",
+      "account": "复旦大学广播台",
+      "published_at": "2026-12-09T20:26:29+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA5MjQ4NTYzOQ==-2649657237-1",
+      "title": "科普丨步入太空:载人航天与太空生存",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA5MjQ4NTYzOQ==&mid=2649657237&idx=1&sn=d9dc2552240610b0b98cafda7fc6b8fa&chksm=89b4e02a553f9b091b3214502767e6e4d7d931118143974c73b7a02e781496976911497e2774",
+      "account": "复旦天协",
+      "published_at": "2026-12-09T18:01:53+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:Mzg5MjQyNjU5NQ==-2247510503-2",
+      "title": "讲座预告 | 联合国教科文组织公约与建议委员会人权运行机制及其完善",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzg5MjQyNjU5NQ==&mid=2247510503&idx=2&sn=c9de978d8f2cce28782077f5197d5d9a&chksm=c1ee0338563f68c5aa38d0899a040d0f43be97883f5c3fc34a504897f676c2300dc1c95aab17",
+      "account": "复旦大学法学院",
+      "published_at": "2026-12-09T17:01:33+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MzUxODc1ODU5Ng==-2247534680-1",
+      "title": "未来信息创新学院博士后张天资团队创立「极目天舒」 获数千万元天使轮投资",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzUxODc1ODU5Ng==&mid=2247534680&idx=1&sn=a2449a18160bb609526e730965185d89&chksm=f85fd1ad624c4f94e166a328ef1c108145b2644aae566e8da9f1d03d822ea9eaf8a7e8167470",
+      "account": "复旦大学未来信息创新学院",
+      "published_at": "2026-12-09T16:13:54+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzI3NTcxNDI2Mg==-2247501112-1",
+      "title": "Cell Reports | 复旦大学基础医学院孟丹团队揭示MRG15协调糖代谢促进心肌梗死后心脏再生的新机制",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3NTcxNDI2Mg==&mid=2247501112&idx=1&sn=5dc4e533f36d553c6f40029bb4a79838&chksm=eadd87094eea5efcdf2461a939c2cf4175f6db8bdceb8d300ac059ad61581f5c819d01cd7787",
+      "account": "复旦大学基础医学院",
+      "published_at": "2026-12-09T15:33:05+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzI3NzcxMTcyNA==-2247502407-1",
+      "title": "拓展国际视野 深化药学合作——复旦大学药学院师生赴新加坡开展访问交流",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3NzcxMTcyNA==&mid=2247502407&idx=1&sn=3ff2b0f36223062261e7630c38c52170&chksm=ea806f8cfa50c3337ca323563aeb82601f875ae303073f759de7cdad8a91ac53f697098c3b04",
+      "account": "复旦大学药学院",
+      "published_at": "2026-12-09T15:08:13+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5OTAzNzg0MA==-2650642301-1",
+      "title": "直面深度老龄化,探索“余裕人生”新解 | 复旦管院·兴动ESG大讲堂",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5OTAzNzg0MA==&mid=2650642301&idx=1&sn=ff591c6418ee8f75cccb7f3989192f33&chksm=bf10f3c2257fc762733dbe0e5cbfa754a49221bb6a840a259fc55bf6b0d554d7d2e674183e09",
+      "account": "复旦管院",
+      "published_at": "2026-12-09T11:29:09+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA3OTI1MTEwMA==-2650804582-3",
+      "title": "知行合一丨“明心知往”团校三站实践回顾",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTI1MTEwMA==&mid=2650804582&idx=3&sn=6d7fe6776b4964852ec1df3760f1fc8c&chksm=8513b9fc1800c2c8502725dda3a2daa14bad29877d6bd3aab561435ce1d7021dc10be2c83395",
+      "account": "计苑菁英",
+      "published_at": "2026-12-08T19:57:43+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA3OTI1MTEwMA==-2650804582-1",
+      "title": "暖冬小憩报名|在期末的间隙偷一点快乐",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTI1MTEwMA==&mid=2650804582&idx=1&sn=f73ec66aa4fd3d1ddd2d25928fa6e82a&chksm=859ffc234b545aa9a8ee2bec470842b4d02a6734b8b6cdc4e39edcef10d1cfc8807525de006c",
+      "account": "计苑菁英",
+      "published_at": "2026-12-08T19:57:43+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MzA5MjQ4NTYzOQ==-2649657236-1",
+      "title": "问道苍穹丨星程初启:从火箭理论到人造卫星",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA5MjQ4NTYzOQ==&mid=2649657236&idx=1&sn=a3dd6420dc00e8a8491fb3dfe1a92413&chksm=894ecda229b69b63492c6bb4595d3568730032dfbcc8e3d8496bee8af7f67da1b554b5ac16d9",
+      "account": "复旦天协",
+      "published_at": "2026-12-08T19:01:25+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:Mzg5MjQyNjU5NQ==-2247510482-1",
+      "title": "明法笃行,致知为公 | 第十四届“法援杯”大学生案例分析大赛圆满落幕",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzg5MjQyNjU5NQ==&mid=2247510482&idx=1&sn=d24b36a8c11a49c02aafbe76e0e6df61&chksm=c1c8792dd7fe620423b95dfc42c930faaa7540bf4db416fcb06c31a575823025444e6e9e7cdd",
+      "account": "复旦大学法学院",
+      "published_at": "2026-12-08T18:21:43+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzAwNjA1ODE4Mw==-2651925771-1",
+      "title": "全国荣誉+1!复旦这个团队入选",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzAwNjA1ODE4Mw==&mid=2651925771&idx=1&sn=68409876ee3b8501ef812548c431d656&chksm=8150fb9e89eaffc0385d40ec7e118ac55a384a7412af3a4b76f468784c270af06875196425a5",
+      "account": "团团在复旦",
+      "published_at": "2026-12-08T15:07:44+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:Mzg3NjI0MzUxMw==-2247511608-1",
+      "title": "复旦大学新闻学院2027年博士研究生招生“申请-考核”制选拔办法",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzg3NjI0MzUxMw==&mid=2247511608&idx=1&sn=a63c0040d549653e9797051400b08d00&chksm=ce1e5a7a51fbfa66ac373ecb44cd539b8e01c9318597b6a4cfe0dcf2cad605dc4b609001de81",
+      "account": "复旦大学新闻学院",
+      "published_at": "2026-12-08T14:03:51+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA5MTM5NjYzMA==-2650745524-1",
+      "title": "全国青年文明号名单公布!复旦上医这个团队入选",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA5MTM5NjYzMA==&mid=2650745524&idx=1&sn=b861e27fb0c9e9f1b46031645faa9e48&chksm=890e890e147da8fc0ec22fcac8a155d5255ac9fe8a7602fe686e396e0542adb01a3ccbf46d84",
+      "account": "复旦上医",
+      "published_at": "2026-12-08T09:31:41+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NDA0MjY2Mw==-2650775365-1",
+      "title": "计智弦歌,声动光华丨计算与智能创新学院“一二·九”歌会荣获铜奖",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NDA0MjY2Mw==&mid=2650775365&idx=1&sn=b13caf946a274df372e8a8c97de9ddc0&chksm=86c0bd2a7770a225e624712d7887717df2561b1168886f836075de25980ca7a098b0c0bf4849",
+      "account": "复旦大学计算与智能创新学院",
+      "published_at": "2026-12-08T09:00:49+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:Mzg5MjQyNjU5NQ==-2247510464-2",
+      "title": "会议回顾 | “涉外法治研究新视野”研讨会",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzg5MjQyNjU5NQ==&mid=2247510464&idx=2&sn=1545a0b9ec506c67f99654bde5318166&chksm=c14016442576cd31568ed2429ef231c4dbcfab7e2428a66988e2e7e2cf7d8194e97ce538fcf2",
+      "account": "复旦大学法学院",
+      "published_at": "2026-12-07T22:30:46+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA3OTI1MTEwMA==-2650804560-1",
+      "title": "未来智造智能体大赛丨决赛舞台就位,大众评审等你报名",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTI1MTEwMA==&mid=2650804560&idx=1&sn=f5516a75e5fda66cc9c4d9ab50f8a1dd&chksm=853bb2a8f49a5d4b5fa5655d21752671481142b944975baefeffeacab1e24caf2bc85e0129b5",
+      "account": "计苑菁英",
+      "published_at": "2026-12-07T20:19:32+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MzU3MzEwNTkxOQ==-2247497590-1",
+      "title": "【“弘学撷影”系列报道之一】智汇皖北蓄才力 问道复旦启新思 | 皖北地区人才引领高质量发展专题培训班在复旦大学圆满收官",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzU3MzEwNTkxOQ==&mid=2247497590&idx=1&sn=82fa63eff9d0ec4cff0e749468368fd5&chksm=fddf867fc8bbab8454e703ccf48207b2f15aa7f8aea1d78d1a9f7117052f472189aa63ad1e2c",
+      "account": "复旦大学终身教育学院",
+      "published_at": "2026-12-07T12:03:29+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzI2OTQ3OTg1MA==-2247490584-1",
+      "title": "温馨提示 | 2027年度个税专项附加扣除信息确认已开始!",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI2OTQ3OTg1MA==&mid=2247490584&idx=1&sn=f13e569894957bcf97bf4460c6ddad57&chksm=eba543b0d44ad8feb1a037ff64c7607a0312f5f8e6c23906bec3511a51c0323901374383d583",
+      "account": "复旦大学财务与国资处",
+      "published_at": "2026-12-07T10:02:36+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzcwNjE3NTI4NQ==-2247484994-1",
+      "title": "科创启新程,奋楫向未来|复旦大学学生科学技术协会第二次代表大会胜利召开",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzcwNjE3NTI4NQ==&mid=2247484994&idx=1&sn=1b324ac6fd61a81da5089d9dd0678a1d&chksm=f50e97ddae5e92ff739cf60a6f0b65a968af1c2e1a8e5074e9a28c5cad35f1f542b8bbe61999",
+      "account": "复旦大学学生科协",
+      "published_at": "2026-12-07T09:01:03+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NDA0MjY2Mw==-2650775299-1",
+      "title": "复旦大学计算与智能创新学院启明星辰奖学金颁奖仪式成功举行",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NDA0MjY2Mw==&mid=2650775299&idx=1&sn=c656c3de2fc7442835510ad14642793f&chksm=861f8e62d6ff2016cbd2f7f9f07937389dc4233e91a3ed7665cd604f5dad9103bc6c1287c85b",
+      "account": "复旦大学计算与智能创新学院",
+      "published_at": "2026-12-01T09:00:44+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:Mzg3NjI0MzUxMw==-2247511531-1",
+      "title": "对话顶科:在科学的高峰,寻找新闻的温度",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzg3NjI0MzUxMw==&mid=2247511531&idx=1&sn=93f4b4fe604934d8a8a56749dd3ccec3&chksm=ceea9735e35fd77127440e467a004d9aa1c2b29f6bdf85eaa7e91fc435dbee5ba231aa8081ef",
+      "account": "复旦大学新闻学院",
+      "published_at": "2026-12-01T08:31:10+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzAwNjA1ODE4Mw==-2651925652-1",
+      "title": "九秩凯歌传薪火,师生一德赴新程|纪念“一二·九”运动主题歌会初赛顺利举行,15支队伍晋级决赛!",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzAwNjA1ODE4Mw==&mid=2651925652&idx=1&sn=e92aec1b42696841c2e2bb930bd89178&chksm=815a9289bbc0fb5c0c7bb876eaab68cd06daeecfbf22888d11a38d7fb13b9a6a3a0be6869384",
+      "account": "团团在复旦",
+      "published_at": "2026-11-30T22:06:33+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NjY4NTQxNg==-2651597595-1",
+      "title": "应用伦理专业行业导师特辑 |费健:技术选择越多,越需要应用伦理",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NjY4NTQxNg==&mid=2651597595&idx=1&sn=3ac9e9f19d6db37db17a93f4bd7148c6&chksm=85bdf885a287817573fdc419b1872fb580fd70673fd7b73d4c6cfa904db5dcd95b41c1083df6",
+      "account": "复旦大学哲学学院",
+      "published_at": "2026-11-30T20:31:27+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NjY4NTQxNg==-2651597595-2",
+      "title": "讲座预告|Petar Bojanić:瓦尔特·本雅明的生命概念",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NjY4NTQxNg==&mid=2651597595&idx=2&sn=7ee1de38d3edcf35039343f417984cbc&chksm=85bca7dd113edbc60a4acb79dc3df1d26608f50e5e8f2d37d16ab15f4bbb30e896b8c8690c27",
+      "account": "复旦大学哲学学院",
+      "published_at": "2026-11-30T20:31:27+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649665411-2",
+      "title": "繁星坐标系丨当数学遇见AI:答案之外,仍有星辰",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649665411&idx=2&sn=bbdf2b2c03d9d5d56d228803b1223cfe&chksm=bf90f406a13f4e405b18bb7b7839adbee513edc00468f98ae07930b2d3c11af85c153d07bfbc",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-11-30T19:31:39+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5MDMzNDQzMg==-2654566585-1",
+      "title": "五场分会,“智”量十足!全球复旦校友在青浦共商未来(内有精彩视频)",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5MDMzNDQzMg==&mid=2654566585&idx=1&sn=49569e4c66fcb440fe32a4f11575e310&chksm=bc04d43c3fc2aa0c59fa55c111000a193218b9450853a39ef8ecfcec71514b47f9509faba417",
+      "account": "复旦大学校友总会",
+      "published_at": "2026-11-30T17:04:44+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA3OTUyOTMyNA==-2650274741-1",
+      "title": "综合新闻|2026年复旦大学外文学院“AI赋能外语教学与研究高级研修班”圆满落幕",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTUyOTMyNA==&mid=2650274741&idx=1&sn=68c1ad718c52ba6df3e38c60ad669a1e&chksm=86738ba43e5f57560cbab3c4ba5b1cfc2ce9b694d594a997f490c1d53c2502280b15ad60489e",
+      "account": "复旦外文",
+      "published_at": "2026-11-30T16:13:00+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzI2NTQ5Mjc4Ng==-2247502527-1",
+      "title": "回声 | 本周歌单(11.30-12.4)",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI2NTQ5Mjc4Ng==&mid=2247502527&idx=1&sn=c12db440ce2b792fa5f1d3aeec86a66f&chksm=eb2e88e9be921610ec7227ad5e7ac414c2587a125e62b53dd083ca6b6678066760bc2fc49319",
+      "account": "复旦大学广播台",
+      "published_at": "2026-11-30T15:27:20+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzcwNjE3NTI4NQ==-2247484965-1",
+      "title": "聚焦|复旦大学学生科学技术协会第二次代表大会即将召开",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzcwNjE3NTI4NQ==&mid=2247484965&idx=1&sn=46e2a376a82c3f4d8ad2c59d49ed46a3&chksm=f54589fe0550396d53816e7c95277b1a3b57ad1eeef6b4d9cb32fcbb9875983d7203d61f9742",
+      "account": "复旦大学学生科协",
+      "published_at": "2026-11-30T12:00:47+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649665344-3",
+      "title": "棋牌会友,方寸角逐丨第二届“祖冲之-雅可比杯”棋牌比赛圆满落幕",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649665344&idx=3&sn=44e345c0cfa66afee2096a744ac677dc&chksm=bf70d78a01413d2f539ffc46caff4253a5ae4c59fa1ae41952b5e99f739afee0e6a094a02e14",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-11-29T23:41:59+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649665344-2",
+      "title": "秋日追风丨数院×车协吴淞口骑行回顾",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649665344&idx=2&sn=6acec66e18baf225179eed22166db8d2&chksm=bff2567a9da115873c4520d52e781c8fd61e4d653e1b9305a9a98c54382ac3147abe5fdf2cac",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-11-29T23:41:59+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MjM5MDMzNDQzMg==-2654566555-1",
+      "title": "青浦叙青春,复旦赴新程!复旦大学校友总会第四届理事会第七次会议暨复旦大学各地校友会会长会议成功召开",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5MDMzNDQzMg==&mid=2654566555&idx=1&sn=03d13b157c6f22bdb4f07ba604b6d3c4&chksm=bc46bdc9ca48db568e2096b2f037e1789b5a1c9cc0f346cbfacae4e9f9444309f80612419e4a",
+      "account": "复旦大学校友总会",
+      "published_at": "2026-11-29T21:03:59+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:Mzg3NjI0MzUxMw==-2247511506-1",
+      "title": "“我在现场”系列讲座|徐天进:探寻真相,打破“眼见为实”的惯性",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzg3NjI0MzUxMw==&mid=2247511506&idx=1&sn=ac72a4799aceed3ffb296281529dd31d&chksm=cebea5cebfb55df8c596ad1b327dc95f73536e4c5685d9008ba6c1ff496b32dabc89cd29650c",
+      "account": "复旦大学新闻学院",
+      "published_at": "2026-11-29T21:00:34+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NjY4NTQxNg==-2651597583-2",
+      "title": "讲座预告|Gennaro Imbriano:马克思的历史概念",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NjY4NTQxNg==&mid=2651597583&idx=2&sn=8fc64cc9f3b04dd38dca5a41ac3e8b32&chksm=85f1cde4dd5928ca2336bb2c79fe73bc8d043cfaa7ab9ef2bba361a4f3d34300cb4b1e1700c2",
+      "account": "复旦大学哲学学院",
+      "published_at": "2026-11-29T18:30:46+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MzAwNjA1ODE4Mw==-2651925640-1",
+      "title": "第二十二届中国青少年发展论坛在复旦举办,共谋青少年高质量发展",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzAwNjA1ODE4Mw==&mid=2651925640&idx=1&sn=5c070d7a68711fbe374a26601225f85d&chksm=819720ae54de0d4b6d5a40fcdb3f3a1fe62a89ce6933e92e15498c3ec821904aea54ce0a110e",
+      "account": "团团在复旦",
+      "published_at": "2026-11-29T14:03:25+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:Mzg5MjQyNjU5NQ==-2247510351-2",
+      "title": "同心话成长 携手向未来丨法学院举行2026年港澳台学生座谈会",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzg5MjQyNjU5NQ==&mid=2247510351&idx=2&sn=ba0ed956e26a5bf0b164e61e199ee7e6&chksm=c116c7710532ff3559ab199c7049559d88764927c4d5cb83f315abf9512ce2c54a16dab75eb6",
+      "account": "复旦大学法学院",
+      "published_at": "2026-11-29T08:00:44+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NjY4NTQxNg==-2651597569-1",
+      "title": "讲座预告|现象学俱乐部——现象学在活生生的当下",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NjY4NTQxNg==&mid=2651597569&idx=1&sn=26e58a7f4e4ff173511725c786beab9d&chksm=85c96b0789d1fde78e482f13d75f8ad65250f335910031a7e0365816142249ea6cdea3b80f00",
+      "account": "复旦大学哲学学院",
+      "published_at": "2026-11-28T20:41:04+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649665273-4",
+      "title": "数学科学学院一周体育活动预览(2026.11.28-2026.12.4)",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649665273&idx=4&sn=239e8337376bdfb7013e789a270ae07f&chksm=bf7b94ec15caf6dede424b36ca1c31239d44436c4d7b6259fa00e2afa4a1f1d2c327bfe3ab81",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-11-28T14:42:08+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649665273-3",
+      "title": "数学科学学院一周学术活动预览(2026.11.30-2026.12.6)",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649665273&idx=3&sn=47ac2a1deef9215f07fb751a319f00b0&chksm=bfd0260c8ae92cc297f02bd6e2a07954ad4360a80cd3cb8723b589b36fb45d04f4951ffc4dfb",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-11-28T14:42:08+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MjM5ODQ3MjI4MQ==-2649665273-1",
+      "title": "第十八届全国大学生数学竞赛暨第十八届上海市大学生数学竞赛(高教社杯)初赛顺利举行",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649665273&idx=1&sn=611e4ca0ed6fc09b1805fe4f0764bc1f&chksm=bf897aa5c1d5f39df7125b241b90482b740fe29532028034197d2460d19d6d3e88bdb013009f",
+      "account": "复旦大数院帝国",
+      "published_at": "2026-11-28T14:42:08+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NjM5Mjk3OA==-2651501571-1",
+      "title": "专场回顾 |“花菜蛋饺”四校联动专场",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NjM5Mjk3OA==&mid=2651501571&idx=1&sn=63e5b7c4f69ff36c3d8773dec0045345&chksm=852e405ac0ab755760ff4597643a00758cb09a412699696eb94a185433b15487d78f644badf0",
+      "account": "复旦北方社笑友会",
+      "published_at": "2026-11-28T13:41:21+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR18Gm1LU1BuEEDCL6Eod8hQ0ib3ST0eB16K8BMA47G8E3L9CCU6X55frDAfFLJASEFJO5Th3UX",
+      "title": "从课堂到赛场｜复旦大学第二届RoboMaster校内赛即将开赛！",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzcwNjE3NTI4NQ==&mid=2247484957&idx=1&sn=e36fb39651115797525fcc6f312152e8&chksm=f5101c5b6f6c14c4f4822381f2bdb148067d11f0147e790f32ddb62d590e4d479564f010f2cf#rd",
+      "account": "复旦大学学生科协",
+      "published_at": "2026-11-28T09:01:21+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MzI2Mjg4NTA3Mw==-2247535388-1",
+      "title": "报名启动 | 经典照青春——2027年寒假复旦文学素养研学营",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI2Mjg4NTA3Mw==&mid=2247535388&idx=1&sn=caeeea97a008f967fb2d928215481eb1&chksm=eb3fdcd4b0730ef785f44bee37fde36f7f4bcc6a0effe09fb83c49433266385843a3fc45bc4d",
+      "account": "复旦中文",
+      "published_at": "2026-11-28T08:01:20+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MzAwNjA1ODE4Mw==-2651925629-1",
+      "title": "红色薪火映初心 青春奋进新征程 ——“九秩凯歌传薪火,师生一德赴新程”专题学习回顾",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzAwNjA1ODE4Mw==&mid=2651925629&idx=1&sn=0038d83c381ceeee75e94a7503204102&chksm=81d250b923b1df251602f29eef61dadc6c99f04b5c47f5d13826d5d8b2e38ff6c7717d14d45d",
+      "account": "团团在复旦",
+      "published_at": "2026-11-27T21:09:30+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR15wqAXuGDOBWHDsvCVZBTrC2HCEOCG5GsC8yt9dIDR61inBXX0edCxtFNVEQXFrA3YZEyi6qH",
+      "title": "从课堂到赛场｜复旦大学第二届RoboMaster校内赛即将开赛！",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzAwNjA1ODE4Mw==&mid=2651925629&idx=2&sn=50a7637bdbd5f6fe60e08e6f6be5b373&chksm=81868d69b7592890eddfb470da6371f06f5166eb62db129902261b54d9a9ef730d6e044d43e8#rd",
+      "account": "团团在复旦",
+      "published_at": "2026-11-27T21:09:30+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:WR15wqAXuGDOBWHDsvCVZBTrC2HD7q8fN4pXAilGi29Up6sxCv69of36MCTq2Ap0aC2LI3dl4f8",
+      "title": "红色薪火映初心 青春奋进新征程 ——“九秩凯歌传薪火，师生一德赴新程”专题学习回顾",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzAwNjA1ODE4Mw==&mid=2651925629&idx=1&sn=0038d83c381ceeee75e94a7503204102&chksm=8138f63453c4b79174a83bc2455bf0570d5832c8a40d9c28542f887190b5cdf517069dc16105#rd",
+      "account": "团团在复旦",
+      "published_at": "2026-11-27T21:09:30+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA4NjY4NTQxNg==-2651597544-2",
+      "title": "2025-2026学年S计划(第一期)|李宇泽:平地为山,吾往吾止",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NjY4NTQxNg==&mid=2651597544&idx=2&sn=d9e728192a99cb01adb4f0eb7d7d08df&chksm=85f9aa88621f458f702a3b544b9e71f3c44089f717f40ccc80bd96bcdb306c1f76ecd35f1094",
+      "account": "复旦大学哲学学院",
+      "published_at": "2026-11-27T20:02:08+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR17Aw6Qz2BAFN0ARB1wxGli2AeBPtFXo6CN0vr2B4FPx99N6t46rYCyG8ijBmk7O99ljGKw3nt",
+      "title": "新生：向下扎根，向上生长",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5NzI5MTU0MQ==&mid=2651008082&idx=1&sn=58c39717fb9f9da78e04e0bc1bc92e7c&chksm=bc907aa2d19b42f3f76bd368f3718b9b2578a6f87044c7afdd60ee4fef32340de2ad67b53300#rd",
+      "account": "复旦人周报",
+      "published_at": "2026-11-27T20:01:42+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR1Dmm6jq7uI4xH6nDB8F21aDEr4uK1dVB4g1ZQ0Nc4oBACw6pJGwDCtB1jEFJr8mf4qr5W16vP",
+      "title": "留声小调 |「唱给微光」第三期音乐会回顾",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5NDI1MTgyMA==&mid=2650344644&idx=2&sn=1f9a3a93d7427ea86ab0842990a83201&chksm=bf8d20127146ce22e7d1d56cd8a01a44b6121a45c98b05056925da93efce01fc638bf3741c2e#rd",
+      "account": "复旦大学学生会",
+      "published_at": "2026-11-27T18:09:05+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR1Dmm6jq7uI4xH6nDB8F21aDEr2UB0qWDgfFV9EgcBWbFnf5Bl7q8BcsC1H10B4zB5hbCrJ6X5",
+      "title": "星空讲坛 | 刷过不等于学过：短视频时代的注意力与记忆",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5NDI1MTgyMA==&mid=2650344644&idx=1&sn=30c7d1ac58732ab13cfc65f1ee58696f&chksm=bf91fa9918013726e5321122eda50dc5a080934078510ab2dc9b5037b42371f321ecf1c27867#rd",
+      "account": "复旦大学学生会",
+      "published_at": "2026-11-27T18:09:05+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:WR1AVU2BbBUJ4UG3Kl3otADVAvaCxc9IA7BRE7FGZi44jBBkCGc3qHFjm3Gg8fM0588uA6Iv4HM",
+      "title": "从真实问题出发，复旦大学 × 阿里巴巴格造社启动",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzNTA2OTY0NQ==&mid=2247483971&idx=1&sn=7b01a6daf0e0a3bbba1d533a3ee1eaa0&chksm=f15e1d0fccee40fe00cf4daecfb90f06199eba560f00bc289760e8bda04db63410354370a73b#rd",
+      "account": "复旦大学开放原子开源社团",
+      "published_at": "2026-11-27T10:34:46+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MzA3OTI1MTEwMA==-2650804483-3",
+      "title": "曲奇饼干手作回顾丨以面塑形,烘焙甜蜜",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTI1MTEwMA==&mid=2650804483&idx=3&sn=e4b89521db208198ce144ea5f98b6fe2&chksm=853e1904062982237a49633b97199bb74b12e68d4be03579e7745aef8fc1ea948c8c7084688b",
+      "account": "计苑菁英",
+      "published_at": "2026-11-27T09:58:00+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA3OTI1MTEwMA==-2650804483-2",
+      "title": "走进AI前沿研发丨行业访谈第一期",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTI1MTEwMA==&mid=2650804483&idx=2&sn=7aef80f09c95c3f0afe2cc5311053a47&chksm=856254a73fb9001190703252fb43051efc5fcc367c8261c88fa1cdce238f691ee9e68f02055f",
+      "account": "计苑菁英",
+      "published_at": "2026-11-27T09:58:00+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA3OTI1MTEwMA==-2650804483-1",
+      "title": "光影映初心,榜样励前行丨《神探之痕迹》观影实践活动报名",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTI1MTEwMA==&mid=2650804483&idx=1&sn=0f324a2a7df36dab0931b01d86b5cf88&chksm=85c3f3e2ed9cf4cd3a5a168a806fbfe9a233568079391db6101abf6a795940f661894b50a4b2",
+      "account": "计苑菁英",
+      "published_at": "2026-11-27T09:58:00+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:WR1H1B9hOA637IF3V27cw7Op3R0D5ZBAU5BD9bNCcF5mVBrO8GH1knFgN9Ss4163JCBUFGEl2ad",
+      "title": "曲奇饼干手作回顾丨以面塑形，烘焙甜蜜",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTI1MTEwMA==&mid=2650804483&idx=3&sn=e4b89521db208198ce144ea5f98b6fe2&chksm=85bd7fb265bcf32e6e701ece552af64158a6fceb005d604d48ed20002df6d03f4e635c8b657c#rd",
+      "account": "计苑菁英",
+      "published_at": "2026-11-27T09:58:00+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR1H1B9hOA637IF3V27cw7Op3R0GWq2UXG6m10B6kaFpQ2Tt24C73x9Xo6gg8K8AUJBWs6vj0HU",
+      "title": "走进AI前沿研发丨行业访谈第一期",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTI1MTEwMA==&mid=2650804483&idx=2&sn=7aef80f09c95c3f0afe2cc5311053a47&chksm=8555f766d4154631978e5c56341a14e6432eb895de071420e0d11799db15cf40049df0337ef5#rd",
+      "account": "计苑菁英",
+      "published_at": "2026-11-27T09:58:00+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR1H1B9hOA637IF3V27cw7Op3R0AjjE762DA69UGns73T8kH33BEVA89g9OA8Kb2ATC0aDdd81Q",
+      "title": "光影映初心，榜样励前行丨《神探之痕迹》观影实践活动报名",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTI1MTEwMA==&mid=2650804483&idx=1&sn=0f324a2a7df36dab0931b01d86b5cf88&chksm=85659fe3280c1da7279cf5fc1a17974eb21f161ac5e21f8096de467e04738cd0f703a3ba8e6f#rd",
+      "account": "计苑菁英",
+      "published_at": "2026-11-27T09:58:00+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:WR17xX2So9DdEsh1Mu2XsEOe4FcB5K8ajBJtCE70X5BKd6Bp3o92UlCva90L4WQBsH3CjAVqBTQ",
+      "title": "“1024晓讲台”第二十七期来啦丨王晓峰：需求依赖——一种生命与社会系统的演化理论及其应用",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NDA0MjY2Mw==&mid=2650775295&idx=2&sn=d6167de194382f332210e1d43ef63641&chksm=868821ce3ac267487bd657a1a1b5e0f1cb56e312507bd7af3098bb62e5effa0a7242145b950f#rd",
+      "account": "复旦大学计算与智能创新学院",
+      "published_at": "2026-11-27T09:25:08+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:WR17xX2So9DdEsh1Mu2XsEOe4Fc7WA0se6qy2M1AL86O34BNA6f1hnCGFDIv84v51xATsFVQ4yN",
+      "title": "2026年度复旦大学光华青年学者论坛—计算机与人工智能分论坛诚邀海内外英才",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NDA0MjY2Mw==&mid=2650775295&idx=1&sn=a884e41de3b9e5dc2747c35484ad3ca5&chksm=8684a086836a2e20e51652a56bc7adee4a569645ae3ae97559c10c7cc0ab5421fcd27328da93#rd",
+      "account": "复旦大学计算与智能创新学院",
+      "published_at": "2026-11-27T09:25:08+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:MzcwNjE3NTI4NQ==-2247484952-1",
+      "title": "2026复旦大学“银叶杯”量化投资大赛决赛圆满落幕",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzcwNjE3NTI4NQ==&mid=2247484952&idx=1&sn=033dceb1f258c43753782660493de8fc&chksm=f5824fb0db3432d9380377a2a3ab7adcecef2bd64733b4ffeb4a5dbb10a7cc5f79314e4fdb04",
+      "account": "复旦大学学生科协",
+      "published_at": "2026-11-27T09:00:54+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR18Gm1LU1BuEEDCL6Eod8hQ0ibCmk36dEBTEQC50WCvV6v5CjI7vt9kz7IZD5H0JNAhLEEKAGE",
+      "title": "2026复旦大学“银叶杯”量化投资大赛决赛圆满落幕",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzcwNjE3NTI4NQ==&mid=2247484952&idx=1&sn=033dceb1f258c43753782660493de8fc&chksm=f52690209e448e71a6eb9d899434c5a64b8cd28a573bca9fb2882053c9236cd1ca16b8bf3544#rd",
+      "account": "复旦大学学生科协",
+      "published_at": "2026-11-27T09:00:54+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:MzA5MTM5NjYzMA==-2650745288-1",
+      "title": "Science+1丨复旦上医团队揭示三阴性乳腺癌复发“密码”!",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA5MTM5NjYzMA==&mid=2650745288&idx=1&sn=9446ad56b18d957a289c625c7941fe79&chksm=89093d7ad3b497af786dae01b5b15f92c9e020f9bee7b10d3f99202bb6f829d0fc1671a1598b",
+      "account": "复旦上医",
+      "published_at": "2026-11-27T08:08:45+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR1Dmm6jq7uI4xH6nDB8F21aDEr7mtChj1R6Bcj2eP4as6IR4SV9XZ60J2Ry55d1FN6HB54S5jh",
+      "title": "活动预告丨由信到诚：人工智能参与知识生产的技术挑战与伦理调适——第十一期“导师下午茶”来啦！",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5NDI1MTgyMA==&mid=2650344635&idx=3&sn=bb1da3c84305ee5eb9e4080bd63f5cde&chksm=bf9e96093d0fe66a3edc73a6c66bed9e309bf7ead16c73409354e602f6d5dae88f31afcddc4f#rd",
+      "account": "复旦大学学生会",
+      "published_at": "2026-11-26T19:12:41+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:WR1Dmm6jq7uI4xH6nDB8F21aDEr7vy4qJ4bH6Kf3BIFp5EB27tY3J8E6n7dj67J0ItFOv17g5mY",
+      "title": "就在明天丨求知共话：异乡的课堂——出国交换的成本、收益与未知数",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5NDI1MTgyMA==&mid=2650344635&idx=2&sn=62c85641c90419b58ecd57ed24bbf258&chksm=bfc9c3abd8861862138251daa8dc6be75c556b2f8f55e50c64a0bd6bcb177e3d94e503e59694#rd",
+      "account": "复旦大学学生会",
+      "published_at": "2026-11-26T19:12:41+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:WR1Dmm6jq7uI4xH6nDB8F21aDEr8Cr3egAoL1SH0cuEedFHm2q23fo3ob7TtCW2Grx2AC3jfAxY",
+      "title": "大家谈｜科研探索，科创领航，本研融通分享会圆满举办",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5NDI1MTgyMA==&mid=2650344635&idx=1&sn=6240227ccbfa0f3850630119d8c7b9ca&chksm=bf60ed54f40c80b2b796394d687f707fd2adf48bbd9c9a96a28f4860a2203c1c0916fcb53fd5#rd",
+      "account": "复旦大学学生会",
+      "published_at": "2026-11-26T19:12:41+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR16PmArz0BD8Fo24rFh71PMGT923E5BT1AhEdE4Gk5ZFFyBFQN9ylGA62Pn2fGElu6cfCts0yh",
+      "title": "讲座通知丨让Agent把知识装进你的脑子！",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzU2NjkyMTkwMA==&mid=2247485485&idx=1&sn=5c2ed971db1594ca90a88552d51824e8&chksm=fd81a78811105eb56d2defb080a68d7dd868a43cde94a9a05339943809520d64492da036c9a0#rd",
+      "account": "FudanEGA电子创客社团",
+      "published_at": "2026-11-26T19:00:37+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR17UXGVp6pk1Ur9h40gZCRuBFF2y4FFrCUICQY1CvEBT7Rc4ONFuF7aS8JJFYwF0kFsL8w34qU",
+      "title": "用AI“欺骗”AI：复旦大学与阿里安全联合提出的AIGC对抗验证码方案发表于安全顶刊IEEE TIFS",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzU4NzUxOTI0OQ==&mid=2247500362&idx=1&sn=417a3a0919459076f43df2ee0000833d&chksm=fc481512f3eeea46fcdedf45612c8e561b29b776b37c9a5a5ade93ae37e0487c41f0fdb7f5be#rd",
+      "account": "白泽战队",
+      "published_at": "2026-11-26T18:00:47+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR14nZ7j14vl80h62KGD8C8U7vzGtYGBHFzEBPLAg4BkM3OwAnjCxdAZCExM6HwBnoFCX8wsCQo",
+      "title": "兴践求真 青衿问道｜2026年管院社会实践沙龙邀你赴约！",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NzM4MDIyNA==&mid=2655457261&idx=1&sn=bd3df2078a636802189f2d869f42d4af&chksm=8ae5724ce03d865565f0924fa2fb4af2c4a4a76f3e4a3d4b1ae9117d5b0cb96c15f7450cf07e#rd",
+      "account": "复旦团委实践部",
+      "published_at": "2026-11-26T17:40:47+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:WR1H1B9hOA637IF3V27cw7Op3R03Ez6dX7Pa2b5Guj7qn4XOB0iF901oYCX3GRA4vk8dREJY8BG",
+      "title": "企航未来丨企业参访活动回顾",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTI1MTEwMA==&mid=2650804470&idx=1&sn=51bfeae25835bd1511d0a84da11896e7&chksm=85b6618a8b453ca925a5eb5f34f7fe0053467c2293c755f3c4a6e730fdf50e75aa43fb1a4fd1#rd",
+      "account": "计苑菁英",
+      "published_at": "2026-11-26T14:12:21+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR17xX2So9DdEsh1Mu2XsEOe4Fc6Ve4bVAKqBpxGHI3vSCwB7beD4i0oiEdrDZq9YbE2n3nE7Vn",
+      "title": "从真实问题出发，复旦大学×阿里巴巴格造社启动",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NDA0MjY2Mw==&mid=2650775227&idx=3&sn=443d27a7d15b8ce9be10765872bdf7d0&chksm=86ef00dd2a54c6c113c70312d9df394608d474ec1bc23828b2ce6a4acd8903955a19ab33e59f#rd",
+      "account": "复旦大学计算与智能创新学院",
+      "published_at": "2026-11-26T11:36:32+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:WR17xX2So9DdEsh1Mu2XsEOe4Fc1no7nC22Z5uh8Sg4ON0MfBwzAOiGpo0FHCou5Ti3k380rFgf",
+      "title": "会议预告 | 人工智能教育暨可信大模型与智能体研讨会",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NDA0MjY2Mw==&mid=2650775227&idx=2&sn=556e0b2008342e94f08276babc5a73a6&chksm=868a46b80851c0664fafe77ec5d1368524c4d835c4da99a9d98b722da70c70dd674601d44fc6#rd",
+      "account": "复旦大学计算与智能创新学院",
+      "published_at": "2026-11-26T11:36:32+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:WR17xX2So9DdEsh1Mu2XsEOe4FcBKTA9u43r9Vj9Sc0ma5fI7fK8e3DEt9Dq3DVEbH3cH094G6p",
+      "title": "复旦大学计算与智能创新学院鸭嘴兽奖学金颁奖仪式成功举行",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NDA0MjY2Mw==&mid=2650775227&idx=1&sn=cf9c2d39db6bf1c6d8feb6a4d2293bfe&chksm=864ed4e69042405b86403777e4cb7f1e4fe2e17dace2a6eef9e31b996a4d6f36575df7951765#rd",
+      "account": "复旦大学计算与智能创新学院",
+      "published_at": "2026-11-26T11:36:32+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR1AVU2BbBUJ4UG3Kl3otADVAva69c7CM3btBWCCYO70t4Bp2Y23vXEsP1kP6x68wQEBhExg8rD",
+      "title": "开源实践分享｜讲座预告:一个开源贡献者的进取之路",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzYzNTA2OTY0NQ==&mid=2247483969&idx=1&sn=aac179ac4780e9eaeef3f0eda6270721&chksm=f174c5c8fecf8b2f107c54473429bce27017e62eb0926dc329919e99c3d3f924253c581c671e#rd",
+      "account": "复旦大学开放原子开源社团",
+      "published_at": "2026-11-26T09:27:23+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:WR18Gm1LU1BuEEDCL6Eod8hQ0ib4D2FpX2S78Ah0MU1xV8dZGou7RA21dGAC7a85mc6HfCh2E1e",
+      "title": "想来，但还有几个问题？——2027 XbotPark宁波科创冬令营报名答疑",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzcwNjE3NTI4NQ==&mid=2247484947&idx=2&sn=798032d9c096e01d50c2af761fc3d9f7&chksm=f51e4f88c48ecb8a75cee612ec22c5140000cde6c89c77c3316fff23339182e23f72ecb5e108#rd",
+      "account": "复旦大学学生科协",
+      "published_at": "2026-11-26T09:00:56+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:WR18Gm1LU1BuEEDCL6Eod8hQ0ib2a60kP9rJ8hA8Ck0qq1pNEu91oR6heFPDBgo84e1wk37B7aP",
+      "title": "当答案越来越容易得到，你想创造什么？| 2027 XbotPark宁波科创冬令营招募",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzcwNjE3NTI4NQ==&mid=2247484947&idx=1&sn=be9399e78b24073ef8044c07aa14f374&chksm=f543f5715846bee62dbd787677777d89bf92757b85ed8283b68bd44593a12c0075f783efd783#rd",
+      "account": "复旦大学学生科协",
+      "published_at": "2026-11-26T09:00:56+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:WR15wqAXuGDOBWHDsvCVZBTrC2HBSY4a8Gqe657Exu7RuFJWFwP03nEhyCIuCpo6N81wzF1l2LL",
+      "title": "以青春步履，致敬九秩荣光丨“九秩同行·一二·九接力跑”活动回顾",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzAwNjA1ODE4Mw==&mid=2651925612&idx=1&sn=86a3bfff19ce363badc7d7782c3eeda8&chksm=816ae4f0fb823dbf32ca3d74e6286b5c3c6837555cbf9c39eaf3bfb9283f7ef66a708dd6763a#rd",
+      "account": "团团在复旦",
+      "published_at": "2026-11-25T18:41:17+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR1Dmm6jq7uI4xH6nDB8F21aDErEXV4Xa5luEAB1gY8r11Tw4US1H6BJ11y3FrQ0QoDyl78b83c",
+      "title": "兴践求真 青衿问道 | 2026年社会实践沙龙邀你赴约！",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5NDI1MTgyMA==&mid=2650344622&idx=3&sn=536dedb0ab076d201fcca654f803f816&chksm=bf2ccede50f4abe6d9131ee6a4d19046a1c0f56a7f94c2b0119d07ed443adfa2bd8b29446d08#rd",
+      "account": "复旦大学学生会",
+      "published_at": "2026-11-25T17:21:15+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:WR1Dmm6jq7uI4xH6nDB8F21aDEr3H02ISC0M8y664I4UGEZrFZt4cf5IWCpeB5v5Qf3Ig1T54jk",
+      "title": "活动回顾丨马克思主义学院举行2026-2027学年秋季学期“深学细悟五中全会精神，勇担青春时代使命”主题升旗仪式",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5NDI1MTgyMA==&mid=2650344622&idx=2&sn=db4fae3eee426bf871d9fe474ae30a62&chksm=bf4d4c85ab72ede9da06d9150c545626bbf0fcdfc2d1b5700607ec04ca9bed0f70a5d3402057#rd",
+      "account": "复旦大学学生会",
+      "published_at": "2026-11-25T17:21:15+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR1Dmm6jq7uI4xH6nDB8F21aDEr26L7ADBqdGmg5y9GHvCiJ2FD6Mi5aQEVm0wFCl77qm6OL6aU",
+      "title": "主题实践x远征社丨「益心造物」志愿服务文创制作活动",
+      "url": "https://mp.weixin.qq.com/s?__biz=MjM5NDI1MTgyMA==&mid=2650344622&idx=1&sn=b28ef8d34e78ad9fbd5a6d6fcc8cc7cf&chksm=bf8abd583d67dec00888c2168bedb2efb2880ab5e081aac89e355b3a88d59059b71754ca9886#rd",
+      "account": "复旦大学学生会",
+      "published_at": "2026-11-25T17:21:15+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR1H1B9hOA637IF3V27cw7Op3R04FS2biFqN9XbGSy7j27ZeC2DBNa4Xv7JU5IVGXLFRlC6i4fn",
+      "title": "团课预告丨数字人文：技术与人文的结合",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTI1MTEwMA==&mid=2650804469&idx=2&sn=aa6de50c573177c1defc66ae18c3df1b&chksm=851c38c760ac225072b2bb136574778e533145192364ef085d25e54d6e28156177048d3ca9c0#rd",
+      "account": "计苑菁英",
+      "published_at": "2026-11-25T15:37:49+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:WR1H1B9hOA637IF3V27cw7Op3R0BHf3LQ6NMCYi6fm6Jx7aU1df7cDEAC69B5in8sl4dhGts42Y",
+      "title": "捡秋·定格｜校园落叶艺术创作活动回顾",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3OTI1MTEwMA==&mid=2650804469&idx=1&sn=6260b393a0d6f77372ab9c8001763e96&chksm=85f4160277b9d60c88728deb638894a8edd4d1733df6c0661adbf69a10ab31b13619c3890e98#rd",
+      "account": "计苑菁英",
+      "published_at": "2026-11-25T15:37:49+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR1FeQ9a5CjIAr3EBdAEH1XP3km9FzEQP3dPCsU0fi5aMCZVC4ZEr96xn2iyFQN8QxCmWBEKGw0",
+      "title": "智联南洋 数创未来|复旦大学计算与智能创新学院联合IT同学会赴新加坡深化国际合作交流，共商人才培养与人才引进工作",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzg3NTk2MDUxMQ==&mid=2247492869&idx=1&sn=91830056e3f39613537434305ae27083&chksm=ce6b43c08dcf646b418aca57a7a894e6ee1f8c2dc8b1a4a33d57d1482b67ccbe4a58ee54404d#rd",
+      "account": "复旦大学计算机学院校友会",
+      "published_at": "2026-11-25T13:58:16+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR17xX2So9DdEsh1Mu2XsEOe4FcCLSDeW9kA2kKEO07zLBs81e4CaO8SyBjk9nt0ApBTR9rb5TU",
+      "title": "智联南洋 数创未来|复旦大学计算与智能创新学院联合IT同学会赴新加坡深化国际合作交流，共商人才培养与人才引进工作",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NDA0MjY2Mw==&mid=2650775116&idx=1&sn=bb8ed39b2d061579369d0b96e3b72eb1&chksm=86ca8f45ff0e5df725a1f1418f0d4a47de67dccc087a99a3ef053b98815965bbf7d1c2fbb11f#rd",
+      "account": "复旦大学计算与智能创新学院",
+      "published_at": "2026-11-25T09:30:42+08:00",
+      "is_activity": false
+    },
+    {
+      "article_key": "id:WR18Gm1LU1BuEEDCL6Eod8hQ0ib8Pa9Ur1vEAlMFgr9UP2jY26m52bAvG0BEFXA77i9fMCEY62k",
+      "title": "知识产权服务走进复旦，创业干货等你来解锁！",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzcwNjE3NTI4NQ==&mid=2247484942&idx=2&sn=c2662445c9c80d9ba62513d53eb90e97&chksm=f58b9f63079c976b937d90aab37694d8422a4c5497053e3a549e74e296d2926ece0540a31e67#rd",
+      "account": "复旦大学学生科协",
+      "published_at": "2026-11-25T09:01:26+08:00",
+      "is_activity": true
+    },
+    {
+      "article_key": "id:WR18Gm1LU1BuEEDCL6Eod8hQ0ibACh2MtE9g0K8GnQCMVC2WBpD5LL1qN3CKBbM9wEGA1DHrCv0",
+      "title": "科研新径｜第三期“拓界青年学术计划”文社科专场本科生招募启动",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzcwNjE3NTI4NQ==&mid=2247484942&idx=1&sn=817e3af11cdc6feaecb79d07baed9acd&chksm=f52c49c39ea961a50e0cbc31a0f2bbfe631517cbd4b068945b9a5ee5d5e2841312e1e9a2900c#rd",
+      "account": "复旦大学学生科协",
+      "published_at": "2026-11-25T09:01:26+08:00",
+      "is_activity": true
+    }
+  ],
   "taxonomy": {
     "kinds": [
       "官方",
@@ -938,7 +2156,7 @@
       "events": [
         {
           "article_key": "id:MjM5ODQ3MjI4MQ==-2649666516-4",
-          "manual_edited": false,
+          "manual_edited": true,
           "title": "数学科学学院一周学术活动预览(2026.12.14-2026.12.20)",
           "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649666516&idx=4&sn=483174531273a22f5e68c07424bc1719&chksm=bf382726f5d737e63a5938db8565d970d7205b75750a2203161b68304f775c78f9bd4e366b7d",
           "category": "讲座",
@@ -946,18 +2164,26 @@
           "start_text": "2026-12-14 星期一 15:30-16:30",
           "start_at": "2026-12-14T15:30:00+08:00",
           "end_at": "2026-12-23T00:00:00+08:00",
+          "end_text": "2026-12-18至2026-12-23",
           "deadline_text": "",
           "deadline": null,
           "location": "光华楼东主楼2201等（多场，含腾讯会议）",
           "registration_url": "",
           "registration_method": "",
           "fee": "未注明",
-          "summary": "复旦数院发布2026年12月14日至20日一周学术报告与专题讨论会安排，含多场讲座。",
+          "organizer": "复旦大学数学科学学院",
+          "audience": "学术报告听众",
+          "departments": [
+            "数学科学学院"
+          ],
+          "summary": "（公众号原文已被删除）复旦数院发布2026年12月14日至20日一周学术报告与专题讨论会安排，含多场讲座。",
           "sources": [
             "复旦大数院帝国"
           ],
           "confidence": 0.75,
           "is_new": false,
+          "review_status": "",
+          "review_reason": "",
           "tags": {
             "kinds": [
               "学院"
@@ -969,6 +2195,130 @@
               "理工"
             ]
           }
+        },
+        {
+          "article_key": "id:MzUxODA3Mzk1Mg==-2247510672-2",
+          "manual_edited": true,
+          "title": "环境前沿讲堂|全球气候变化背景下森林碳氮循环的转变",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzUxODA3Mzk1Mg==&mid=2247510672&idx=2&sn=b01e50618740cd9876a7d08a855b4a0d&chksm=f83c8ed23c87ee1dce0486f5921d2cacf99d84886b3e1c939ba40e3d5bf91dabf60b793a946a",
+          "category": "讲座",
+          "discipline": "理工",
+          "start_text": "2026年12月18日（周五）10:00-12:00",
+          "start_at": "2026-12-18T10:00:00+08:00",
+          "end_at": "2026-12-18T12:00:00+08:00",
+          "end_text": "2026年12月18日（周五）10:00-12:00",
+          "deadline_text": "",
+          "deadline": null,
+          "location": "江湾校区环境楼1015会议室",
+          "registration_url": "",
+          "registration_method": "",
+          "fee": "未注明",
+          "organizer": "复旦环境人",
+          "audience": "",
+          "departments": [
+            "环境科学与工程系"
+          ],
+          "summary": "澳大利亚格里菲斯大学Zhihong Xu教授主讲森林碳氮循环转变的学术讲座，12月18日在江湾校区环境楼1015会议室举行。",
+          "sources": [
+            "复旦环境人"
+          ],
+          "confidence": 0.9,
+          "is_new": true,
+          "review_status": "approved",
+          "review_reason": "原文明确为学术讲座，时间、地点、主讲人均有依据，字段与原文一致。",
+          "tags": {
+            "kinds": [
+              "学院"
+            ],
+            "categories": [
+              "讲座"
+            ],
+            "disciplines": [
+              "理工"
+            ]
+          }
+        },
+        {
+          "article_key": "id:MjM5MDMzNDQzMg==-2654566994-2",
+          "manual_edited": false,
+          "title": "“道·听”首场活动：问道问心——从庄子智慧到心脉安康",
+          "url": "https://mp.weixin.qq.com/s?__biz=MjM5MDMzNDQzMg==&mid=2654566994&idx=2&sn=785505bfce97db4676d4f7174e1810ea&chksm=bc39e005290fce1dfb323eda363d70450a1fa333df5e03ec9bd9feb8bb4c1f1d703890e3689e",
+          "category": "讲座",
+          "discipline": "综合",
+          "start_text": "12月18日18:00",
+          "start_at": "2026-12-18T18:00:00+08:00",
+          "end_at": null,
+          "end_text": "",
+          "deadline_text": "",
+          "deadline": null,
+          "location": "",
+          "registration_url": "",
+          "registration_method": "",
+          "fee": "",
+          "organizer": "复旦大学图书馆、上海图书馆专业服务中心、复旦大学大健康信息研究中心",
+          "audience": "上图听众",
+          "departments": [],
+          "summary": "复旦大学图书馆与上海图书馆合作推出“道·听”首场活动，12月18日18:00举办两场科普讲座。",
+          "sources": [
+            "复旦大学校友总会"
+          ],
+          "confidence": 0.85,
+          "is_new": true,
+          "review_status": "needs_review",
+          "review_reason": "确认为直播讲座活动，但原文未提供直播链接、地点及报名方式，需人工复核。",
+          "tags": {
+            "kinds": [
+              "官方"
+            ],
+            "categories": [
+              "讲座"
+            ],
+            "disciplines": [
+              "综合"
+            ]
+          }
+        },
+        {
+          "article_key": "id:MzA4NjY4NTQxNg==-2651597848-2",
+          "manual_edited": false,
+          "title": "Moral Self-Awareness in Kant’s Theory of the Dynamically Sublime 康德“力学的崇高”理论中的道德自我意识",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzA4NjY4NTQxNg==&mid=2651597848&idx=2&sn=fb547fbceb928eb87dfd1a2d65c9deb8&chksm=85c1b5aef4c34f279b515338385753181e9c0a61c4936b775627484671d994198b2dd1b12663",
+          "category": "讲座",
+          "discipline": "文社",
+          "start_text": "12月21日 18:30-20:30",
+          "start_at": "2026-12-21T18:30:00+08:00",
+          "end_at": "2026-12-21T20:30:00+08:00",
+          "end_text": "12月21日 18:30-20:30",
+          "deadline_text": "",
+          "deadline": null,
+          "location": "线上（Zoom会议号：824 2533 0687）",
+          "registration_url": "",
+          "registration_method": "",
+          "fee": "未注明",
+          "organizer": "复旦大学哲学学院、复旦大学全球伦理研究中心",
+          "audience": "",
+          "departments": [
+            "哲学学院"
+          ],
+          "summary": "柏林自由大学Dina Emundts主讲康德“力学的崇高”理论中的道德自我意识，12月21日线上举行。",
+          "sources": [
+            "复旦大学哲学学院"
+          ],
+          "confidence": 0.95,
+          "is_new": true,
+          "review_status": "approved",
+          "review_reason": "讲座预告信息完整，时间、地点、主办方与原文一致，可公开。",
+          "tags": {
+            "kinds": [
+              "学院"
+            ],
+            "categories": [
+              "讲座"
+            ],
+            "disciplines": [
+              "文社"
+            ]
+          }
         }
       ]
     },
@@ -977,7 +2327,7 @@
       "events": [
         {
           "article_key": "id:MzI2Mjg4NTA3Mw==-2247535388-1",
-          "manual_edited": false,
+          "manual_edited": true,
           "title": "经典照青春——2027年寒假复旦文学素养研学营",
           "url": "https://mp.weixin.qq.com/s?__biz=MzI2Mjg4NTA3Mw==&mid=2247535388&idx=1&sn=caeeea97a008f967fb2d928215481eb1&chksm=eb3fdcd4b0730ef785f44bee37fde36f7f4bcc6a0effe09fb83c49433266385843a3fc45bc4d",
           "category": "课程",
@@ -985,18 +2335,26 @@
           "start_text": "2027年1月27日—1月30日（4天）",
           "start_at": "2027-01-27T00:00:00+08:00",
           "end_at": "2027-01-30T00:00:00+08:00",
+          "end_text": "2027年1月27日—1月30日（4天）",
           "deadline_text": "即日起至2027年1月22日",
           "deadline": "2027-01-22",
           "location": "复旦大学邯郸校区",
           "registration_url": "",
           "registration_method": "扫描二维码在线提交报名表",
           "fee": "4200元/人（优惠价3800元/人）",
-          "summary": "复旦中文系主办寒假文学素养研学营，2027年1月27-30日在邯郸校区举办，面向全国高中生，1月22日截止报名。",
+          "organizer": "复旦大学中国语言文学系",
+          "audience": "全国高中在读学生",
+          "departments": [
+            "中国语言文学系"
+          ],
+          "summary": "（对象为高中生）复旦中文系主办寒假文学素养研学营，2027年1月27-30日在邯郸校区举办，面向全国高中生，1月22日截止报名。",
           "sources": [
             "复旦中文"
           ],
           "confidence": 0.55,
           "is_new": false,
+          "review_status": "",
+          "review_reason": "",
           "tags": {
             "kinds": [
               "学院"
@@ -1010,6 +2368,46 @@
           }
         },
         {
+          "article_key": "id:MzA4NzM4MDIyNA==-2655457273-1",
+          "manual_edited": false,
+          "title": "2027年“逐梦强国建设，勇当青春先锋”寒假社会实践活动",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzA4NzM4MDIyNA==&mid=2655457273&idx=1&sn=98e8cab653de2e58f2a2b58684b8dbd4&chksm=8aa8d9f6c4528f1e4f62954636de5f0c8c3ee0f9ecee7964d8d5960c106839b643d8f6541573",
+          "category": "招募",
+          "discipline": "综合",
+          "start_text": "2026-2027学年寒假期间",
+          "start_at": null,
+          "end_at": null,
+          "end_text": "2026-2027学年寒假期间",
+          "deadline_text": "2026年12月28日（周一）24:00前",
+          "deadline": null,
+          "location": "",
+          "registration_url": "",
+          "registration_method": "eHall系统线上立项申报",
+          "fee": "未注明",
+          "organizer": "校团委（复旦团委实践部）",
+          "audience": "复旦青年学生（各二级团组织、基层团支部组队）",
+          "departments": [],
+          "summary": "校团委发布2027年寒假社会实践通知，含“千企百巷”科创、返校宣讲、先锋实践团等专题，需在eHall系统申报立项。",
+          "sources": [
+            "复旦团委实践部"
+          ],
+          "confidence": 0.55,
+          "is_new": true,
+          "review_status": "needs_review",
+          "review_reason": "确认为寒假社会实践招募活动，但实践起止时间仅写“寒假期间”，无法确定具体日期，需人工复核。",
+          "tags": {
+            "kinds": [
+              "团委"
+            ],
+            "categories": [
+              "招募"
+            ],
+            "disciplines": [
+              "综合"
+            ]
+          }
+        },
+        {
           "article_key": "id:MjM5MDMzNDQzMg==-2654566851-2",
           "manual_edited": false,
           "title": "复旦大学建校121周年年度捐赠",
@@ -1019,18 +2417,24 @@
           "start_text": "",
           "start_at": null,
           "end_at": null,
+          "end_text": "2026年的最后一个月",
           "deadline_text": "进入倒计时",
           "deadline": null,
-          "location": "线上",
+          "location": "",
           "registration_url": "",
           "registration_method": "扫码",
           "fee": "捐赠金额倡导以121元的倍数进行",
+          "organizer": "复旦大学校友总会",
+          "audience": "复旦校友",
+          "departments": [],
           "summary": "复旦大学校友总会发起建校121周年年度捐赠，倡导121元倍数捐赠，扫码参与，年末收官倒计时。",
           "sources": [
             "复旦大学校友总会"
           ],
           "confidence": 0.65,
           "is_new": false,
+          "review_status": "needs_review",
+          "review_reason": "确为校友可参与的年度捐赠活动，但截止时间、报名链接等关键字段原文未明确，需人工复核。",
           "tags": {
             "kinds": [
               "官方"
@@ -1045,7 +2449,7 @@
         },
         {
           "article_key": "id:Mzg5MjQyNjU5NQ==-2247510503-2",
-          "manual_edited": false,
+          "manual_edited": true,
           "title": "联合国教科文组织公约与建议委员会人权运行机制及其完善",
           "url": "https://mp.weixin.qq.com/s?__biz=Mzg5MjQyNjU5NQ==&mid=2247510503&idx=2&sn=c9de978d8f2cce28782077f5197d5d9a&chksm=c1ee0338563f68c5aa38d0899a040d0f43be97883f5c3fc34a504897f676c2300dc1c95aab17",
           "category": "讲座",
@@ -1053,18 +2457,26 @@
           "start_text": "",
           "start_at": null,
           "end_at": null,
+          "end_text": "",
           "deadline_text": "",
           "deadline": null,
-          "location": "",
+          "location": "廖凯原法学楼202会议室",
           "registration_url": "",
           "registration_method": "",
           "fee": "",
-          "summary": "复旦大学法学院发布讲座预告，主题为联合国教科文组织公约与建议委员会人权运行机制及其完善。",
+          "organizer": "复旦大学法学院",
+          "audience": "",
+          "departments": [
+            "法学院"
+          ],
+          "summary": "（已结束）复旦大学法学院发布讲座预告，主题为联合国教科文组织公约与建议委员会人权运行机制及其完善。",
           "sources": [
             "复旦大学法学院"
           ],
           "confidence": 0.5,
           "is_new": false,
+          "review_status": "",
+          "review_reason": "",
           "tags": {
             "kinds": [
               "学院"

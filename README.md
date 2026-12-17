@@ -5,7 +5,7 @@ FduNav Desktop、FduNav Mobile，以及作为整窗主题/页面容器的 FduNav
 
 - 插件 ID：`org.fdunav.wechat-activity`
 - 仓库：<https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity>
-- 版本：`1.3.0`
+- 版本：`1.3.1`
 - 页面：`pages/activities`（在宿主中显示为「复旦活动」）
 - 数据源：GitHub Pages 上的公开静态 `activities.json`（由采集/处理项目 `wechat_activity_collector` 的 GitHub Actions 更新）
 - 许可证：AGPL-3.0-only
@@ -76,8 +76,8 @@ https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity/releases/latest/downloa
 ### 4. 通过市场分发
 
 1. 本仓库：<https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity>（插件代码为 AGPL-3.0-ready）。
-2. 推送 `v1.3.0` tag 后，[release workflow](.github/workflows/release.yml) 会自动创建 GitHub Release 并上传
-   资产名 **`package.zip`**；也可以手动创建 Release，tag 使用 `v1.3.0`，确认最新 Release 的资产名为
+2. 推送 `v1.3.1` tag 后，[release workflow](.github/workflows/release.yml) 会自动创建 GitHub Release 并上传
+   资产名 **`package.zip`**；也可以手动创建 Release，tag 使用 `v1.3.1`，确认最新 Release 的资产名为
    **`package.zip`**。
 3. 向 `CPJiNan/FduNav-Desktop` 仓库根 `plugins.json` 的 `plugins` 数组提 PR：
 
@@ -170,7 +170,7 @@ npm run check       # 以上全部
 ```
 
 - 另有 `.github/workflows/ci.yml`：push/PR 时在 Node 24 上运行 `npm run check` 并上传 `package.zip` artifact；
-  当前尚未推送运行。
+  v1.3.0 已实际运行成功。
 
 - `src/core.ts`：规范化（含 `accounts[].audience`）、三态筛选、搜索、推荐优先/普通排序、数据质量判断；三端唯一业务实现。
 - `src/profile.ts`：FduNav 消息偏好与受众标签规范化、可用性判断、院系→学科映射、档案摘要；不包含性别。
@@ -224,7 +224,9 @@ npm run check       # 以上全部
 
 ## 版本记录
 
-- **1.3.0（当前）**：活动卡展示院系标签并用于本地推荐加权；新增“所有公众号文章”索引浏览（标题/公众号/
+- **1.3.1（当前）**：内置快照更新为 2026-12-17 19:15 的公开数据（8 个当前可报名活动、152 条全部公众号
+  文章索引，含当前活动的院系标签）；其余代码与 1.3.0 相同。
+- **1.3.0**：活动卡展示院系标签并用于本地推荐加权；新增“所有公众号文章”索引浏览（标题/公众号/
   发布时间/只看活动筛选）；兼容缺少 `departments`、`articles` 的旧数据。
 - **1.2.0**：读取并展示采集端 AI 审核的 `review_status`/`review_reason`，为 `needs_review` 活动增加
   “待审核”徽标与审核原因提示；旧数据仍按抽取置信度回退显示“待核对”；兼容 `schema_version: 2`；
@@ -237,7 +239,7 @@ npm run check       # 以上全部
 ## 验证
 
 - `npm run check`：TypeScript 类型检查、**21** 个纯函数测试、构建、打包、清单/CSP/zip 校验；
-  `plugin.json` 与 `package.json` 均为 `1.3.0`。
+  `plugin.json` 与 `package.json` 均为 `1.3.1`。
 - 已在 FduNav Desktop v1.0.0（仓库源码构建）中用真实 `plugins:install-archive` / `plugins:set-enabled`
   安装启用，并在真实 Electron 窗口中加载 `fdunav-plugin://org.fdunav.wechat-activity/index.html`；
   真实宿主的 `messagePreferences` 读取、推荐排序与“只看推荐”已验证（该次数据来自内置 v2 快照）。
