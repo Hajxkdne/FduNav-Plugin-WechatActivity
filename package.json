@@ -1,0 +1,27 @@
+{
+  "name": "fdunav-plugin-wechat-activity",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "validate": "node scripts/validate.mjs",
+    "package": "node scripts/package.mjs",
+    "snapshot": "node scripts/snapshot.mjs",
+    "check": "npm run typecheck && npm run test && npm run build && npm run package && npm run validate"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "typescript": "7.0.2"
+  }
+}

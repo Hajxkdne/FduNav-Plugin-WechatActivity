@@ -1,0 +1,1083 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-17T13:43:34+08:00",
+  "accounts": [
+    {
+      "name": "计苑菁英",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "计算与智能创新学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "FDUCSLG",
+      "kind": "竞赛社团",
+      "audience": {
+        "departments": [
+          "计算与智能创新学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学计算机学院校友会",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "计算与智能创新学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "团团在复旦",
+      "kind": "团委",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦团委实践部",
+      "kind": "团委",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学学生会",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦人周报",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "白泽战队",
+      "kind": "竞赛社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "FudanEGA电子创客社团",
+      "kind": "竞赛社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学学生科协",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学开放原子开源社团",
+      "kind": "竞赛社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦上医",
+      "kind": "官方",
+      "audience": {
+        "departments": [
+          "基础医学院",
+          "公共卫生学院",
+          "药学院",
+          "护理学院",
+          "口腔医学院",
+          "法医学与法庭科学学院",
+          "临床医学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦青年",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦中文",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "中国语言文学系"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "FudanACMICPC",
+      "kind": "竞赛社团",
+      "audience": {
+        "departments": [
+          "计算与智能创新学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦天协",
+      "kind": "休闲社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦科创协会",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦信息办",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦马院",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "马克思主义学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦外文",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "外国语言文学学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学新闻学院",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "新闻学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦历史学系",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "历史学系"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大数院帝国",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "数学科学学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学经济学院",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "经济学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦管院",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "管理学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学法学院",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "法学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦社政学院",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "社会发展与公共政策学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学生命科学学院",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "生命科学学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学未来信息创新学院",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "未来信息创新学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦高材生",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "高分子科学系"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学基础医学院",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "基础医学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦公卫学院",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "公共卫生学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦文博系",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "文物与博物馆学系"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦图书馆",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦通识教育",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学学生社团",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦招生",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学校友总会",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学财务与国资处",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦青年创新中心",
+      "kind": "团委",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学集成电路与微纳电子创新学院",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "集成电路与微纳电子创新学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学腾飞书院",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [
+          "undergraduate"
+        ],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦iGEM",
+      "kind": "竞赛社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦FDanso现代舞协",
+      "kind": "休闲社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦北方社笑友会",
+      "kind": "休闲社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学广播台",
+      "kind": "休闲社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦沸点漫画社",
+      "kind": "休闲社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦吉协",
+      "kind": "休闲社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "留声社",
+      "kind": "休闲社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学哲学学院",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "哲学学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学药学院",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "药学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学护理学院",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "护理学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大数据学院",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "大数据学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦航空航天系",
+      "kind": "学院",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦环境人",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "环境科学与工程系"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "格物明理",
+      "kind": "学院",
+      "audience": {
+        "departments": [
+          "物理学系"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学终身教育学院",
+      "kind": "学院",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学高等教育研究所",
+      "kind": "学院",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "FDU管院青年",
+      "kind": "团委",
+      "audience": {
+        "departments": [
+          "管理学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦法学团学联",
+      "kind": "团委",
+      "audience": {
+        "departments": [
+          "法学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦新闻青年",
+      "kind": "团委",
+      "audience": {
+        "departments": [
+          "新闻学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "FDUAISA",
+      "kind": "竞赛社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦演协",
+      "kind": "竞赛社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "FDU书协",
+      "kind": "休闲社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦剧社",
+      "kind": "休闲社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦车协",
+      "kind": "休闲社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学桌友联盟",
+      "kind": "休闲社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦生涯",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦总务",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦研究生",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [
+          "master",
+          "doctoral"
+        ],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦星云EGA战队",
+      "kind": "竞赛社团",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦继续教育",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦后勤",
+      "kind": "官方",
+      "audience": {
+        "departments": [],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    },
+    {
+      "name": "复旦大学计算与智能创新学院",
+      "kind": "官方",
+      "audience": {
+        "departments": [
+          "计算与智能创新学院"
+        ],
+        "educationLevels": [],
+        "campuses": [],
+        "majors": [],
+        "grades": []
+      }
+    }
+  ],
+  "new_count": 0,
+  "total": 4,
+  "taxonomy": {
+    "kinds": [
+      "官方",
+      "团委",
+      "学院",
+      "竞赛社团",
+      "休闲社团",
+      "其他"
+    ],
+    "categories": [
+      "讲座",
+      "比赛",
+      "展览",
+      "演出",
+      "招募",
+      "会议",
+      "课程",
+      "其他"
+    ],
+    "disciplines": [
+      "理工",
+      "文社",
+      "医科",
+      "综合",
+      "其他"
+    ]
+  },
+  "groups": [
+    {
+      "title": "📅 未来 7 天开始",
+      "events": [
+        {
+          "article_key": "id:MjM5ODQ3MjI4MQ==-2649666516-4",
+          "manual_edited": false,
+          "title": "数学科学学院一周学术活动预览(2026.12.14-2026.12.20)",
+          "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODQ3MjI4MQ==&mid=2649666516&idx=4&sn=483174531273a22f5e68c07424bc1719&chksm=bf382726f5d737e63a5938db8565d970d7205b75750a2203161b68304f775c78f9bd4e366b7d",
+          "category": "讲座",
+          "discipline": "理工",
+          "start_text": "2026-12-14 星期一 15:30-16:30",
+          "start_at": "2026-12-14T15:30:00+08:00",
+          "end_at": "2026-12-23T00:00:00+08:00",
+          "deadline_text": "",
+          "deadline": null,
+          "location": "光华楼东主楼2201等（多场，含腾讯会议）",
+          "registration_url": "",
+          "registration_method": "",
+          "fee": "未注明",
+          "summary": "复旦数院发布2026年12月14日至20日一周学术报告与专题讨论会安排，含多场讲座。",
+          "sources": [
+            "复旦大数院帝国"
+          ],
+          "confidence": 0.75,
+          "is_new": false,
+          "tags": {
+            "kinds": [
+              "学院"
+            ],
+            "categories": [
+              "讲座"
+            ],
+            "disciplines": [
+              "理工"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "🗓 更远或长期",
+      "events": [
+        {
+          "article_key": "id:MzI2Mjg4NTA3Mw==-2247535388-1",
+          "manual_edited": false,
+          "title": "经典照青春——2027年寒假复旦文学素养研学营",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzI2Mjg4NTA3Mw==&mid=2247535388&idx=1&sn=caeeea97a008f967fb2d928215481eb1&chksm=eb3fdcd4b0730ef785f44bee37fde36f7f4bcc6a0effe09fb83c49433266385843a3fc45bc4d",
+          "category": "课程",
+          "discipline": "文社",
+          "start_text": "2027年1月27日—1月30日（4天）",
+          "start_at": "2027-01-27T00:00:00+08:00",
+          "end_at": "2027-01-30T00:00:00+08:00",
+          "deadline_text": "即日起至2027年1月22日",
+          "deadline": "2027-01-22",
+          "location": "复旦大学邯郸校区",
+          "registration_url": "",
+          "registration_method": "扫描二维码在线提交报名表",
+          "fee": "4200元/人（优惠价3800元/人）",
+          "summary": "复旦中文系主办寒假文学素养研学营，2027年1月27-30日在邯郸校区举办，面向全国高中生，1月22日截止报名。",
+          "sources": [
+            "复旦中文"
+          ],
+          "confidence": 0.55,
+          "is_new": false,
+          "tags": {
+            "kinds": [
+              "学院"
+            ],
+            "categories": [
+              "课程"
+            ],
+            "disciplines": [
+              "文社"
+            ]
+          }
+        },
+        {
+          "article_key": "id:MjM5MDMzNDQzMg==-2654566851-2",
+          "manual_edited": false,
+          "title": "复旦大学建校121周年年度捐赠",
+          "url": "https://mp.weixin.qq.com/s?__biz=MjM5MDMzNDQzMg==&mid=2654566851&idx=2&sn=04fb4935f81002929c89925f3fb872ad&chksm=bcc6012459283b25f66e098f1252400552c9195d576a830b7da299872c896e7dfd3c17a9dbc0",
+          "category": "其他",
+          "discipline": "综合",
+          "start_text": "",
+          "start_at": null,
+          "end_at": null,
+          "deadline_text": "进入倒计时",
+          "deadline": null,
+          "location": "线上",
+          "registration_url": "",
+          "registration_method": "扫码",
+          "fee": "捐赠金额倡导以121元的倍数进行",
+          "summary": "复旦大学校友总会发起建校121周年年度捐赠，倡导121元倍数捐赠，扫码参与，年末收官倒计时。",
+          "sources": [
+            "复旦大学校友总会"
+          ],
+          "confidence": 0.65,
+          "is_new": false,
+          "tags": {
+            "kinds": [
+              "官方"
+            ],
+            "categories": [
+              "其他"
+            ],
+            "disciplines": [
+              "综合"
+            ]
+          }
+        },
+        {
+          "article_key": "id:Mzg5MjQyNjU5NQ==-2247510503-2",
+          "manual_edited": false,
+          "title": "联合国教科文组织公约与建议委员会人权运行机制及其完善",
+          "url": "https://mp.weixin.qq.com/s?__biz=Mzg5MjQyNjU5NQ==&mid=2247510503&idx=2&sn=c9de978d8f2cce28782077f5197d5d9a&chksm=c1ee0338563f68c5aa38d0899a040d0f43be97883f5c3fc34a504897f676c2300dc1c95aab17",
+          "category": "讲座",
+          "discipline": "文社",
+          "start_text": "",
+          "start_at": null,
+          "end_at": null,
+          "deadline_text": "",
+          "deadline": null,
+          "location": "",
+          "registration_url": "",
+          "registration_method": "",
+          "fee": "",
+          "summary": "复旦大学法学院发布讲座预告，主题为联合国教科文组织公约与建议委员会人权运行机制及其完善。",
+          "sources": [
+            "复旦大学法学院"
+          ],
+          "confidence": 0.5,
+          "is_new": false,
+          "tags": {
+            "kinds": [
+              "学院"
+            ],
+            "categories": [
+              "讲座"
+            ],
+            "disciplines": [
+              "文社"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
