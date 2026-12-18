@@ -197,6 +197,30 @@ select:hover,
     background: color-mix(in srgb, var(--warn) 8%, var(--surface));
 }
 
+.banner-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.notice-banners {
+    margin-top: 12px;
+}
+
+.banner-notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-color: var(--warn);
+    background: color-mix(in srgb, var(--warn) 10%, var(--surface));
+}
+
 .profile-bar {
     display: flex;
     flex-wrap: wrap;
@@ -649,6 +673,74 @@ span.event-title {
 
 .article-modal {
     min-height: 220px;
+}
+
+/* 活动详情弹层 */
+.event-modal {
+    width: min(560px, 100%);
+}
+
+.event-detail-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 14px;
+    overflow-y: auto;
+}
+
+.event-detail-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.event-detail-title {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.event-detail-meta {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border-radius: var(--radius);
+}
+
+.event-detail-section {
+    margin-top: 16px;
+}
+
+.event-detail-section h4 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.event-detail-section .event-summary {
+    margin: 0;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.event-detail-empty {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.event-detail-sources {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.event-detail-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
 }
 
 .article-filters {

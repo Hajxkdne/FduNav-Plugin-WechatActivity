@@ -5,27 +5,34 @@ FduNav Desktop、FduNav Mobile，以及作为整窗主题/页面容器的 FduNav
 
 - 插件 ID：`org.fdunav.wechat-activity`
 - 仓库：<https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity>
-- 版本：`1.3.4`
+- 版本：`1.4.0`
 - 页面：`pages/activities`（在宿主中显示为「复旦活动」）
-- 数据源：GitHub Pages 上的公开静态 `activities.json`（由采集/处理项目 `wechat_activity_collector` 的 GitHub Actions 更新）
+- 数据源：jsDelivr 上的公开静态 `activities.json`（由采集/处理项目 `wechat_activity_collector` 的云服务器定时更新，GitHub Pages 兜底）；文化校历活动由插件直连公开接口获取
 - 许可证：AGPL-3.0-only
 - 兼容：`schema_version: 2` 的 `accounts[].audience`、活动院系标签 `departments`、全部文章索引 `articles`、AI 审核 `review_status`/`review_reason` 与旧版无这些字段的数据
 
 ## 功能
 
-- 展示当前可报名活动：按截止/开始时间分组，显示类型、学科、公众号类型、院系标签、时间、地点、费用、报名方式、摘要与来源。
-- 院系标签：活动卡展示采集端 AI 抽取/审核并由管理员修正的 FduNav 官方院系；推荐时精确命中用户院系的
-  活动会获得额外加权。
+- 展示当前可报名活动：公众号活动与文化校历活动合并在同一列表，按报名截止/开始时间统一排序；
+  列表卡片只显示时间/报名截止/地点，简介、费用、报名方式、来源与原文链接点进详情弹层再看。
+- 文化校历：插件直连 `https://whxl.fudan.edu.cn/wechat/activity`，按北京时间动态查询“今天起未来 35 天”
+  的活动，规范化后并入同一列表；来源标为“主办单位·文化校历”，校区作为标签，无公开 H5 时详情展示信息而不跳转。
+  校历失败不影响公众号主数据。
+- 院系 / 校区标签：活动卡展示采集端 AI 抽取/审核并由管理员修正的 FduNav 官方院系与校区；推荐只依据院系标签。
 - 所有公众号文章：页面右上角“所有公众号文章”按钮打开文章索引，可按标题、公众号、发布时间窗口和
   “只看已识别活动”筛选，点击标题打开原文。
 - 不再在活动卡片显示 AI 审核、低置信度或人工编辑状态徽标（不显示“待审核”“待核对”“已校正”）；`review_status`/`review_reason` 字段仍兼容读取，拒绝项由采集端排除，缺失这些字段不影响筛选、排序或推荐。
 - 与采集项目一致的过期判定：有报名截止时间时以截止为准（已开始但仍在报名的活动不隐藏）；已截止/已结束的活动即使存在于旧静态数据中也不显示。
 - 搜索标题、地点、摘要、来源、报名方式；按公众号、活动类型、学科做“不限 → 只看 → 屏蔽”三态筛选。
 - 按公众号来源筛选、只看今日新增、只看收藏；按推荐优先/最近截止/最近开始/标题排序。
-- 可选读取 FduNav 的 `messagePreferences`：在本地按院系（映射到学科及活动院系标签）、学历阶段、专业、年级、校区与公众号受众标签推荐活动。
+- 可选读取 FduNav 的 `messagePreferences`：在本地**只按档案院系**匹配活动的院系标签推荐；校区仅作展示标签，
+  不再参与打分，避免“仅仅因为同校区就推荐”的弱理由。
 - 首次使用且档案可用时默认“推荐优先”；已有保存偏好或用户手动改过排序时不覆盖。另有“只看推荐”开关，默认不启用、默认展示全部活动。
 - 页面内显示紧凑的档案摘要与隐私提示，不显示性别；档案读取失败或为空时给出重试并回退普通浏览。
 - 本地收藏、已读标记（保存在插件 storage，不跨设备同步）。
+- 自动刷新：页面打开即拉取，之后每 5 分钟轮询一次，并在窗口重新获得焦点/从后台回到前台时补刷（带 2 分钟节流）；也可手动点“刷新”。
+- 日报供数：把**最多 10 条新活动**（新活动优先、再按最近截止，过滤已过期）渲染成精简纯文本（只列名称与时间/地点/来源，不含简介长文），写入插件 storage 的 `daily-report:<校园账号>` 固定键，供 FduNav 日报的「插件」来源读取。**提示词与日报输出格式由 FduNav 宿主的 LLM 设置决定，插件只提供资料、不控制输出**；精简资料让日报只提示“有哪些新活动”。**需在“设置 → 日报”勾选「插件」来源，并登录校园账号**，日报中才会出现；页面会提示一次该设置。刷新只覆盖同一个键并清理账号切换遗留的旧键，不随刷新次数堆积存储。
+- 管理端提醒：与管理端读同一批提醒（随 `activities.json` 一起发布），在插件顶部显示横幅；「内容变化后弹一次」需点“知道了”才不再弹，「每次打开都弹」每次刷新都出现。已读指纹只写插件 storage 的一个固定键（最多保留 200 条），不堆积数据垃圾。
 - 离线缓存：先显示上次成功缓存；首次无缓存时显示内置快照，并明确标注数据来源与更新时间。
 - 通过宿主 `plugins.openLink` 打开原文和报名链接；宿主拒绝时退化为复制链接。
 - 主题：自动/浅色/深色/“RhineLab 纸张”。自动模式会跟随系统深浅色；检测到 RhineLabUI 整窗时自动使用纸张主题（仍可手动切换）。
@@ -76,8 +83,8 @@ https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity/releases/latest/downloa
 ### 4. 通过市场分发
 
 1. 本仓库：<https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity>（插件代码为 AGPL-3.0-ready）。
-2. 推送 `v1.3.4` tag 后，[release workflow](.github/workflows/release.yml) 会自动创建 GitHub Release 并上传
-   资产名 **`package.zip`**；也可以手动创建 Release，tag 使用 `v1.3.4`，确认最新 Release 的资产名为
+2. 推送 `v1.4.0` tag 后，[release workflow](.github/workflows/release.yml) 会自动创建 GitHub Release 并上传
+   资产名 **`package.zip`**；也可以手动创建 Release，tag 使用 `v1.4.0`，确认最新 Release 的资产名为
    **`package.zip`**。
 3. 向 `CPJiNan/FduNav-Desktop` 仓库根 `plugins.json` 的 `plugins` 数组提 PR：
 
@@ -96,18 +103,27 @@ https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity/releases/latest/downloa
 ## 数据流与权限
 
 ```text
-wechat_activity_collector (GitHub Actions)
-  └─ scripts/export_public.py → activities.json（schema_version: 2 + accounts[].audience + 可选 review_status/review_reason）
-       └─ fudan_activity_site (GitHub)
+wechat_activity_collector（云服务器 cron，每天 17:53）
+  └─ Apify API 抓取全部公众号 → AI 审核 → scripts/export_public.py → activities.json
+       └─ fudan-vx-activity-collection (GitHub 公开仓库)
             ├─ jsDelivr CDN（首选）→ https://cdn.jsdelivr.net/gh/Hajxkdne/fudan-vx-activity-collection@main/activities.json
             └─ GitHub Pages（兜底）→ https://hajxkdne.github.io/fudan-vx-activity-collection/activities.json
                  └─ 本插件 net.fetch（需 hostPermissions + accessPermissions:["net"]）
-                      └─ 规范化/缓存/筛选/排序 → 三端同一页面
+
+复旦文化校历（插件直连公开接口）
+  └─ https://whxl.fudan.edu.cn/wechat/activity?pageNum=1&pageSize=50&beginTime=...&endTime=...
+       └─ 规范化后与公众号活动合并为同一列表（校历失败不影响主数据）
+
+两路数据 → 规范化/缓存/筛选/排序 → 三端同一页面
+       └─ 自动刷新（进入即拉取 / 每 5 分钟 / 回到前台补刷，带节流）
 
 FduNav 消息偏好（client.call('messagePreferences.get')，可选 onChanged 订阅）
   └─ 只保留在插件页面内存中
-       └─ 与 activities.json 中公开的公众号受众标签在本地匹配
+       └─ 档案院系 ↔ 活动院系标签在本地匹配
             └─ 推荐标记 / “推荐优先”排序 / “只看推荐”筛选
+
+活动数据 → 渲染为纯文本 → client.storage.set('daily-report:<校园账号>', 文本)（固定键覆盖）
+  └─ FduNav 日报「插件」来源读取（需在设置-日报启用，并登录校园账号）
 ```
 
 清单申请以下能力：
@@ -116,36 +132,29 @@ FduNav 消息偏好（client.call('messagePreferences.get')，可选 onChanged �
 |---|---|
 | `permissions: ["plugins"]` | 调用 `plugins.openLink` 打开原文/报名链接（该权限同时也暴露插件管理服务，属于宿主现有粗粒度权限） |
 | `permissions: ["messagePreferences"]` | 调用 `messagePreferences.get`（以及可选的 `messagePreferences.onChanged`）读取用户填写的消息偏好用于本地推荐；宿主按服务粒度授权，未授予时插件仍可正常浏览 |
-| `accessPermissions: ["net"]` + `hostPermissions: ["https://cdn.jsdelivr.net", "https://hajxkdne.github.io"]` | 用宿主网络网关读取公开 JSON（jsDelivr 首选、GitHub Pages 兜底） |
+| `accessPermissions: ["net"]` + `hostPermissions: ["https://cdn.jsdelivr.net", "https://hajxkdne.github.io", "https://whxl.fudan.edu.cn"]` | 用宿主网络网关读取公开 JSON（jsDelivr 首选、GitHub Pages 兜底）与复旦文化校历公开接口 |
+| `accessPermissions: ["fudan-uis"]` | 读取当前校园账号 username（`auth.getStatus`），仅用于拼接宿主日报约定的 `daily-report:<username>` 键；未登录或拒绝时不写、不影响浏览 |
 
 - **只消费公开静态 JSON**：采集后台只在本机/私有仓库运行，旧的邮件门户与安卓端已经归档。
   FduNav 插件网关只接受 HTTPS + 精确域名，且没有 Cookie 登录能力，因此本插件不连接任何登录接口。
 - **隐私与不收集个人信息**：推荐使用的 FduNav 档案（身份/院系/学历/年级/专业/校区）只保存在当前页面的
   React 内存中；不写入 `client.storage`、不写入活动缓存、不随任何网络请求发送。插件 storage 里只有主题、
-  浏览筛选/排序、收藏和已读键。档案中的性别字段不会进入插件数据结构，也不参与推荐。
+  浏览筛选/排序、收藏、已读键，以及给日报供数的 `daily-report:<校园账号>` 文本（仅公开活动信息，不含档案）。
+  档案中的性别字段不会进入插件数据结构，也不参与推荐。校园账号 username 只用于拼日报键，不写进文本、不外发。
 - **不要使用 `<a target="_blank">` 或 `window.fetch`**：宿主 CSP（`connect-src 'self'`、`sandbox` 无弹窗）
   会拦截；本实现统一走 SDK 的 `net.fetch` 与 `plugins.openLink`。
 
 ## 本地推荐规则（谁会被推荐什么）
 
-- **数据来源**：`activities.json` 的 `accounts[].audience` 是公开的公众号受众标签；旧 JSON 没有该字段时
-  所有维度按空数组（不限）处理，仍可用事件学科与文本做推荐。`schema_version` 变化不影响读取。
+- **唯一信号 = 档案院系 ↔ 活动院系标签**。1.4.0 起推荐只按院系：档案院系与活动 `departments` 标签精确命中
+  得 40 分、去后缀别名命中得 32 分，达到阈值（30）才标为推荐。校区、学科、专业、学历、年级、账号受众标签
+  都不再参与打分——避免过去“仅仅因为同校区就推荐”的弱理由。校区仍作为展示标签保留。
+- **数据来源**：活动院系标签 `events[].departments` 由采集端 AI 抽取/审核并经管理员修正；文化校历活动的
+  院系来自主办/承办单位文本匹配。旧数据缺少该字段时无法命中推荐，但活动仍在普通浏览中可见。
 - **审核字段**：`events[].review_status`/`review_reason` 由采集端 AI 审核写入；缺失时按旧数据兼容处理，
   不影响筛选、排序或推荐。
-- **活动院系标签**：`events[].departments` 是采集端根据原文抽取、AI 审核并由管理员修正的 FduNav 官方院系。
-  精确命中用户档案院系时增加推荐分并显示院系徽标；未命中不视为冲突，活动仍可在普通浏览中看到。
 - **所有文章索引**：顶层 `articles` 是采集端启用的公众号全部文章（标题、账号、发布时间、原文链接和
   “是否已识别为活动”）。旧数据缺少该字段时按钮显示空说明，不影响活动浏览。
-- **受众匹配**：空数组表示“不限”；多个维度之间是 AND，同一维度内是 OR。账号的某个受限维度与档案明确
-  不符时，该活动不会被标为推荐（但仍在普通排序中显示）。档案缺少该维度字段时只算“部分匹配”，不会
-  被当作明确冲突。
-- **学生档案**：院系映射到活动学科（理工/文社/医科/综合/其他）；再结合专业、院系名称、校区、学历阶段
-  （本科/硕士/博士关键词）、入学年级与账号受众标签。FduNav 未填写偏好时返回的“学生 + 默认校区”不视为
-  可用档案。至少需要院系/学历/专业/年级之一。
-- **教职工档案**：不假设学生字段；只使用院系与校区（以及由院系映射的学科）。只有院系或只有校区都可用；
-  都没有时回退普通浏览。
-- **通用账号 / 综合活动**：没有受众标签的账号不会被“整体推荐”；其活动按事件学科与文本相关度打分。
-  “推荐优先”只改变排序，不会隐藏任何普通活动；没有匹配到具体信号的综合活动仍会按截止时间排在后面。
 - **“只看推荐”**：默认关闭，只显示达到推荐阈值的活动；无可用档案时复选框禁用并提示，不进行过滤。
   该开关只保存布尔偏好，不保存档案。
 - **默认排序**：仅当本地没有任何已保存偏好且档案可用时，首次使用默认“推荐优先”；已有保存的排序或用户
@@ -176,8 +185,10 @@ npm run check       # 以上全部
 
 - `src/core.ts`：规范化（含 `accounts[].audience`）、三态筛选、搜索、推荐优先/普通排序、数据质量判断；三端唯一业务实现。
 - `src/profile.ts`：FduNav 消息偏好与受众标签规范化、可用性判断、院系→学科映射、档案摘要；不包含性别。
-- `src/recommend.ts`：纯本地推荐打分（受众 AND/OR 匹配 + 学科/文本信号），输出确定性的推荐分数、原因与受众状态。
-- `src/api.ts`：`net.fetch` → storage 缓存 → 内置快照的降级链。
+- `src/recommend.ts`：纯本地推荐打分，只按档案院系 ↔ 活动院系标签命中，输出确定性的推荐分数与原因。
+- `src/calendar.ts`：文化校历公开接口直连、动态日期范围查询、字段规范化与合并去重；失败时返回空组不影响主数据。
+- `src/api.ts`：`net.fetch` → storage 缓存 → 内置快照的降级链，三路都与文化校历合并。
+- `src/daily-report.ts`：把活动渲染成纯文本并写入宿主日报的 `daily-report:<校园账号>` 固定键（覆盖写 + 清理旧键）；文本渲染为纯函数，便于离线测试。
 - `src/host.ts`：宿主适配层——用 `window.location` + 可选 `plugins.get` 识别 Desktop / Mobile / RhineLabUI，只影响展示 profile 与默认主题，不改业务规则。
 - `src/App.tsx`：响应式页面；宽屏双列卡片、窄屏单列、触控按钮 ≥36px，适配 Desktop/Mobile；负责读取/刷新消息偏好、默认推荐排序与“只看推荐”。
 - `src/styles.css`：自动/浅色/深色/莱茵纸张四套主题（`data-theme`）；档案条与“推荐”徽标延续现有 token。
@@ -219,7 +230,8 @@ jsDelivr 仍能作为公网来源工作。若迁移域名，需要同时改 `src
 ## 已知限制
 
 - 仅做只读浏览；不能在插件内管理公众号、修改来源账号或编辑活动。插件侧按 Asia/Shanghai 的截止/结束时间隐藏过期活动；活动是否“进行中”没有独立分组。运营者在独立的采集项目 `webui`（8000，仅本机）审核编辑。
-- 静态 `activities.json` 由采集项目的 GitHub Actions 更新；若 Actions 失败或静态站未更新，插件会显示旧数据/快照并给出“超过 48 小时未更新”提示。
+- 静态 `activities.json` 由云服务器 cron 更新；若采集/推送失败或静态站未更新，插件会显示旧数据/快照并给出“超过 48 小时未更新”提示。
+- 文化校历活动来自公开接口的实时查询，只覆盖“今天起未来 35 天”；接口不可达时该类活动不显示，但公众号活动不受影响。
 - FduNav 的网络服务会拒绝解析到回环/私有地址的公网目标。若本机 hosts 或代理把 `github.io`/`github.com`
   映射到 `127.0.0.1`，GitHub Pages 直连会显示“目标网络未获准”；因此 1.3.2 起首选 jsDelivr 的同一份
   GitHub 数据，GitHub Pages 仅作兜底。若 jsDelivr 也不可达，则回退缓存/内置快照。
@@ -230,13 +242,19 @@ jsDelivr 仍能作为公网来源工作。若迁移域名，需要同时改 `src
   重新读取，并提供手动“刷新档案”。档案本身不会持久化到插件侧。
 - 教职工只按院系/校区推荐，学历/专业/年级等学生字段即使存在也不参与。
 - 原文链接可能随微信签名过期；报名前请以原文为准。
-- `plugins` 与 `messagePreferences` 权限均按服务粒度授权；若从 1.0.0 升级到带推荐功能的版本，宿主可能要求重新启用插件。
-  如果 `messagePreferences` 未授予或读取失败，插件仍可正常浏览。
+- `plugins`、`messagePreferences` 与 `fudan-uis` 权限均按服务粒度授权；若从 1.0.0 升级，宿主可能要求重新启用插件。
+  如果 `messagePreferences` 未授予或读取失败，插件仍可正常浏览；`fudan-uis` 未授予/未登录时仅不写日报来源，不影响活动浏览。
 - 与 FduNav Desktop 的 `plugins.openLink` 交互在无网络/宿主拒绝时降级为复制链接。
 
 ## 版本记录
 
-- **1.3.4（当前）**：移除活动卡片上的“待审核”“待核对”“已校正”徽标，不再用审核/低置信度/人工编辑状态标记活动。
+- **1.4.0（当前）**：文化校历直连并与公众号活动合并为同一列表（按报名截止排序，来源标“主办单位·文化校历”，
+  校区作标签）；列表卡片精简为时间/截止/地点，简介/费用/报名方式/来源移入详情弹层；推荐改为只按档案院系
+  匹配活动院系标签，校区不再参与打分；`plugin.json` 增加 `https://whxl.fudan.edu.cn` 白名单。
+  新增自动刷新（定时 + 回到前台补刷，带节流）、向 FduNav 日报供数（插件来源，固定键覆盖写入并清理旧键，
+  不随刷新堆积），相应新增 `fudan-uis` 访问权限。公开数据新增 `notices` 字段，
+  插件与管理端显示同一批提醒（同一指纹去重，已读记录固定键覆盖）。本版本为上述功能的首个正式发布。
+- **1.3.4**：移除活动卡片上的“待审核”“待核对”“已校正”徽标，不再用审核/低置信度/人工编辑状态标记活动。
 - **1.3.3**：移除推荐档案栏中的本机计算/不上传隐私提示行，其余功能不变。
 - **1.3.2**：实时数据优先从 jsDelivr 读取同一份 GitHub 公开仓库的 `activities.json`，
   GitHub Pages 作为兜底；解决本机 GitHub 域名解析到 `127.0.0.1` 时 FduNav 网络拒绝实时读取的问题。
@@ -254,8 +272,8 @@ jsDelivr 仍能作为公网来源工作。若迁移域名，需要同时改 `src
 
 ## 验证
 
-- `npm run check`：TypeScript 类型检查、**21** 个纯函数测试、构建、打包、清单/CSP/zip 校验；
-  `plugin.json` 与 `package.json` 均为 `1.3.4`。
+- `npm run check`：TypeScript 类型检查、**35** 个纯函数测试、构建、打包、清单/CSP/zip 校验；
+  `plugin.json` 与 `package.json` 均为 `1.4.0`。
 - 已在 FduNav Desktop v1.0.0（仓库源码构建）中用真实 `plugins:install-archive` / `plugins:set-enabled`
   安装启用，并在真实 Electron 窗口中加载 `fdunav-plugin://org.fdunav.wechat-activity/index.html`；
   真实宿主的 `messagePreferences` 读取、推荐排序与“只看推荐”已验证（该次数据来自内置 v2 快照）。

@@ -1,21 +1,15 @@
 /**
- * 纯本地推荐算法：根据用户档案和公众号公开受众标签给活动打分。
+ * 纯本地推荐算法：只按「学生所在学院 → 活动院系」匹配给出推荐。
  *
  * 约束：
- * - 只使用院系/学历/专业/年级/校区与账号受众标签；不使用性别。
+ * - 唯一信号是档案院系与活动 departments 标签的匹配（精确或去后缀别名）；
+ *   校区/学科/专业/学历/年级/公众号受众一律不参与，避免“同校区就推荐”这种过泛理由。
  * - 档案为空或不可用时，不产生任何推荐，调用方回退普通浏览。
  * - 结果确定、无随机、无网络、无外部状态。
  * - “只看推荐”是推荐标记的子集；普通推荐排序不会删除任何活动。
  */
 import type {ActivityAccount, ActivityEvent, ActivityPayload, RecommendationInfo} from './core'
-import {
-    EDUCATION_LEVEL_LABELS,
-    disciplineForDepartment,
-    isUsableProfile,
-    type AccountAudience,
-    type EducationLevelValue,
-    type UserProfile,
-} from './profile'
+import {isUsableProfile, type AccountAudience, type EducationLevelValue, type UserProfile} from './profile'
 
 export type AudienceMatchState = 'general' | 'matched' | 'partial' | 'unknown' | 'conflict'
 
@@ -24,20 +18,10 @@ export interface EventRecommendation extends RecommendationInfo {
     audience: AudienceMatchState
 }
 
-/** 各信号的分值；阈值保证任一具体信号（学科/专业/院系/校区/学历/年级/受众）可单独触发推荐。 */
+/** 只按学院推荐：活动院系标签精确命中档案院系，或其去后缀别名命中。 */
 export const RECOMMENDATION_SCORES = {
-    audienceMatched: 60,
-    audiencePartial: 32,
-    discipline: 30,
-    majorFull: 45,
-    majorToken: 34,
-    departmentFull: 34,
-    departmentToken: 30,
-    /** 活动的 AI 院系标签直接包含档案院系：比标题/摘要里的文本命中更强。 */
-    eventDepartment: 40,
-    campus: 30,
-    educationLevel: 30,
-    grade: 30,
+    eventDepartmentFull: 40,
+    eventDepartmentAlias: 32,
 } as const
 
 export const RECOMMENDATION_THRESHOLD = 30
@@ -208,98 +192,40 @@ export function createAccountIndex(accounts: readonly ActivityAccount[]): Accoun
 function recommendWithIndex(
     event: ActivityEvent,
     profile: UserProfile,
-    index: AccountIndex,
+    _index: AccountIndex,
 ): EventRecommendation {
-    if (!isUsableProfile(profile)) {
+    // 只按学院推荐：档案不可用时回退普通浏览。
+    if (!isUsableProfile(profile) || !profile.department) {
         return {recommended: false, score: 0, reasons: [], audience: 'general'}
     }
 
-    const audience = eventAudience(event, profile, index)
-    if (audience === 'conflict') {
-        // 发布账号明确只面向其他受众：不进入“只看推荐”，但在普通排序中仍保留。
-        return {recommended: false, score: 0, reasons: [], audience}
-    }
-
-    const useStudentFields = profile.identity !== 'staff'
-    const haystack = eventHaystack(event)
-    const disciplines = eventDisciplines(event)
+    const department = compact(profile.department)
+    const aliases = departmentAliases(profile.department).map(compact)
     let score = 0
-    const reasons: string[] = []
-    const add = (points: number, reason: string) => {
-        score += points
-        if (reason && !reasons.includes(reason)) reasons.push(reason)
-    }
+    let reason = ''
 
-    if (audience === 'matched') add(RECOMMENDATION_SCORES.audienceMatched, '公众号受众匹配')
-    else if (audience === 'partial') add(RECOMMENDATION_SCORES.audiencePartial, '公众号受众部分匹配')
-
-    if (profile.department) {
-        const discipline = disciplineForDepartment(profile.department)
-        if (discipline !== '其他' && disciplines.has(discipline)) {
-            add(RECOMMENDATION_SCORES.discipline, `学科方向匹配：${discipline}`)
+    for (const raw of event.departments) {
+        const tag = compact(raw)
+        if (!tag) continue
+        if (tag === department) {
+            score = RECOMMENDATION_SCORES.eventDepartmentFull
+            reason = `活动院系匹配：${profile.department}`
+            break
         }
-
-        const department = profile.department.trim()
-        const tagged = event.departments.some(value => value.trim() === department)
-        if (tagged) {
-            // 活动的院系标签直接命中档案院系，作为强正向信号；不匹配也不产生冲突。
-            add(RECOMMENDATION_SCORES.eventDepartment, `活动院系匹配：${profile.department}`)
-        } else {
-            // 没有精确标签时退回标题/摘要等文本命中，避免与上面的标签信号重复计分。
-            const departmentNeedle = compact(profile.department)
-            if (haystack.includes(departmentNeedle)) {
-                add(RECOMMENDATION_SCORES.departmentFull, `院系相关：${profile.department}`)
-            } else {
-                const alias = departmentAliases(profile.department)
-                    .slice(1)
-                    .find(value => haystack.includes(compact(value)))
-                if (alias) add(RECOMMENDATION_SCORES.departmentToken, `院系相关：${profile.department}`)
+        if (aliases.some(alias => alias === tag)) {
+            // 去后缀别名命中（如「数学科学学院」↔「数学科学」），弱于全名。
+            if (score < RECOMMENDATION_SCORES.eventDepartmentAlias) {
+                score = RECOMMENDATION_SCORES.eventDepartmentAlias
+                reason = `活动院系相关：${profile.department}`
             }
-        }
-    }
-
-    if (useStudentFields && profile.major) {
-        const majorNeedle = compact(profile.major)
-        if (haystack.includes(majorNeedle)) {
-            add(RECOMMENDATION_SCORES.majorFull, `专业相关：${profile.major}`)
-        } else {
-            const alias = majorAliases(profile.major)
-                .slice(1)
-                .find(value => haystack.includes(compact(value)))
-            if (alias) add(RECOMMENDATION_SCORES.majorToken, `专业相关：${profile.major}`)
-        }
-    }
-
-    if (profile.campus && campusAliases(profile.campus).some(value => haystack.includes(compact(value)))) {
-        add(RECOMMENDATION_SCORES.campus, `校区相关：${profile.campus}`)
-    }
-
-    if (useStudentFields && profile.educationLevel) {
-        const keywords = compactList(EDUCATION_KEYWORDS[profile.educationLevel])
-        let matchesLevel = keywords.some(keyword => haystack.includes(keyword))
-        if (!matchesLevel && profile.educationLevel !== 'undergraduate') {
-            const otherTerms = OTHER_GRADUATE_TERMS[profile.educationLevel]
-            matchesLevel = haystack.includes('研究生')
-                && !otherTerms.some(term => haystack.includes(term))
-        }
-        if (matchesLevel) {
-            add(RECOMMENDATION_SCORES.educationLevel,
-                `学历阶段相关：${EDUCATION_LEVEL_LABELS[profile.educationLevel]}`)
-        }
-    }
-
-    if (useStudentFields && profile.grade !== null) {
-        const grade = String(profile.grade)
-        if (haystack.includes(`${grade}级`) || haystack.includes(`${grade}年入学`)) {
-            add(RECOMMENDATION_SCORES.grade, `年级相关：${grade}级`)
         }
     }
 
     return {
         recommended: score >= RECOMMENDATION_THRESHOLD,
         score,
-        reasons,
-        audience,
+        reasons: reason ? [reason] : [],
+        audience: 'general',
     }
 }
 

@@ -39,6 +39,8 @@ export interface ActivityEvent {
     tags: ActivityTags;
     /** 活动面向的 FduNav 官方院系全称；旧数据缺失时为空数组。 */
     departments: string[];
+    /** 活动举办校区（官方校区名）；缺失为空串。用于校区标签展示，不参与筛选/推荐。 */
+    campus: string;
 }
 
 /** 公众号文章索引条目；与活动抽取无关，用于“所有公众号文章”浏览。 */
@@ -68,6 +70,14 @@ export interface ActivityAccount {
     audience: AccountAudience;
 }
 
+/** 管理端配置的提醒，随 activities.json 一起发布，插件和管理端显示同一批。 */
+export interface AdminNotice {
+    id: string;
+    text: string;
+    mode: 'once' | 'every';
+    fingerprint: string;
+}
+
 export interface ActivityPayload {
     generated_at: string;
     new_count: number;
@@ -77,6 +87,8 @@ export interface ActivityPayload {
     accounts: ActivityAccount[];
     /** 全部已抓取公众号文章索引；旧版数据缺失时为空数组。 */
     articles: ActivityArticle[];
+    /** 管理端提醒；旧版数据缺失时为空数组。 */
+    notices: AdminNotice[];
 }
 
 export interface BrowseState {
@@ -230,6 +242,7 @@ export function normalizeEvent(raw: unknown): ActivityEvent | null {
             disciplines: stringList(rawTags.disciplines),
         },
         departments: strictStringList(item.departments),
+        campus: text(item.campus, 40),
     };
 }
 
@@ -300,6 +313,21 @@ export function listArticleAccounts(articles: readonly ActivityArticle[]): strin
         .sort((a, b) => a.localeCompare(b, 'zh-Hans-CN'));
 }
 
+function normalizeNotices(raw: unknown): AdminNotice[] {
+    if (!Array.isArray(raw)) return [];
+    return raw
+        .map(record)
+        .filter((item): item is Record<string, unknown> => item !== null)
+        .map(item => ({
+            id: text(item.id, 80),
+            text: text(item.text, 2000),
+            mode: item.mode === 'every' ? 'every' as const : 'once' as const,
+            fingerprint: text(item.fingerprint, 80),
+        }))
+        .filter(item => item.text && item.fingerprint)
+        .slice(0, 50);
+}
+
 /**
  * 把静态 activities.json 规范化为安全、稳定的结构。
  * 兼容顶层 groups[].events[] 和旧版 events[] 两种形状；无效条目会被丢弃。
@@ -358,6 +386,7 @@ export function normalizePayload(raw: unknown): ActivityPayload {
         groups,
         accounts,
         articles: normalizeArticles(root.articles),
+        notices: normalizeNotices(root.notices),
     };
 }
 

@@ -23,6 +23,8 @@ check(Array.isArray(manifest.pages) && manifest.pages.length > 0, 'plugin.json: 
 check(manifest.permissions?.includes('plugins'), 'plugin.json: 缺少 plugins 权限（plugins.openLink）')
 check(manifest.permissions?.includes('messagePreferences'), 'plugin.json: 缺少 messagePreferences 权限（本地推荐）')
 check(manifest.accessPermissions?.includes('net'), 'plugin.json: 缺少 net 访问权限')
+check(manifest.accessPermissions?.includes('fudan-uis'), 'plugin.json: 缺少 fudan-uis 访问权限（日报供数需要账号标识）')
+check(config.dailyReportKeyPrefix === 'daily-report:', 'config.json: dailyReportKeyPrefix 必须与宿主约定的 daily-report: 一致')
 check(manifest.hostPermissions?.includes(config.dataOrigin), 'plugin.json: hostPermissions 未包含数据源 origin')
 
 const dataUrl = new URL(config.dataUrl)
@@ -38,6 +40,15 @@ for (const raw of fallbackUrls) {
     check(!/^https?:\/\/(?:127\.0\.0\.1|localhost|\d+\.\d+\.\d+\.\d+)/i.test(raw),
         'config.json: 回退数据源不能使用本机/IP 地址')
 }
+
+const calendarUrl = new URL(config.calendarUrl)
+check(calendarUrl.protocol === 'https:', 'config.json: calendarUrl 必须是 HTTPS')
+check(calendarUrl.origin === config.calendarOrigin, 'config.json: calendarOrigin 与 calendarUrl 不一致')
+check(manifest.hostPermissions?.includes(config.calendarOrigin), 'plugin.json: hostPermissions 未包含文化校历 origin')
+const calendarDetail = new URL(config.calendarDetailUrl)
+check(calendarDetail.origin === config.calendarOrigin, 'config.json: calendarDetailUrl 与文化校历 origin 不一致')
+check(typeof config.calendarQuery === 'string' && config.calendarQuery.includes('pageNum='),
+    'config.json: calendarQuery 需包含分页参数')
 
 const dist = resolve(root, 'dist')
 const html = await readFile(resolve(dist, 'index.html'), 'utf8')
@@ -75,6 +86,8 @@ check(js.includes('fdunav-plugin'), 'JS 未包含 FduNav Desktop 来源校验特
 check(js.includes('127.0.0.1'), 'JS 未包含 FduNav Mobile 回环来源校验特征')
 check(js.includes('plugins.openLink'), 'JS 未包含 plugins.openLink 调用')
 check(js.includes('messagePreferences.get'), 'JS 未包含 messagePreferences.get 调用（本地推荐）')
+check(js.includes('daily-report:'), 'JS 未包含日报供数键（daily-report:）')
+check(js.includes('auth.status') || js.includes('fudan-uis'), 'JS 未包含日报供数所需的校园账号读取')
 check(!js.includes('sourceMappingURL'), 'JS 不应包含 source map')
 check(css.length > 1_000, 'dist/assets/app.css 为空或过小')
 

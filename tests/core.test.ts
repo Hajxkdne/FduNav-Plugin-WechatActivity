@@ -28,6 +28,7 @@ import {
     type BrowseState,
 } from '../src/core'
 import {loadActivities, type DataClient} from '../src/api'
+import {normalizeWhxlGroup, normalizeWhxlEvent, mergeWhxl} from '../src/calendar'
 import {
     KNOWN_CAMPUSES,
     KNOWN_DEPARTMENTS,
@@ -46,6 +47,7 @@ import {
     recommendEvent,
 } from '../src/recommend'
 import {resolveHost} from '../src/host'
+import {pickDailyEvents, renderDailyReportText, writeDailyReport, type DailyReportClient} from '../src/daily-report'
 
 function rawPayload() {
     return {
@@ -188,7 +190,7 @@ function recommendationPayload(): ActivityPayload {
                 {
                     article_key: 'math', title: '数学前沿讲座', discipline: '理工',
                     category: '讲座', sources: ['数学学院号'], summary: '面向数学科学学院学生的学术报告',
-                    deadline: '2026-12-30',
+                    departments: ['数学科学学院'], deadline: '2026-12-30',
                 },
                 {
                     article_key: 'undergrad', title: '本科生科研训练', discipline: '综合',
@@ -610,44 +612,34 @@ test('院系映射到学科方向', () => {
     assert.equal(mapped.has('其他'), false, '所有已知院系都应有明确归属')
 })
 
-test('推荐评分：受众、学科与文本信号；受众冲突不进入“只看推荐”', () => {
+test('推荐只按学院：仅院系标签命中才推荐，校区/学科/专业/学历/受众不再触发', () => {
     const data = recommendationPayload()
-    const profile = recommendationProfile()
+    const profile = recommendationProfile() // 数学科学学院
     const map = buildRecommendationMap(data, profile)
     assert.equal(map.size, data.total)
-    assert.deepEqual(recommendedKeys(map), [
-        'general-campus', 'general-major', 'general-stem', 'math', 'undergrad',
-    ])
+    // 只有带「数学科学学院」院系标签的 math 被推荐。
+    assert.deepEqual(recommendedKeys(map), ['math'])
 
     const events = new Map(data.groups[0].events.map(event => [event.article_key, event]))
     const math = map.get(events.get('math')!)
     assert.equal(math?.recommended, true)
-    assert.equal(math?.audience, 'matched')
-    assert.ok(math?.reasons.includes('公众号受众匹配'))
-    assert.ok(math?.reasons.includes('学科方向匹配：理工'))
-    assert.ok(math?.reasons.some(reason => reason.startsWith('院系相关')))
-    assert.ok(math?.reasons.some(reason => reason.startsWith('专业相关')))
+    assert.ok(math?.reasons.includes('活动院系匹配：数学科学学院'))
+    assert.equal(math?.score, 40)
 
-    const generalStem = map.get(events.get('general-stem')!)
-    assert.equal(generalStem?.audience, 'general')
-    assert.equal(generalStem?.recommended, true)
-    assert.ok(generalStem?.reasons.includes('学科方向匹配：理工'))
+    // 同校区但无院系标签：不再推荐（旧逻辑会因「邯郸校区」命中而推荐）。
+    const campus = map.get(events.get('general-campus')!)
+    assert.equal(campus?.recommended, false)
+    assert.equal(campus?.score, 0)
+    // 学科/专业/学历命中但无院系标签：不再推荐。
+    for (const key of ['general-stem', 'general-major', 'undergrad']) {
+        assert.equal(map.get(events.get(key)!)?.recommended, false, key)
+    }
+    // 其他院系：不推荐、不产生冲突。
+    assert.equal(map.get(events.get('philosophy')!)?.recommended, false)
+    assert.equal(map.get(events.get('philosophy')!)?.audience, 'general')
 
-    const generalMajor = map.get(events.get('general-major')!)
-    assert.equal(generalMajor?.audience, 'general')
-    assert.equal(generalMajor?.recommended, true)
-    assert.ok(generalMajor?.reasons.some(reason => reason.startsWith('专业相关')))
-
-    const philosophy = map.get(events.get('philosophy')!)
-    assert.equal(philosophy?.audience, 'conflict')
-    assert.equal(philosophy?.recommended, false)
-    assert.equal(philosophy?.score, 0)
-    assert.equal(map.get(events.get('jiangwan')!)?.audience, 'conflict')
-    assert.equal(map.get(events.get('general-garden')!)?.recommended, false)
-    assert.equal(map.get(events.get('other1')!)?.recommended, false)
-
-    const direct = recommendEvent(events.get('general-stem')!, profile, data.accounts)
-    assert.deepEqual(direct, generalStem)
+    const direct = recommendEvent(events.get('math')!, profile, data.accounts)
+    assert.deepEqual(direct, math)
     assert.equal(recommendEvent(events.get('math')!, emptyProfile(), data.accounts).recommended, false)
 })
 
@@ -707,17 +699,15 @@ test('推荐排序与“只看推荐”：保留普通活动，无档案时回�
 
     const all = filterActivities(data, browse({sort: 'recommended'}), new Set(), NOW, map)
     assert.equal(all.matched, data.total)
-    assert.equal(all.recommended, 5)
-    assert.deepEqual(keys(all).slice(0, 5), [
-        'math', 'undergrad', 'general-major', 'general-stem', 'general-campus',
-    ])
+    assert.equal(all.recommended, 1) // 只按学院：仅 math 命中
+    assert.equal(keys(all)[0], 'math')
     assert.equal(all.groups[0].events.length, data.total, '普通活动不会从推荐排序里消失')
     assert.ok(keys(all).includes('general-garden'))
     assert.ok(keys(all).includes('other1'))
 
     const only = filterActivities(data, browse({recommendedOnly: true}), new Set(), NOW, map)
-    assert.equal(only.matched, 5)
-    assert.equal(only.recommended, 5)
+    assert.equal(only.matched, 1)
+    assert.equal(only.recommended, 1)
     assert.deepEqual(keys(only).sort(), recommendedKeys(map))
     assert.equal(filterActivities(
         data, browse({recommendedOnly: true, onlyNew: true}), new Set(), NOW, map,
@@ -735,23 +725,19 @@ test('推荐排序与“只看推荐”：保留普通活动，无档案时回�
     assert.deepEqual(keys(noProfile), keys(filterActivities(data, browse(), new Set(), NOW)))
 })
 
-test('教职工档案：只使用院系/校区，且不假设学生字段', () => {
+test('教职工档案：按院系推荐，不假设学生字段；仅校区不推荐', () => {
     const data = recommendationPayload()
     const events = new Map(data.groups[0].events.map(event => [event.article_key, event]))
     const staff = normalizeProfile({identity: 'staff', department: '数学科学学院'})
     assert.equal(isUsableProfile(staff), true)
-    const staffMap = buildRecommendationMap(data, staff)
-    const recommended = recommendedKeys(staffMap)
-    assert.ok(recommended.includes('math'))
-    assert.ok(recommended.includes('general-stem'))
-    assert.equal(recommended.includes('undergrad'), false)
-    assert.equal(recommended.includes('general-major'), false)
+    assert.deepEqual(recommendedKeys(buildRecommendationMap(data, staff)), ['math'])
 
+    // 只有校区、没有院系：档案可用，但校区不再是推荐信号。
     const campusStaff = normalizeProfile({identity: 'staff', campus: '江湾校区'})
     assert.equal(isUsableProfile(campusStaff), true)
     const campusMap = buildRecommendationMap(data, campusStaff)
-    assert.equal(campusMap.get(events.get('jiangwan')!)?.recommended, true)
-    assert.equal(campusMap.get(events.get('general-campus')!)?.recommended, false)
+    assert.deepEqual(recommendedKeys(campusMap), [])
+    assert.equal(campusMap.get(events.get('jiangwan')!)?.recommended, false)
 
     const studentFieldsOnly = normalizeProfile({
         identity: 'staff', educationLevel: 'undergraduate', major: '数学与应用数学', grade: 2024,
@@ -760,7 +746,7 @@ test('教职工档案：只使用院系/校区，且不假设学生字段', () =
     assert.equal(buildRecommendationMap(data, studentFieldsOnly).size, 0)
 })
 
-test('学历文本信号：区分硕士/博士，泛称“研究生”两者都匹配', () => {
+test('学历不再是推荐信号：即使档案填了学历，也无院系标签时不推荐', () => {
     const data = normalizePayload({
         generated_at: '2026-12-17T09:00:00+08:00',
         accounts: [{name: '综合通知号', kind: '官方'}],
@@ -775,32 +761,31 @@ test('学历文本信号：区分硕士/博士，泛称“研究生”两者都�
                     article_key: 'master-only', title: '硕士研究生就业分享', discipline: '其他',
                     sources: ['综合通知号'], deadline: '2026-12-30',
                 },
-                {
-                    article_key: 'graduate-generic', title: '研究生学术论坛', discipline: '其他',
-                    sources: ['综合通知号'], deadline: '2026-12-30',
-                },
             ],
         }],
     })
-    const master = normalizeProfile({identity: 'student', educationLevel: 'master'})
-    const doctoral = normalizeProfile({identity: 'student', educationLevel: 'doctoral'})
-    assert.deepEqual(recommendedKeys(buildRecommendationMap(data, master)), [
-        'graduate-generic', 'master-only',
-    ])
-    assert.deepEqual(recommendedKeys(buildRecommendationMap(data, doctoral)), [
-        'doctoral-only', 'graduate-generic',
-    ])
+    const master = normalizeProfile({
+        identity: 'student', educationLevel: 'master', department: '数学科学学院',
+    })
+    const doctoral = normalizeProfile({
+        identity: 'student', educationLevel: 'doctoral', department: '数学科学学院',
+    })
+    // 无院系标签 → 学历文本命中也不推荐。
+    assert.deepEqual(recommendedKeys(buildRecommendationMap(data, master)), [])
+    assert.deepEqual(recommendedKeys(buildRecommendationMap(data, doctoral)), [])
 })
 
-test('旧版无 audience 数据仍按学科/文本推荐；空档案完全回退', () => {
+test('旧版无院系标签的数据不推荐；空档案完全回退', () => {
     const data = payload()
     assert.equal(data.accounts.every(account => isGeneralAudience(account.audience)), true)
     const profile = recommendationProfile()
     const map = buildRecommendationMap(data, profile)
     assert.equal(map.size, data.total)
-    assert.deepEqual(recommendedKeys(map), ['a'])
-    assert.equal(filterActivities(data, browse({recommendedOnly: true}), new Set(), NOW, map).matched, 1)
+    // 旧数据没有 departments 标签，只按学院的算法不推荐任何活动。
+    assert.deepEqual(recommendedKeys(map), [])
+    assert.equal(filterActivities(data, browse({recommendedOnly: true}), new Set(), NOW, map).matched, 0)
     assert.equal(buildRecommendationMap(data, emptyProfile()).size, 0)
+    // 无档案时「只看推荐」不生效，仍显示全部活动。
     assert.equal(filterActivities(data, browse({recommendedOnly: true}), new Set(), NOW).matched, data.total)
 })
 
@@ -816,15 +801,18 @@ test('实时数据：jsDelivr 失败时回退 GitHub Pages', async () => {
             fetch: async (request: {url: string}) => {
                 calls.push(request.url)
                 if (calls.length === 1) throw new Error('目标网络未获准')
+                // 文化校历直连请求：主数据测试里让它失败，确保降级不影响公众号数据。
+                if (request.url.includes('whxl.fudan.edu.cn')) return {status: 503, ok: false, body: null}
                 return {status: 200, ok: true, body: snapshotBody}
             },
         },
     }
     const outcome = await loadActivities(client)
     assert.equal(outcome.source, 'network')
-    assert.equal(calls.length, 2)
+    assert.equal(calls.length, 3)
     assert.match(calls[0], /^https:\/\/cdn\.jsdelivr\.net\//)
     assert.match(calls[1], /^https:\/\/hajxkdne\.github\.io\//)
+    assert.match(calls[2], /whxl\.fudan\.edu\.cn/)
     assert.ok(outcome.payload.total > 0)
 })
 
@@ -863,4 +851,258 @@ test('插件清单、数据源与内置快照一致', () => {
             assert.ok(Array.isArray(account.audience[key]), `快照账号 ${account.name} 的 audience.${key} 应为数组`)
         }
     }
+})
+
+const whxlSample = {
+    code: 0,
+    msg: 'OK',
+    data: {
+        isLastPage: true,
+        list: [
+            {
+                id: 1881,
+                activityName: '测试学术讲座',
+                activitySubtitle: '主讲人：某某',
+                activityType: 2,
+                activityFormat: 2,
+                registFormat: 4,
+                schoolName: '邯郸校区',
+                address: '光华楼101',
+                activityStart: '2026-12-22 14:30:00',
+                activityEnd: '2026-12-22 16:00:00',
+                registStart: '2026-12-15 00:00:00',
+                registEnd: '2026-12-21 17:00:00',
+                orgName: '历史学系',
+                activityContent: '<p>讲座<b>正文</b>说明&nbsp;内容</p><p>第二行</p>',
+                activityImage: 'https://example.com/a.jpg',
+            },
+            {
+                id: 1882,
+                activityName: '',
+                activityStart: '2026-12-23 10:00:00',
+            },
+        ],
+    },
+}
+
+test('文化校历：单条活动规范化映射时间/地点/类别与纯文本摘要', () => {
+    const event = normalizeWhxlEvent(whxlSample.data.list[0])
+    assert.ok(event)
+    assert.equal(event.title, '测试学术讲座')
+    assert.equal(event.article_key, 'whxl:1881')
+    assert.equal(event.category, '讲座')
+    assert.equal(event.start_at, '2026-12-22T14:30:00+08:00')
+    assert.equal(event.end_at, '2026-12-22T16:00:00+08:00')
+    assert.equal(event.deadline, '2026-12-21')
+    assert.equal(event.start_text, '12月22日 14:30')
+    assert.equal(event.location, '邯郸校区 · 光华楼101（线下）')
+    assert.equal(event.campus, '邯郸校区')
+    assert.equal(event.registration_method, '扫码报名')
+    assert.equal(event.summary, '主讲人：某某\n讲座正文说明 内容\n第二行')
+    assert.deepEqual(event.sources, ['历史学系·文化校历'])
+    assert.deepEqual(event.tags.kinds, ['官方'])
+    // 文化校历详情是接口 JSON，无公开 H5，不提供外链。
+    assert.equal(event.url, '')
+    assert.equal(normalizeWhxlEvent(whxlSample.data.list[1]), null, '无标题的活动应丢弃')
+})
+
+test('文化校历：非法响应返回空分组', () => {
+    assert.equal(normalizeWhxlGroup({code: 500}), null)
+    assert.equal(normalizeWhxlGroup({code: 0, data: {}}), null)
+    assert.equal(normalizeWhxlGroup({code: 0, data: {list: [null, {}]}}), null)
+})
+
+test('文化校历：分组规范化保留合法活动', () => {
+    const group = normalizeWhxlGroup(whxlSample)
+    assert.ok(group)
+    assert.equal(group.events.length, 1)
+    assert.equal(group.events[0].article_key, 'whxl:1881')
+})
+
+test('文化校历：合并成单一列表、按报名截止时间排序、不动筛选 taxonomy', () => {
+    const base = normalizePayload({
+        generated_at: '2026-12-18T00:00:00+08:00',
+        groups: [{title: '📅 未来 7 天开始', events: [{
+            article_key: 'keep-me',
+            title: '已有活动',
+            category: '讲座',
+            discipline: '理工',
+            deadline: '2026-12-25',
+        }]}, {title: '🗓 更远或长期', events: [{
+            article_key: 'later-me',
+            title: '更晚的活动',
+            category: '讲座',
+            discipline: '理工',
+            deadline: '2026-12-30',
+        }]}],
+        taxonomy: {kinds: ['学院'], categories: ['讲座'], disciplines: ['理工']},
+    })
+    const taxonomyBefore = JSON.stringify(base.taxonomy)
+    const group = normalizeWhxlGroup(whxlSample)!
+    const merged = mergeWhxl(base, group)
+    // 所有来源并入一个列表，不再单独开文化校历分组。
+    assert.equal(merged.groups.length, 1)
+    assert.equal(merged.total, 3)
+    assert.ok(merged.groups[0].events.some(e => e.article_key === 'whxl:1881'))
+    assert.ok(merged.groups[0].events.some(e => e.article_key === 'keep-me'))
+    // 按报名截止时间升序：whxl(12-21) → keep-me(12-25) → later-me(12-30)。
+    assert.deepEqual(merged.groups[0].events.map(e => e.article_key),
+        ['whxl:1881', 'keep-me', 'later-me'])
+    // 筛选选项完全沿用主数据源，不注入「官方/综合/沙龙/宣讲会」等新值。
+    assert.equal(JSON.stringify(merged.taxonomy), taxonomyBefore)
+    // 重复合并不增加活动数。
+    const again = mergeWhxl(merged, group)
+    assert.equal(again.total, 3)
+})
+
+test('文化校历：空分组不改动原 payload', () => {
+    const base = normalizePayload({generated_at: 'x', groups: []})
+    assert.equal(mergeWhxl(base, null), base)
+})
+
+test('文化校历：清单 hostPermissions 与配置均声明了 whxl 域名', () => {
+    const root = process.cwd()
+    const manifest = JSON.parse(readFileSync(resolve(root, 'plugin.json'), 'utf8'))
+    const config = JSON.parse(readFileSync(resolve(root, 'src/config.json'), 'utf8'))
+    assert.ok(manifest.hostPermissions.includes('https://whxl.fudan.edu.cn'))
+    assert.equal(new URL(config.calendarUrl).origin, 'https://whxl.fudan.edu.cn')
+    assert.equal(new URL(config.calendarDetailUrl).origin, 'https://whxl.fudan.edu.cn')
+})
+
+// ---------- 日报供数 ----------
+
+function fakeDailyClient(user: string | null, initialKeys: string[] = []) {
+    const store = new Map<string, unknown>()
+    const deleted: string[] = []
+    for (const key of initialKeys) store.set(key, 'old-value')
+    const client: DailyReportClient = {
+        storage: {
+            set: async (key, value) => { store.set(key, value) },
+            delete: async key => { deleted.push(key); store.delete(key) },
+            keys: async () => [...store.keys()],
+        },
+        auth: {
+            getStatus: async () => ({signedIn: user !== null, account: user}),
+        },
+    }
+    return {client, store, deleted}
+}
+
+test('日报文本：精简，只列名称与关键信息作为原文证据', () => {
+    const payload = normalizePayload(rawPayload())
+    const text = renderDailyReportText(payload)
+    assert.ok(text.includes('复旦校园新活动'))
+    assert.ok(text.includes('活动：'))
+    // 简介/费用/报名方式不再进入供数资料，避免日报输出冗长。
+    assert.ok(!text.includes('简介：'))
+    assert.ok(!text.includes('费用：'))
+    assert.ok(!text.includes('报名方式：'))
+})
+
+test('日报文本：最多 10 条，新活动优先、再按最近截止，且过滤已过期', () => {
+    const raw = rawPayload()
+    const future = '2099-12-31'
+    const past = '2020-01-01'
+    raw.groups = [{
+        title: '测试',
+        events: [
+            // 过期活动（截止已过）应被过滤
+            {article_key: 'expired', title: '过期活动', deadline: past, is_new: true},
+            // 非新活动、截止较近
+            {article_key: 'old1', title: '旧活动A', deadline: '2099-01-01', is_new: false},
+            {article_key: 'old2', title: '旧活动B', deadline: '2099-02-01', is_new: false},
+            // 新活动，截止较远——仍应排在旧活动之前
+            {article_key: 'new1', title: '新活动甲', deadline: '2099-06-01', is_new: true},
+            {article_key: 'new2', title: '新活动乙', deadline: future, is_new: true},
+        ],
+    }]
+    const picked = pickDailyEvents(normalizePayload(raw))
+    // 过期被剔除；新活动(2)在前，旧活动(2)在后。
+    assert.equal(picked.length, 4)
+    assert.deepEqual(picked.map(event => event.article_key), ['new1', 'new2', 'old1', 'old2'])
+    const text = renderDailyReportText(normalizePayload(raw))
+    assert.ok(!text.includes('过期活动'))
+    assert.ok(text.includes('新活动甲'))
+})
+
+test('日报文本：数量上限 10，超出部分不写入', () => {
+    const raw = rawPayload()
+    raw.groups = [{
+        title: '测试',
+        events: Array.from({length: 50}, (_, i) => ({
+            article_key: 'k' + i,
+            title: '活动' + i,
+            deadline: '2099-12-31',
+        })),
+    }]
+    const picked = pickDailyEvents(normalizePayload(raw))
+    assert.equal(picked.length, 10)
+    const text = renderDailyReportText(normalizePayload(raw))
+    assert.equal((text.match(/活动：/g) || []).length, 10)
+})
+
+test('日报文本：不超过宿主 24000 字上限', () => {
+    const raw = rawPayload()
+    // 制造大量活动与长标题，验证上限生效。
+    raw.groups = [{
+        title: '测试',
+        events: Array.from({length: 500}, (_, i) => ({
+            article_key: 'k' + i,
+            title: '活动' + i,
+            deadline: '2099-12-31',
+            summary: '简介'.repeat(50),
+        })),
+    }]
+    const text = renderDailyReportText(normalizePayload(raw))
+    assert.ok(text.length <= 24000)
+})
+
+test('日报写入：固定键覆盖写入，并清理账号切换遗留的旧日报键', async () => {
+    const {client, store, deleted} = fakeDailyClient('20260001', [
+        'daily-report:olduser',
+        'prefs:v1',
+    ])
+    const result = await writeDailyReport(client, normalizePayload(rawPayload()))
+    assert.equal(result.written, true)
+    assert.equal(result.key, 'daily-report:20260001')
+    // 只写一个日报键，且是新的固定键。
+    assert.ok(store.has('daily-report:20260001'))
+    assert.equal(typeof store.get('daily-report:20260001'), 'string')
+    // 旧的日报键被清理，非日报键（prefs:v1）不动。
+    assert.deepEqual(deleted, ['daily-report:olduser'])
+    assert.ok(store.has('prefs:v1'))
+})
+
+test('日报写入：未登录时不写任何键', async () => {
+    const {client, store} = fakeDailyClient(null)
+    const result = await writeDailyReport(client, normalizePayload(rawPayload()))
+    assert.equal(result.written, false)
+    assert.ok(result.reason && result.reason.length > 0)
+    assert.equal(store.size, 0)
+})
+
+test('日报写入：重复刷新仍只有一个日报键（不堆积）', async () => {
+    const {client, store} = fakeDailyClient('20260001')
+    await writeDailyReport(client, normalizePayload(rawPayload()))
+    await writeDailyReport(client, normalizePayload(rawPayload()))
+    await writeDailyReport(client, normalizePayload(rawPayload()))
+    const reportKeys = [...store.keys()].filter(k => k.startsWith('daily-report:'))
+    assert.deepEqual(reportKeys, ['daily-report:20260001'])
+})
+
+test('提醒：随公开数据规范化，旧版数据为空', () => {
+    const payload = normalizePayload({
+        generated_at: '2026-12-19T01:00:00+08:00',
+        notices: [
+            {id: 'n1', text: '去设置勾选插件来源', mode: 'once', fingerprint: 'fp1'},
+            {id: 'n2', text: '每次都弹', mode: 'every', fingerprint: 'fp2'},
+            {id: 'n3', text: '', mode: 'once', fingerprint: 'fp3'},
+            {id: 'n4', text: '模式非法', mode: 'weird', fingerprint: ''},
+        ],
+    })
+    assert.deepEqual(payload.notices, [
+        {id: 'n1', text: '去设置勾选插件来源', mode: 'once', fingerprint: 'fp1'},
+        {id: 'n2', text: '每次都弹', mode: 'every', fingerprint: 'fp2'},
+    ])
+    assert.deepEqual(normalizePayload({}).notices, [])
 })

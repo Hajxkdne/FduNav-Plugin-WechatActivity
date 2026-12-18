@@ -1,6 +1,7 @@
 import snapshot from './snapshot.json';
 import config from './config.json';
 import {normalizePayload, type ActivityPayload} from './core';
+import {fetchWhxlGroup, mergeWhxl} from './calendar';
 
 export type LoadSource = 'network' | 'cache' | 'snapshot';
 
@@ -38,6 +39,7 @@ function errorText(error: unknown): string {
 
 /**
  * 加载顺序：jsDelivr（GitHub 仓库数据的 CDN）→ GitHub Pages 兜底 → 上次缓存 → 内置快照。
+ * 公众号主数据就绪后，再直连文化校历公开接口并入；校历失败不影响主数据。
  * FduNav 的网络服务会拒绝解析到回环/私有地址的目标；当本机 GitHub 域名被 hosts/代理
  * 指向 127.0.0.1 时，jsDelivr 仍可从公网读取同一份 GitHub 数据。每个来源都受
  * plugin.json 的 hostPermissions 约束。
@@ -74,7 +76,9 @@ export async function loadActivities(client: DataClient): Promise<LoadOutcome> {
             } catch {
                 // 缓存失败不影响本次展示
             }
-            return {payload, source: 'network', savedAt, message: ''};
+            // 文化校历直连失败时保留原 payload，不触发降级。
+            const merged = mergeWhxl(payload, await fetchWhxlGroup(client));
+            return {payload: merged, source: 'network', savedAt, message: ''};
         } catch (error) {
             failures.push(`${new URL(liveUrl).host}: ${errorText(error)}`);
         }
@@ -82,17 +86,19 @@ export async function loadActivities(client: DataClient): Promise<LoadOutcome> {
 
     const message = failures.join('；') || '实时数据获取失败';
     if (cached) {
+        const payload = normalizePayload(cached.payload);
         return {
-            payload: normalizePayload(cached.payload),
+            payload: mergeWhxl(payload, await fetchWhxlGroup(client)),
             source: 'cache',
             savedAt: cached.saved_at,
             message: `实时更新失败，正在显示上次缓存：${message}`,
         };
     }
+    const snapshotPayload = normalizePayload(snapshot);
     return {
-        payload: normalizePayload(snapshot),
+        payload: mergeWhxl(snapshotPayload, await fetchWhxlGroup(client)),
         source: 'snapshot',
-        savedAt: normalizePayload(snapshot).generated_at,
+        savedAt: snapshotPayload.generated_at,
         message: `实时更新失败，正在显示内置快照：${message}`,
     };
 }

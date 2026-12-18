@@ -1,6 +1,8 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import type {PluginClient} from '@host/plugin-sdk'
 import {copyText, loadActivities, type LoadOutcome} from './api'
+import {writeDailyReport} from './daily-report'
+import {NoticeBanners} from './notices'
 import {
     ARTICLE_TIME_WINDOW_LABELS,
     ARTICLE_TIME_WINDOWS,
@@ -81,10 +83,29 @@ function badgesFor(event: ActivityEvent): string[] {
     }
     if (event.category) push(event.category)
     if (event.discipline) push(event.discipline)
+    if (event.campus) push(event.campus)
     for (const kind of event.tags.kinds) push(kind)
     for (const department of event.departments) push(department)
     if (event.is_new) push('新')
     return badges
+}
+
+/**
+ * 活动的关键信息行。
+ * 卡片只显示核心三项（时间/报名截止/地点）；费用与报名方式折叠进详情弹层。
+ */
+function eventMeta(event: ActivityEvent, detailed = false): [string, string][] {
+    const start = event.start_text || formatDateTime(event.start_at)
+    const deadline = event.deadline_text || event.deadline || ''
+    const rows: [string, string][] = [
+        ['时间', start],
+        ['报名截止', deadline],
+        ['地点', event.location],
+    ]
+    if (detailed) {
+        rows.push(['费用', event.fee], ['报名方式', event.registration_method])
+    }
+    return rows.filter((item): item is [string, string] => !!item[1])
 }
 
 function ArticleBrowser(props: {
@@ -247,21 +268,13 @@ function EventCard(props: {
     recommendation: EventRecommendation | null
     favorite: boolean
     read: boolean
-    onOpen: (url: string) => void
+    onOpenDetail: () => void
     onToggleFavorite: () => void
     onToggleRead: () => void
 }) {
     const {event} = props
     const badges = badgesFor(event)
-    const start = event.start_text || formatDateTime(event.start_at)
-    const deadline = event.deadline_text || event.deadline || ''
-    const meta: [string, string][] = [
-        ['时间', start],
-        ['报名截止', deadline],
-        ['地点', event.location],
-        ['费用', event.fee],
-        ['报名方式', event.registration_method],
-    ].filter((item): item is [string, string] => !!item[1])
+    const meta = eventMeta(event)
 
     return <article className={`event-card ${props.read ? 'is-read' : ''}`}>
         <div className="event-head">
@@ -274,9 +287,7 @@ function EventCard(props: {
                 onClick={props.onToggleFavorite}
             >{props.favorite ? '★' : '☆'}</button>
             <div className="event-title-wrap">
-                {event.url
-                    ? <button type="button" className="event-title" title="打开原文" onClick={() => props.onOpen(event.url)}>{event.title}</button>
-                    : <span className="event-title">{event.title}</span>}
+                <button type="button" className="event-title" title="查看详情" onClick={props.onOpenDetail}>{event.title}</button>
                 <div className="badges">
                     {props.recommendation?.recommended && <span
                         className="badge badge-recommend"
@@ -300,18 +311,91 @@ function EventCard(props: {
             </div>)}
         </dl>}
 
-        {event.summary && <p className="event-summary">{event.summary}</p>}
-
         <div className="event-foot">
             <span className="sources">来源：{event.sources.join('、') || '—'}</span>
             <div className="event-actions">
-                {event.url && <button type="button" className="text-button" onClick={() => props.onOpen(event.url!)}>原文</button>}
-                {event.registration_url &&
-                    <button type="button" className="text-button" onClick={() => props.onOpen(event.registration_url)}>报名链接</button>}
+                <button type="button" className="text-button" onClick={props.onOpenDetail}>详情</button>
                 <button type="button" className="text-button" onClick={props.onToggleRead}>{props.read ? '标为未读' : '标为已读'}</button>
             </div>
         </div>
     </article>
+}
+
+/** 活动详情弹层：简介只在点进详情后显示。 */
+function EventDetail(props: {
+    event: ActivityEvent
+    recommendation: EventRecommendation | null
+    favorite: boolean
+    onOpen: (url: string) => void
+    onToggleFavorite: () => void
+    onClose: () => void
+}) {
+    const {event} = props
+    const badges = badgesFor(event)
+    const meta = eventMeta(event, true)
+
+    return <div
+        className="modal-backdrop"
+        role="presentation"
+        onMouseDown={event => {
+            if (event.target === event.currentTarget) props.onClose()
+        }}
+    >
+        <div
+            className="modal event-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="event-detail-title"
+        >
+            <div className="modal-head">
+                <h2 id="event-detail-title">活动详情</h2>
+                <button type="button" className="button" onClick={props.onClose}>关闭</button>
+            </div>
+            <div className="event-detail-body">
+                <div className="event-detail-heading">
+                    <button
+                        type="button"
+                        className={`star-button ${props.favorite ? 'is-favorite' : ''}`}
+                        aria-label={props.favorite ? '取消收藏' : '收藏活动'}
+                        aria-pressed={props.favorite}
+                        onClick={props.onToggleFavorite}
+                    >{props.favorite ? '★' : '☆'}</button>
+                    <div className="event-title-wrap">
+                        <h3 className="event-detail-title">{event.title}</h3>
+                        {(badges.length > 0 || props.recommendation?.recommended) && <div className="badges">
+                            {props.recommendation?.recommended && <span className="badge badge-recommend">推荐</span>}
+                            {badges.map((badge, index) => <span
+                                className={`badge ${badge === '新' ? 'badge-new' : ''}`}
+                                key={`${badge}-${index}`}
+                            >{badge}</span>)}
+                        </div>}
+                    </div>
+                </div>
+
+                {meta.length > 0 && <dl className="event-meta event-detail-meta">
+                    {meta.map(([label, value]) => <div className="meta-row" key={label}>
+                        <dt>{label}</dt>
+                        <dd>{value}</dd>
+                    </div>)}
+                </dl>}
+
+                <div className="event-detail-section">
+                    <h4>简介</h4>
+                    {event.summary
+                        ? <p className="event-summary">{event.summary}</p>
+                        : <p className="event-detail-empty">该活动暂无简介。</p>}
+                </div>
+
+                <p className="event-detail-sources">来源：{event.sources.join('、') || '—'}</p>
+            </div>
+            <div className="event-detail-footer">
+                {event.url && <button type="button" className="button" onClick={() => props.onOpen(event.url)}>打开原文</button>}
+                {event.registration_url &&
+                    <button type="button" className="button" onClick={() => props.onOpen(event.registration_url)}>报名链接</button>}
+                <button type="button" className="button" onClick={props.onClose}>关闭</button>
+            </div>
+        </div>
+    </div>
 }
 
 export function App({client}: {client: PluginClient}) {
@@ -326,6 +410,8 @@ export function App({client}: {client: PluginClient}) {
     const [filtersOpen, setFiltersOpen] = useState(() => window.innerWidth >= 900)
     const [toast, setToast] = useState('')
     const [articlesOpen, setArticlesOpen] = useState(false)
+    const [detailEvent, setDetailEvent] = useState<ActivityEvent | null>(null)
+    const [dailyHintDismissed, setDailyHintDismissed] = useState(false)
     const [articleFilter, setArticleFilter] = useState<ArticleFilterState>(emptyArticleFilter)
     const [host, setHost] = useState<HostKind>('desktop')
     // 消息偏好只保存在 React 内存中；绝不写入 storage，也不随网络请求发出。
@@ -360,6 +446,21 @@ export function App({client}: {client: PluginClient}) {
             document.body.style.overflow = previousOverflow
         }
     }, [articlesOpen])
+
+    // 活动详情弹层打开时：Esc 关闭并锁住背景滚动。
+    useEffect(() => {
+        if (!detailEvent) return
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setDetailEvent(null)
+        }
+        const previousOverflow = document.body.style.overflow
+        document.body.style.overflow = 'hidden'
+        document.addEventListener('keydown', onKeyDown)
+        return () => {
+            document.removeEventListener('keydown', onKeyDown)
+            document.body.style.overflow = previousOverflow
+        }
+    }, [detailEvent])
 
     // 宿主有 8 秒启动超时：先把连接标记为就绪，再慢慢拉取/渲染数据。
     useEffect(() => {
@@ -462,6 +563,7 @@ export function App({client}: {client: PluginClient}) {
                         : savedBrowse)
                     setFavorites(normalizeStringSet(saved.favorites))
                     setRead(normalizeStringSet(saved.read))
+                    setDailyHintDismissed(saved.dailyHintDismissed === true)
                 }
             } catch {
                 // 本地存储不可用/格式旧：使用默认值即可
@@ -490,10 +592,11 @@ export function App({client}: {client: PluginClient}) {
                 browse,
                 favorites: [...favorites],
                 read: [...read],
+                dailyHintDismissed,
             }).catch(() => undefined)
         }, 250)
         return () => window.clearTimeout(timer)
-    }, [prefsLoaded, theme, browse, favorites, read, client])
+    }, [prefsLoaded, theme, browse, favorites, read, dailyHintDismissed, client])
 
     useEffect(() => {
         const media = window.matchMedia('(prefers-color-scheme: dark)')
@@ -510,12 +613,23 @@ export function App({client}: {client: PluginClient}) {
         return () => media.removeEventListener('change', apply)
     }, [theme, host])
 
+    // 把当前活动发布为 FduNav 日报的「插件」来源。失败静默，绝不影响活动浏览。
+    // 只在拿到有效数据时写；用固定键覆盖，配合模块内的旧键清理，刷新不会堆积存储。
+    const publishReport = useCallback(async (payload: NonNullable<LoadOutcome['payload']>) => {
+        try {
+            await writeDailyReport(client, payload)
+        } catch {
+            // 日报供数失败不影响主流程
+        }
+    }, [client])
+
     const refresh = useCallback(async (manual = false) => {
         if (manual) setRefreshing(true)
         else setLoading(true)
         try {
             const result = await loadActivities(client)
             setOutcome(result)
+            void publishReport(result.payload)
             if (manual) {
                 notify(result.source === 'network' ? '活动数据已更新' : '实时更新失败，已使用离线数据')
             }
@@ -525,10 +639,35 @@ export function App({client}: {client: PluginClient}) {
             setLoading(false)
             setRefreshing(false)
         }
-    }, [client, notify])
+    }, [client, notify, publishReport])
 
+    const lastLoadRef = useRef(0)
     useEffect(() => {
-        void refresh()
+        void refresh().then(() => {
+            lastLoadRef.current = Date.now()
+        })
+    }, [refresh])
+
+    // 自动刷新：定时轮询 + 回到前台时补刷，均带节流，避免频繁请求与重复写入。
+    useEffect(() => {
+        const minGapMs = 2 * 60 * 1000
+        const auto = () => {
+            if (document.visibilityState !== 'visible') return
+            if (Date.now() - lastLoadRef.current < minGapMs) return
+            lastLoadRef.current = Date.now()
+            void refresh()
+        }
+        const timer = window.setInterval(auto, 5 * 60 * 1000)
+        const onVisible = () => {
+            if (document.visibilityState === 'visible') auto()
+        }
+        document.addEventListener('visibilitychange', onVisible)
+        window.addEventListener('focus', onVisible)
+        return () => {
+            window.clearInterval(timer)
+            document.removeEventListener('visibilitychange', onVisible)
+            window.removeEventListener('focus', onVisible)
+        }
     }, [refresh])
 
     const payload = outcome?.payload ?? null
@@ -622,11 +761,22 @@ export function App({client}: {client: PluginClient}) {
             </div>
         </header>
 
+        {payload && <NoticeBanners client={client} notices={payload.notices} />}
+
         {outcome && outcome.source !== 'network' && outcome.message &&
             <div className="banner banner-warn" role="status">{outcome.message}</div>}
         {stale && payload &&
             <div className="banner banner-warn" role="status">
                 这份数据生成于 {generated}，已超过 48 小时未更新；请检查 GitHub Actions 或网络。
+            </div>}
+        {payload && !dailyHintDismissed &&
+            <div className="banner banner-info" role="status">
+                <span>已把活动提供给 FduNav 日报。若想在日报中看到，请在「设置 → 日报」勾选「插件」来源（需登录校园账号）。</span>
+                <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => setDailyHintDismissed(true)}
+                >知道了</button>
             </div>}
 
         <main>
@@ -824,7 +974,7 @@ export function App({client}: {client: PluginClient}) {
                                                         recommendation={recommendationMap?.get(event) ?? null}
                                                         favorite={favorites.has(event.article_key)}
                                                         read={read.has(event.article_key)}
-                                                        onOpen={url => void openExternal(url)}
+                                                        onOpenDetail={() => setDetailEvent(event)}
                                                         onToggleFavorite={() => toggleValue(setFavorites, event.article_key)}
                                                         onToggleRead={() => toggleValue(setRead, event.article_key)}
                                                     />)}
@@ -840,6 +990,15 @@ export function App({client}: {client: PluginClient}) {
             <p>收藏和已读只保存在当前设备，不会同步到其他终端。</p>
             {outcome?.source === 'snapshot' && <p>当前显示插件内置快照，可能不是最新数据。</p>}
         </footer>}
+
+        {detailEvent && <EventDetail
+            event={detailEvent}
+            recommendation={recommendationMap?.get(detailEvent) ?? null}
+            favorite={favorites.has(detailEvent.article_key)}
+            onOpen={url => void openExternal(url)}
+            onToggleFavorite={() => toggleValue(setFavorites, detailEvent.article_key)}
+            onClose={() => setDetailEvent(null)}
+        />}
 
         {articlesOpen && payload && <ArticleBrowser
             articles={payload.articles}

@@ -4,6 +4,14 @@
   "dataFallbackUrls": [
     "https://hajxkdne.github.io/fudan-vx-activity-collection/activities.json"
   ],
+  "calendarUrl": "https://whxl.fudan.edu.cn/wechat/activity",
+  "calendarOrigin": "https://whxl.fudan.edu.cn",
+  "calendarQuery": "pageNum=1&pageSize=50",
+  "calendarWindowDays": 35,
+  "calendarDetailUrl": "https://whxl.fudan.edu.cn/wechat/activity/",
+  "mergedGroupTitle": "📅 全部活动",
   "cacheKey": "cache:activities:v1",
-  "prefsKey": "prefs:v1"
+  "prefsKey": "prefs:v1",
+  "dailyReportKeyPrefix": "daily-report:",
+  "dailyReportMaxEvents": 10
 }
