@@ -6,10 +6,12 @@ import {NoticeBanners} from './notices'
 import {
     ARTICLE_TIME_WINDOW_LABELS,
     ARTICLE_TIME_WINDOWS,
+    CAMPUS_SHORT_LABELS,
     DIMENSIONS,
     DIMENSION_LABELS,
     SORT_LABELS,
     activeFilterCount,
+    applyNewSince,
     activeTotals,
     emptyArticleFilter,
     emptyBrowse,
@@ -83,7 +85,7 @@ function badgesFor(event: ActivityEvent): string[] {
     }
     if (event.category) push(event.category)
     if (event.discipline) push(event.discipline)
-    if (event.campus) push(event.campus)
+    if (event.campus) push(CAMPUS_SHORT_LABELS[event.campus] ?? event.campus)
     for (const kind of event.tags.kinds) push(kind)
     for (const department of event.departments) push(department)
     if (event.is_new) push('新')
@@ -257,7 +259,8 @@ function ChipGroup(props: {
                     aria-pressed={mode !== 0}
                     title="点击切换：不限 → 只看 → 屏蔽"
                     onClick={() => props.onCycle(value)}
-                >{mode === 1 ? '✓ ' : mode === 2 ? '✕ ' : ''}{value}</button>
+                >{mode === 1 ? '✓ ' : mode === 2 ? '✕ ' : ''}{props.dimension === 'campuses'
+                    ? (CAMPUS_SHORT_LABELS[value] ?? value) : value}</button>
             })}
         </div>
     </div>
@@ -423,6 +426,8 @@ export function App({client}: {client: PluginClient}) {
     const hasSavedPreferences = useRef(false)
     const sortTouched = useRef(false)
     const defaultSortApplied = useRef(false)
+    const lastOpenAtRef = useRef<string | null>(null)
+    const lastOpenInitRef = useRef<Promise<string> | null>(null)
 
     const notify = useCallback((message: string) => {
         setToast(message)
@@ -623,13 +628,40 @@ export function App({client}: {client: PluginClient}) {
         }
     }, [client])
 
+    // 「上次打开后新增」的本机基线：每次打开插件时读取上次记录并写入当前时间。
+    // 同一会话内刷新沿用本次基线，所以会话中新收集到的活动仍会计入新增。
+    useEffect(() => {
+        const nowIso = new Date().toISOString()
+        lastOpenInitRef.current = (async () => {
+            let since = nowIso
+            try {
+                const saved = await client.storage.get<unknown>(config.lastOpenKey)
+                if (typeof saved === 'string' && !Number.isNaN(Date.parse(saved))) since = saved
+            } catch {
+                // 存储不可用：按首次打开处理
+            }
+            lastOpenAtRef.current = since
+            try {
+                await client.storage.set(config.lastOpenKey, nowIso)
+            } catch {
+                // 写入失败不影响本次展示
+            }
+            return since
+        })()
+    }, [client])
+
     const refresh = useCallback(async (manual = false) => {
         if (manual) setRefreshing(true)
         else setLoading(true)
         try {
-            const result = await loadActivities(client)
+            const since = lastOpenInitRef.current
+                ? await lastOpenInitRef.current
+                : (lastOpenAtRef.current ?? new Date().toISOString())
+            const loaded = await loadActivities(client)
+            const payload = applyNewSince(loaded.payload, since)
+            const result: LoadOutcome = {...loaded, payload}
             setOutcome(result)
-            void publishReport(result.payload)
+            void publishReport(payload)
             if (manual) {
                 notify(result.source === 'network' ? '活动数据已更新' : '实时更新失败，已使用离线数据')
             }
@@ -809,7 +841,7 @@ export function App({client}: {client: PluginClient}) {
                             </div>
                             <div className="summary-item">
                                 <strong>{active.newCount}</strong>
-                                <span>今日新增</span>
+                                <span>上次打开后新增</span>
                             </div>
                             <div className="summary-item">
                                 <strong>{result.matched}</strong>
@@ -857,7 +889,7 @@ export function App({client}: {client: PluginClient}) {
                                             const onlyNew = event.target.checked
                                             setBrowse(previous => ({...previous, onlyNew}))
                                         }}
-                                    /> 只看新
+                                    /> 只看新增
                                 </label>
                                 <label className="checkbox-label">
                                     <input

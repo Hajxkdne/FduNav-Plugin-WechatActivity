@@ -2,9 +2,9 @@
  * 与宿主无关的活动数据模型、校验、筛选、排序逻辑。
  * Desktop / Mobile / RhineLabUI 三个前端共用这一份实现，保证业务行为一致。
  */
-import {normalizeAudience, type AccountAudience} from './profile';
+import {KNOWN_CAMPUSES, normalizeAudience, type AccountAudience} from './profile';
 
-export type Dimension = 'kinds' | 'categories' | 'disciplines';
+export type Dimension = 'kinds' | 'categories' | 'disciplines' | 'campuses';
 export type TriState = 0 | 1 | 2;
 export type SortMode = 'deadline' | 'start' | 'title' | 'recommended';
 
@@ -39,8 +39,10 @@ export interface ActivityEvent {
     tags: ActivityTags;
     /** 活动面向的 FduNav 官方院系全称；旧数据缺失时为空数组。 */
     departments: string[];
-    /** 活动举办校区（官方校区名）；缺失为空串。用于校区标签展示，不参与筛选/推荐。 */
+    /** 活动举办校区（官方校区名）；缺失为空串。用于校区标记与筛选，不参与推荐。 */
     campus: string;
+    /** 活动入库（收集）时间，来自公开数据；用于「上次打开后新增」判定。 */
+    created_at: string;
 }
 
 /** 公众号文章索引条目；与活动抽取无关，用于“所有公众号文章”浏览。 */
@@ -62,6 +64,7 @@ export interface Taxonomy {
     kinds: string[];
     categories: string[];
     disciplines: string[];
+    campuses: string[];
 }
 
 export interface ActivityAccount {
@@ -125,11 +128,19 @@ export interface ArticleFilterState {
     onlyActivity: boolean;
 }
 
-export const DIMENSIONS: readonly Dimension[] = ['kinds', 'categories', 'disciplines'];
+export const DIMENSIONS: readonly Dimension[] = ['kinds', 'categories', 'disciplines', 'campuses'];
 export const DIMENSION_LABELS: Record<Dimension, string> = {
     kinds: '公众号类型',
     categories: '活动类型',
     disciplines: '学科',
+    campuses: '校区',
+};
+/** 筛选栏与卡片上的校区短标记（内部仍使用「XX校区」官方全称匹配）。 */
+export const CAMPUS_SHORT_LABELS: Record<string, string> = {
+    '邯郸校区': '邯郸',
+    '枫林校区': '枫林',
+    '江湾校区': '江湾',
+    '张江校区': '张江',
 };
 export const SORT_LABELS: Record<SortMode, string> = {
     recommended: '推荐优先',
@@ -243,6 +254,7 @@ export function normalizeEvent(raw: unknown): ActivityEvent | null {
         },
         departments: strictStringList(item.departments),
         campus: text(item.campus, 40),
+        created_at: text(item.created_at, 64),
     };
 }
 
@@ -367,6 +379,12 @@ export function normalizePayload(raw: unknown): ActivityPayload {
             ...stringList(rawTaxonomy.disciplines),
             ...events.map(event => event.discipline),
         ]),
+        campuses: unique([
+            ...Object.keys(CAMPUS_SHORT_LABELS),
+            ...KNOWN_CAMPUSES,
+            ...stringList(rawTaxonomy.campuses),
+            ...events.map(event => event.campus),
+        ]),
     };
     const accounts: ActivityAccount[] = (Array.isArray(root.accounts) ? root.accounts : [])
         .map(record)
@@ -393,7 +411,7 @@ export function normalizePayload(raw: unknown): ActivityPayload {
 export function emptyBrowse(): BrowseState {
     return {
         q: '',
-        selection: {kinds: {}, categories: {}, disciplines: {}},
+        selection: {kinds: {}, categories: {}, disciplines: {}, campuses: {}},
         source: '',
         onlyNew: false,
         favoritesOnly: false,
@@ -436,10 +454,13 @@ export function normalizeTriState(value: unknown): TriState {
     return value === 1 || value === 2 ? value : 0;
 }
 
-function dimensionMatches(values: readonly string[], selected: Record<string, TriState>): boolean {
+function dimensionMatches(
+    values: readonly string[],
+    selected: Record<string, TriState> | undefined,
+): boolean {
     const include: string[] = [];
     const exclude: string[] = [];
-    for (const [key, mode] of Object.entries(selected)) {
+    for (const [key, mode] of Object.entries(selected ?? {})) {
         if (mode === 1) include.push(key);
         else if (mode === 2) exclude.push(key);
     }
@@ -451,8 +472,8 @@ function dimensionMatches(values: readonly string[], selected: Record<string, Tr
 function eventHaystack(event: ActivityEvent): string {
     return [
         event.title, event.summary, event.location, event.category, event.discipline,
-        event.registration_method, event.fee, ...event.sources, ...event.tags.kinds,
-        ...event.departments,
+        event.registration_method, event.fee, event.campus,
+        ...event.sources, ...event.tags.kinds, ...event.departments,
     ].join(' ').toLowerCase();
 }
 
@@ -468,6 +489,7 @@ function eventMatches(event: ActivityEvent, browse: BrowseState, favorites: Read
     if (!dimensionMatches(event.tags.kinds, browse.selection.kinds)) return false;
     if (!dimensionMatches(event.category ? [event.category] : [], browse.selection.categories)) return false;
     if (!dimensionMatches(event.discipline ? [event.discipline] : [], browse.selection.disciplines)) return false;
+    if (!dimensionMatches(event.campus ? [event.campus] : [], browse.selection.campuses)) return false;
     return true;
 }
 
@@ -533,6 +555,34 @@ export interface ActiveTotals {
     total: number;
     newCount: number;
     groups: ActivityGroup[];
+}
+
+/**
+ * 把「今日新增」重算为「自用户上次打开以后收集到的活动」。
+ *
+ * 依据公开数据的 created_at（入库/收集时间，不是文章发布时间）；
+ * 首次打开没有历史基线时由调用方传入当前时间，避免把历史活动全标成新。
+ * 旧缓存没有 created_at 时保留原 is_new，兼容性更好。
+ */
+export function applyNewSince(payload: ActivityPayload, sinceIso: string): ActivityPayload {
+    const since = Date.parse(sinceIso);
+    if (Number.isNaN(since)) return payload;
+    let changed = false;
+    const groups = payload.groups.map(group => ({
+        ...group,
+        events: group.events.map(event => {
+            const created = Date.parse(event.created_at);
+            const next = Number.isNaN(created) ? event.is_new : created > since;
+            if (next === event.is_new) return event;
+            changed = true;
+            return {...event, is_new: next};
+        }),
+    }));
+    if (!changed) return payload;
+    const newCount = groups.reduce(
+        (sum, group) => sum + group.events.filter(event => event.is_new).length, 0,
+    );
+    return {...payload, groups, new_count: newCount};
 }
 
 /** 只统计未过期的活动，用于总览数字与“共 N 个”。 */

@@ -12,6 +12,7 @@
   "mergedGroupTitle": "📅 全部活动",
   "cacheKey": "cache:activities:v1",
   "prefsKey": "prefs:v1",
+  "lastOpenKey": "last-open-at:v1",
   "dailyReportKeyPrefix": "daily-report:",
   "dailyReportMaxEvents": 10
 }

@@ -175,6 +175,8 @@ export function normalizeWhxlEvent(raw: unknown): ActivityEvent | null {
         departments,
         // 文化校历自带校区字段，直接作为校区标签（官方校区名，如「邯郸校区」）。
         campus: schoolName,
+        // 校历每次打开都会重新拉取，不参与「上次打开后新增」判定。
+        created_at: '',
     };
 }
 

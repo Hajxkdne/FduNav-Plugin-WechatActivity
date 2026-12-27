@@ -7,6 +7,7 @@ import {
     SORT_LABELS,
     activeFilterCount,
     activeTotals,
+    applyNewSince,
     emptyArticleFilter,
     emptyBrowse,
     filterActivities,
@@ -413,20 +414,20 @@ test('三态筛选：同维 OR、维间 AND、屏蔽优先', () => {
     const noFavorites = new Set<string>()
 
     assert.deepEqual(keys(runFilter(data, browse({
-        selection: {kinds: {官方: 1}, categories: {}, disciplines: {}},
+        selection: {kinds: {官方: 1}, categories: {}, disciplines: {}, campuses: {}},
     }), noFavorites)), ['a'])
     assert.deepEqual(keys(runFilter(data, browse({
-        selection: {kinds: {官方: 1, 学院: 1}, categories: {}, disciplines: {}},
+        selection: {kinds: {官方: 1, 学院: 1}, categories: {}, disciplines: {}, campuses: {}},
     }), noFavorites)), ['a', 'b'])
     assert.deepEqual(keys(runFilter(data, browse({
-        selection: {kinds: {}, categories: {讲座: 2}, disciplines: {}},
+        selection: {kinds: {}, categories: {讲座: 2}, disciplines: {}, campuses: {}},
     }), noFavorites)), ['b'])
     assert.deepEqual(keys(runFilter(data, browse({
-        selection: {kinds: {官方: 1}, categories: {比赛: 1}, disciplines: {}},
+        selection: {kinds: {官方: 1}, categories: {比赛: 1}, disciplines: {}, campuses: {}},
     }), noFavorites)), [])
     // 屏蔽优先于同维度的只看
     assert.deepEqual(keys(runFilter(data, browse({
-        selection: {kinds: {官方: 1}, categories: {}, disciplines: {理工: 2}},
+        selection: {kinds: {官方: 1}, categories: {}, disciplines: {理工: 2}, campuses: {}},
     }), noFavorites)), [])
     assert.equal(normalizeTriState(9), 0)
 })
@@ -990,7 +991,8 @@ function fakeDailyClient(user: string | null, initialKeys: string[] = []) {
 
 test('日报文本：精简，只列名称与关键信息作为原文证据', () => {
     const payload = normalizePayload(rawPayload())
-    const text = renderDailyReportText(payload)
+    // 固定基准时间，避免真实日期推进后测试样本过期
+    const text = renderDailyReportText(payload, undefined, NOW)
     assert.ok(text.includes('复旦校园新活动'))
     assert.ok(text.includes('活动：'))
     // 简介/费用/报名方式不再进入供数资料，避免日报输出冗长。
@@ -1105,4 +1107,55 @@ test('提醒：随公开数据规范化，旧版数据为空', () => {
         {id: 'n2', text: '每次都弹', mode: 'every', fingerprint: 'fp2'},
     ])
     assert.deepEqual(normalizePayload({}).notices, [])
+})
+
+test('校区筛选：邯郸/枫林/江湾/张江四校区三态筛选', () => {
+    const data = normalizePayload({
+        generated_at: '2026-12-24T09:00:00+08:00',
+        groups: [{
+            title: '全部活动',
+            events: [
+                {article_key: 'a', title: '邯郸讲座', campus: '邯郸校区', deadline: '2026-12-30'},
+                {article_key: 'b', title: '枫林讲座', campus: '枫林校区', deadline: '2026-12-30'},
+                {article_key: 'c', title: '江湾讲座', campus: '江湾校区', deadline: '2026-12-30'},
+                {article_key: 'd', title: '张江讲座', campus: '张江校区', deadline: '2026-12-30'},
+                {article_key: 'e', title: '线上讲座', campus: '', deadline: '2026-12-30'},
+            ],
+        }],
+    })
+    assert.deepEqual(data.taxonomy.campuses.slice(0, 4), ['邯郸校区', '枫林校区', '江湾校区', '张江校区'])
+    const noFavorites = new Set<string>()
+    assert.deepEqual(keys(runFilter(data, browse({
+        selection: {kinds: {}, categories: {}, disciplines: {}, campuses: {'枫林校区': 1}},
+    }), noFavorites)), ['b'])
+    assert.deepEqual(keys(runFilter(data, browse({
+        selection: {kinds: {}, categories: {}, disciplines: {}, campuses: {'邯郸校区': 1, '江湾校区': 1}},
+    }), noFavorites)), ['a', 'c'])
+    assert.deepEqual(keys(runFilter(data, browse({
+        selection: {kinds: {}, categories: {}, disciplines: {}, campuses: {'张江校区': 2}},
+    }), noFavorites)).sort(), ['a', 'b', 'c', 'e'])
+    assert.deepEqual(keys(runFilter(data, browse({q: '枫林'}), noFavorites)), ['b'])
+})
+
+test('上次打开后新增：按 created_at 重算 is_new 与计数', () => {
+    const data = normalizePayload({
+        generated_at: '2026-12-24T18:00:00+08:00',
+        groups: [{
+            title: '全部活动',
+            events: [
+                {article_key: 'old', title: '上次打开前收集', created_at: '2026-12-24T08:00:00+08:00', is_new: true, deadline: '2026-12-30'},
+                {article_key: 'fresh', title: '上次打开后收集', created_at: '2026-12-24T15:00:00+08:00', is_new: false, deadline: '2026-12-30'},
+                {article_key: 'legacy', title: '旧数据无入库时间', is_new: true, deadline: '2026-12-30'},
+            ],
+        }],
+    })
+    const since = '2026-12-24T12:00:00+08:00'
+    const recalculated = applyNewSince(data, since)
+    const byKey = new Map(recalculated.groups[0].events.map(event => [event.article_key, event.is_new]))
+    assert.equal(byKey.get('old'), false)
+    assert.equal(byKey.get('fresh'), true)
+    assert.equal(byKey.get('legacy'), true)
+    assert.equal(recalculated.new_count, 2)
+    assert.equal(activeTotals(recalculated, NOW).newCount, 2)
+    assert.equal(applyNewSince(data, '无效时间'), data)
 })

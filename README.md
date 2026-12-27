@@ -6,7 +6,7 @@ FduNav Desktop、FduNav Mobile，以及作为整窗主题/页面容器的 FduNav
 
 - 插件 ID：`org.fdunav.wechat-activity`
 - 仓库：<https://github.com/Hajxkdne/FduNav-Plugin-WechatActivity>
-- 版本：`1.4.0`
+- 版本：`1.4.1`
 - 页面：`pages/activities`（在宿主中显示为「复旦活动」）
 - 数据源：jsDelivr 上的公开静态 `activities.json`（由采集/处理项目 `wechat_activity_collector` 的云服务器定时更新，GitHub Pages 兜底）；文化校历活动由插件直连公开接口获取
 - 许可证：AGPL-3.0-only
@@ -249,7 +249,10 @@ jsDelivr 仍能作为公网来源工作。若迁移域名，需要同时改 `src
 
 ## 版本记录
 
-- **1.4.0（当前）**：文化校历直连并与公众号活动合并为同一列表（按报名截止排序，来源标“主办单位·文化校历”，
+- **1.4.1（当前）**：新增按校区筛选（邯郸/枫林/江湾/张江，卡片用短标记）；把“今日新增”改为“上次打开后新增”，
+  依据公开数据的 `created_at`（入库时间）并在本机记录上次打开时间重算，旧缓存缺省 `created_at` 时保留原
+  `is_new`；搜索关键词纳入校区字段；文化校历活动显式置空 `created_at`，不参与新增判定。
+- **1.4.0**：文化校历直连并与公众号活动合并为同一列表（按报名截止排序，来源标“主办单位·文化校历”，
   校区作标签）；列表卡片精简为时间/截止/地点，简介/费用/报名方式/来源移入详情弹层；推荐改为只按档案院系
   匹配活动院系标签，校区不再参与打分；`plugin.json` 增加 `https://whxl.fudan.edu.cn` 白名单。
   新增自动刷新（定时 + 回到前台补刷，带节流）、向 FduNav 日报供数（插件来源，固定键覆盖写入并清理旧键，
@@ -273,8 +276,8 @@ jsDelivr 仍能作为公网来源工作。若迁移域名，需要同时改 `src
 
 ## 验证
 
-- `npm run check`：TypeScript 类型检查、**35** 个纯函数测试、构建、打包、清单/CSP/zip 校验；
-  `plugin.json` 与 `package.json` 均为 `1.4.0`。
+- `npm run check`：TypeScript 类型检查、**37** 个纯函数测试、构建、打包、清单/CSP/zip 校验；
+  `plugin.json` 与 `package.json` 均为 `1.4.1`。
 - 已在 FduNav Desktop v1.0.0（仓库源码构建）中用真实 `plugins:install-archive` / `plugins:set-enabled`
   安装启用，并在真实 Electron 窗口中加载 `fdunav-plugin://org.fdunav.wechat-activity/index.html`；
   真实宿主的 `messagePreferences` 读取、推荐排序与“只看推荐”已验证（该次数据来自内置 v2 快照）。
